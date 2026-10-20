@@ -1,0 +1,84 @@
+{
+ "long": {
+  "per_map": {
+   "barn0": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 225.2275,
+    "mean_usable_per_state": 74.1,
+    "frac_lib_never_applicable": 0.3235,
+    "frac_lib_never_usable": 0.4826,
+    "visited_speed_med": 0.380326,
+    "visited_w_med": 0.5602864999999999,
+    "visited_speed_p90": 0.8662387000000003,
+    "visited_w_p90": 1.416539
+   },
+   "barn4": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 221.56,
+    "mean_usable_per_state": 40.3475,
+    "frac_lib_never_applicable": 0.3053,
+    "frac_lib_never_usable": 0.6041,
+    "visited_speed_med": 0.3653155,
+    "visited_w_med": 0.5306535,
+    "visited_speed_p90": 0.8835197000000001,
+    "visited_w_p90": 1.4766280000000003
+   },
+   "barn5": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 224.08,
+    "mean_usable_per_state": 118.0725,
+    "frac_lib_never_applicable": 0.2796,
+    "frac_lib_never_usable": 0.3587,
+    "visited_speed_med": 0.399563,
+    "visited_w_med": 0.5626985,
+    "visited_speed_p90": 0.8737395000000001,
+    "visited_w_p90": 1.5371300000000003
+   }
+  },
+  "frac_never_applicable_all_maps": 0.1658,
+  "frac_never_usable_all_maps": 0.2833,
+  "start_speed_med": 0.9379515,
+  "start_w_med": 1.90814
+ },
+ "short": {
+  "per_map": {
+   "barn0": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 267.1525,
+    "mean_usable_per_state": 140.375,
+    "frac_lib_never_applicable": 0.1967,
+    "frac_lib_never_usable": 0.2985,
+    "visited_speed_med": 0.40629499999999996,
+    "visited_w_med": 0.5828074999999999,
+    "visited_speed_p90": 0.8652740000000001,
+    "visited_w_p90": 1.4714570000000011
+   },
+   "barn4": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 268.3625,
+    "mean_usable_per_state": 93.9475,
+    "frac_lib_never_applicable": 0.2154,
+    "frac_lib_never_usable": 0.4009,
+    "visited_speed_med": 0.363406,
+    "visited_w_med": 0.5997725,
+    "visited_speed_p90": 0.8815726,
+    "visited_w_p90": 1.5019150000000003
+   },
+   "barn5": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 268.685,
+    "mean_usable_per_state": 171.5575,
+    "frac_lib_never_applicable": 0.2072,
+    "frac_lib_never_usable": 0.2382,
+    "visited_speed_med": 0.389171,
+    "visited_w_med": 0.6316109999999999,
+    "visited_speed_p90": 0.8312662000000001,
+    "visited_w_p90": 1.49252
+   }
+  },
+  "frac_never_applicable_all_maps": 0.0974,
+  "frac_never_usable_all_maps": 0.1599,
+  "start_speed_med": 0.860453,
+  "start_w_med": 1.69757
+ }
+}

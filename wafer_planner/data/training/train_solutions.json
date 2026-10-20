@@ -1,0 +1,234 @@
+{
+ "test_worlds_excluded": [
+  0,
+  4,
+  5
+ ],
+ "library": "/home/mo/robot_ws/dynoplan/dynobench/primitives/mixed/jackal_primitives_3000_mixed.bin",
+ "runs": [
+  {
+   "world": 1,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 14.5
+  },
+  {
+   "world": 7,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 9,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 12.7
+  },
+  {
+   "world": 12,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 15
+  },
+  {
+   "world": 13,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 28.7
+  },
+  {
+   "world": 22,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 8.4
+  },
+  {
+   "world": 26,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 28,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 5.8
+  },
+  {
+   "world": 49,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 53,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 73,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 14.3
+  },
+  {
+   "world": 80,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 9.6
+  },
+  {
+   "world": 83,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 91,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 10
+  },
+  {
+   "world": 114,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 13.7
+  },
+  {
+   "world": 128,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 135,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 11.4
+  },
+  {
+   "world": 138,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 145,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 152,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 157,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 20.1
+  },
+  {
+   "world": 160,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 12.7
+  },
+  {
+   "world": 161,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 167,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 176,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 8.5
+  },
+  {
+   "world": 177,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 10.1
+  },
+  {
+   "world": 190,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 14.9
+  },
+  {
+   "world": 202,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 11.1
+  },
+  {
+   "world": 212,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 12.6
+  },
+  {
+   "world": 220,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 221,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 222,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 12.7
+  },
+  {
+   "world": 230,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 17.4
+  },
+  {
+   "world": 245,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 246,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 13.2
+  },
+  {
+   "world": 248,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 8.8
+  },
+  {
+   "world": 254,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 10.4
+  },
+  {
+   "world": 262,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 267,
+   "solved_raw": 0,
+   "feasible": 0
+  },
+  {
+   "world": 273,
+   "solved_raw": 1,
+   "feasible": 1,
+   "cost": 26
+  }
+ ]
+}

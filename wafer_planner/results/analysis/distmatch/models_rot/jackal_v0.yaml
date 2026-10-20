@@ -1,0 +1,25 @@
+# Clearpath Jackal UGV 2nd order unicycle model
+# Based on official Jackal Data Sheet (May 2025)
+# =============================================
+dynamics: "jackal"
+
+# External dimensions: 508 x 430 x 250 mm (L x W x H)
+size: [0.508, 0.43]
+
+# Weight: 17 kg (without payload)
+mass: 17.0
+max_payload: 20.0
+
+# Speed and performance
+max_vel: 2.0           # Max forward speed [m/s] (from Data Sheet: 2.0 m/s)
+min_vel: -2.0          # Max reverse speed [m/s]
+max_angular_vel: 4.0   # Max angular velocity [rad/s] (differential drive: ~4.0 rad/s)
+max_acc_abs: 4.905     # Max linear acceleration [m/s^2] (F=ma, 500W/(2.0*17)≈14.7, conservative 0.5g)
+max_angular_acc_abs: 8.0  # Max angular acceleration [rad/s^2]
+
+# Lateral slip safety constraint
+# a_c = |v * w| must not exceed friction_coeff * gravity
+# = 0.6 * 9.81 = 5.886 m/s^2  (binding: v_max * w_max = 8.0 > 5.886)
+# Rollover (g * W / (2 h_cg) = 16.87 m/s^2) is never reached within the velocity bounds.
+friction_coeff: 0.6       # Lateral tire-ground friction coefficient (rubber on concrete, conservative)
+gravity: 9.81             # [m/s^2]

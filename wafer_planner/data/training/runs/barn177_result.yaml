@@ -1,0 +1,64 @@
+alg: dbastar
+time_stamp: 20-10-2026--20-07-39
+env_file: /home/mo/robot_ws/primitive_analysis/distmatch/envs/barn177.yaml
+cfg_file: 
+results_file: /home/mo/robot_ws/primitive_analysis/distmatch/runs/barn177_result.yaml
+options dbastar:
+  fix_seed: 0
+  new_invariance: 0
+  connect_radius_h: 0.5
+  use_collision_shape: 1
+  delta: 0.8
+  alpha: 0.5
+  maxCost: inf
+  heuristic: 1
+  max_motions: 10000000000
+  heu_resolution: 0.5
+  delta_factor_goal: 1
+  cost_delta_factor: 1
+  num_sample_trials: 3000
+  max_expands: 1000000
+  cut_actions: 0
+  limit_branching_factor: 1000000
+  debug: 0
+  add_after_expand: 0
+  motionsFile: /home/mo/robot_ws/dynoplan/dynobench/primitives/mixed/jackal_primitives_3000_mixed.bin
+  outFile: /home/mo/robot_ws/primitive_analysis/distmatch/runs/barn177_traj.yaml
+  search_timelimit: 60000
+  max_size_heu_map: 1000
+  heu_map_file: 
+  heu_connection_radius: 1
+  use_nigh_nn: 1
+  check_cols: 1
+  weight_jerk: 0.05
+  anytime_search: 0
+cost: 25.2
+solved: 1
+cost_with_delta_time: -1
+time_search: 54732.2
+data:
+  build_heuristic: 2976.661972
+  check_bounds: 4.091575
+  delta: 0.800000
+  expands: 1170
+  motions_tree_size: 0
+  num_col_motions: 82532
+  num_nn_motions: 0
+  num_nn_states: 0
+  num_primitives: 3000
+  prepare_time: 0.000000
+  solved: 1
+  states_tree_size: 0
+  terminate_status: SOLVED
+  time_alloc_primitive: 0.000000
+  time_collisions: 6121.157812
+  time_hfun: 5172.504172
+  time_lazy_expand: 1493.593767
+  time_nearestMotion: 1593.733545
+  time_nearestNode: 33238.269832
+  time_nearestNode_add: 403.578021
+  time_nearestNode_search: 32834.691811
+  time_queue: 18.959805
+  time_search: 54732.217041
+  time_transform_primitive: 6551.703700
+  total_time: 0.000000
