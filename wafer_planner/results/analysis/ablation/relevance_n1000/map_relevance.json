@@ -1,0 +1,207 @@
+{
+ "distmatch": {
+  "per_map": {
+   "barn0": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 59.2275,
+    "mean_usable_per_state": 21.5675,
+    "frac_lib_never_applicable": 0.052,
+    "frac_lib_never_usable": 0.116,
+    "visited_speed_med": 0.380326,
+    "visited_w_med": 0.5602864999999999,
+    "visited_speed_p90": 0.8662387000000003,
+    "visited_w_p90": 1.416539
+   },
+   "barn4": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 56.465,
+    "mean_usable_per_state": 13.1225,
+    "frac_lib_never_applicable": 0.034,
+    "frac_lib_never_usable": 0.258,
+    "visited_speed_med": 0.373181,
+    "visited_w_med": 0.493471,
+    "visited_speed_p90": 0.9196518000000001,
+    "visited_w_p90": 1.6519170000000003
+   },
+   "barn5": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 57.4125,
+    "mean_usable_per_state": 29.72,
+    "frac_lib_never_applicable": 0.047,
+    "frac_lib_never_usable": 0.07,
+    "visited_speed_med": 0.37902250000000004,
+    "visited_w_med": 0.515984,
+    "visited_speed_p90": 0.8830967000000002,
+    "visited_w_p90": 1.373647
+   }
+  },
+  "frac_never_applicable_all_maps": 0.012,
+  "frac_never_usable_all_maps": 0.037,
+  "start_speed_med": 0.5351505,
+  "start_w_med": 0.9040195
+ },
+ "dm_nofilter": {
+  "per_map": {
+   "barn0": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 56.1775,
+    "mean_usable_per_state": 12.79,
+    "frac_lib_never_applicable": 0.049,
+    "frac_lib_never_usable": 0.315,
+    "visited_speed_med": 0.380326,
+    "visited_w_med": 0.5602864999999999,
+    "visited_speed_p90": 0.8662387000000003,
+    "visited_w_p90": 1.416539
+   },
+   "barn4": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 53.6075,
+    "mean_usable_per_state": 6.8525,
+    "frac_lib_never_applicable": 0.028,
+    "frac_lib_never_usable": 0.532,
+    "visited_speed_med": 0.373181,
+    "visited_w_med": 0.493471,
+    "visited_speed_p90": 0.9196518000000001,
+    "visited_w_p90": 1.6519170000000003
+   },
+   "barn5": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 55.0675,
+    "mean_usable_per_state": 21.2775,
+    "frac_lib_never_applicable": 0.037,
+    "frac_lib_never_usable": 0.146,
+    "visited_speed_med": 0.37902250000000004,
+    "visited_w_med": 0.515984,
+    "visited_speed_p90": 0.8830967000000002,
+    "visited_w_p90": 1.373647
+   }
+  },
+  "frac_never_applicable_all_maps": 0.011,
+  "frac_never_usable_all_maps": 0.117,
+  "start_speed_med": 0.657912,
+  "start_w_med": 0.872034
+ },
+ "dm_nosplit": {
+  "per_map": {
+   "barn0": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 80.02,
+    "mean_usable_per_state": 27.415,
+    "frac_lib_never_applicable": 0.002,
+    "frac_lib_never_usable": 0.023,
+    "visited_speed_med": 0.380326,
+    "visited_w_med": 0.5602864999999999,
+    "visited_speed_p90": 0.8662387000000003,
+    "visited_w_p90": 1.416539
+   },
+   "barn4": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 76.725,
+    "mean_usable_per_state": 15.985,
+    "frac_lib_never_applicable": 0.003,
+    "frac_lib_never_usable": 0.178,
+    "visited_speed_med": 0.373181,
+    "visited_w_med": 0.493471,
+    "visited_speed_p90": 0.9196518000000001,
+    "visited_w_p90": 1.6519170000000003
+   },
+   "barn5": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 78.545,
+    "mean_usable_per_state": 39.625,
+    "frac_lib_never_applicable": 0.002,
+    "frac_lib_never_usable": 0.005,
+    "visited_speed_med": 0.37902250000000004,
+    "visited_w_med": 0.515984,
+    "visited_speed_p90": 0.8830967000000002,
+    "visited_w_p90": 1.373647
+   }
+  },
+  "frac_never_applicable_all_maps": 0.0,
+  "frac_never_usable_all_maps": 0.001,
+  "start_speed_med": 0.3754285,
+  "start_w_med": 0.6524620000000001
+ },
+ "uni_post": {
+  "per_map": {
+   "barn0": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 38.1225,
+    "mean_usable_per_state": 11.3025,
+    "frac_lib_never_applicable": 0.191,
+    "frac_lib_never_usable": 0.298,
+    "visited_speed_med": 0.380326,
+    "visited_w_med": 0.5602864999999999,
+    "visited_speed_p90": 0.8662387000000003,
+    "visited_w_p90": 1.416539
+   },
+   "barn4": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 38.045,
+    "mean_usable_per_state": 5.8375,
+    "frac_lib_never_applicable": 0.138,
+    "frac_lib_never_usable": 0.454,
+    "visited_speed_med": 0.373181,
+    "visited_w_med": 0.493471,
+    "visited_speed_p90": 0.9196518000000001,
+    "visited_w_p90": 1.6519170000000003
+   },
+   "barn5": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 37.9125,
+    "mean_usable_per_state": 18.48,
+    "frac_lib_never_applicable": 0.193,
+    "frac_lib_never_usable": 0.232,
+    "visited_speed_med": 0.37902250000000004,
+    "visited_w_med": 0.515984,
+    "visited_speed_p90": 0.8830967000000002,
+    "visited_w_p90": 1.373647
+   }
+  },
+  "frac_never_applicable_all_maps": 0.085,
+  "frac_never_usable_all_maps": 0.166,
+  "start_speed_med": 0.658549,
+  "start_w_med": 1.3667
+ },
+ "mixed": {
+  "per_map": {
+   "barn0": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 26.2075,
+    "mean_usable_per_state": 11.195,
+    "frac_lib_never_applicable": 0.275,
+    "frac_lib_never_usable": 0.386,
+    "visited_speed_med": 0.380326,
+    "visited_w_med": 0.5602864999999999,
+    "visited_speed_p90": 0.8662387000000003,
+    "visited_w_p90": 1.416539
+   },
+   "barn4": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 26.63,
+    "mean_usable_per_state": 7.2025,
+    "frac_lib_never_applicable": 0.212,
+    "frac_lib_never_usable": 0.472,
+    "visited_speed_med": 0.373181,
+    "visited_w_med": 0.493471,
+    "visited_speed_p90": 0.9196518000000001,
+    "visited_w_p90": 1.6519170000000003
+   },
+   "barn5": {
+    "visited_samples": 400,
+    "mean_applicable_per_state": 26.115,
+    "mean_usable_per_state": 15.1125,
+    "frac_lib_never_applicable": 0.276,
+    "frac_lib_never_usable": 0.325,
+    "visited_speed_med": 0.37902250000000004,
+    "visited_w_med": 0.515984,
+    "visited_speed_p90": 0.8830967000000002,
+    "visited_w_p90": 1.373647
+   }
+  },
+  "frac_never_applicable_all_maps": 0.124,
+  "frac_never_usable_all_maps": 0.227,
+  "start_speed_med": 0.8923639999999999,
+  "start_w_med": 1.7585250000000001
+ }
+}
