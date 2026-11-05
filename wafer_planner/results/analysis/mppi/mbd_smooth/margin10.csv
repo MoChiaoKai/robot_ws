@@ -1,0 +1,18 @@
+cfg,w,map,N,duration_s,length_m,tortuosity,abs_turn_rad,gear_changes,reverse_dist_m,jerk_lin_max,jerk_lin_rms,jerk_ang_max,jerk_ang_rms,max_vw,slip_ok,min_clearance_m,collision_free,goal_dist_m,verified,rate,wall_s,n_solves,term_ok,slip_ok_all,no_reverse,bounds_ok,jerk_ok,collision_free_exact,bad
+margin10,"{""margin"": 0.1}",barn0,1000,7.8,5.377,1.212,11.93,0,0.0,4.36,1.66,7.02,3.07,1.298,True,0.004,True,0.104,True,0.5,6.85,2,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn0,3000,5.6,6.723,1.488,3.03,0,0.0,3.38,1.37,4.41,1.76,2.827,True,0.02,True,0.012,True,0.4,3.06,1,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn0,5000,5.7,6.728,1.489,3.04,0,0.0,3.15,1.26,4.41,1.7,2.777,True,0.018,True,0.013,True,0.4,3.05,1,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn0,500,8.8,8.022,1.782,14.6,0,0.0,4.0,1.82,6.52,3.39,4.372,True,0.049,True,0.012,True,0.4,12.02,1,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn0,8000,6.2,6.782,1.503,3.08,0,0.0,2.14,0.97,4.19,1.44,2.438,True,0.051,True,0.012,True,0.8,30.6,5,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn4,10000,5.9,5.384,1.194,3.19,0,0.0,2.41,1.15,6.57,2.6,1.832,True,0.006,True,0.082,True,0.4,24.48,1,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn4,1000,5.7,1.283,2.491,11.01,0,0.0,3.47,1.85,7.34,3.55,1.625,True,0.0,True,4.141,False,0.4,67.52,9,False,True,True,True,True,True,"[""collision_free_exact""]"
+margin10,"{""margin"": 0.1}",barn4,3000,6.7,5.481,1.205,3.19,0,0.0,3.34,1.53,8.12,3.38,1.33,True,0.008,True,0.148,True,0.8,23.06,5,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn4,5000,6.1,5.392,1.198,3.28,0,0.0,2.24,1.16,5.87,2.27,1.746,True,0.007,True,0.067,True,0.5,43.42,2,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn4,500,10.3,5.354,1.178,3.55,0,0.0,3.82,1.35,8.71,3.32,1.312,True,0.025,True,0.15,True,0.4,9.34,1,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn4,8000,5.4,5.348,1.17,2.92,0,0.0,2.52,1.3,7.62,3.08,1.848,True,0.002,True,0.176,True,0.4,20.99,1,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn5,10000,5.7,5.159,1.185,2.51,0,0.0,1.93,0.87,2.0,0.94,1.462,True,0.086,True,0.008,True,0.4,2.99,1,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn5,1000,7.4,7.24,1.663,9.17,0,0.0,2.55,0.99,3.7,1.79,3.101,True,0.069,True,0.002,True,0.4,3.0,1,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn5,3000,5.8,5.198,1.194,2.5,0,0.0,2.18,0.82,1.68,0.87,1.406,True,0.093,True,0.006,True,0.4,2.78,1,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn5,5000,5.9,5.168,1.188,2.5,0,0.0,2.22,0.8,1.76,0.82,1.369,True,0.085,True,0.005,True,0.4,2.49,1,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn5,500,6.1,7.457,1.723,8.73,0,0.0,4.13,1.61,5.28,2.31,5.332,True,0.032,True,0.028,True,0.7,9.21,4,True,True,True,True,True,True,[]
+margin10,"{""margin"": 0.1}",barn5,8000,5.8,5.178,1.19,2.51,0,0.0,2.15,0.84,1.64,0.91,1.489,True,0.091,True,0.01,True,0.4,2.31,1,True,True,True,True,True,True,[]

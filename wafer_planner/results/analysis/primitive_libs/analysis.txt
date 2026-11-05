@@ -1,0 +1,223 @@
+=== A. 粗略搜尋 (中位數; 時間沒解出記 300 s)
+
+--- dbastar
+lib              distmatch   long   short  mixed
+solved_raw           17/18  18/18   11/18  15/18
+feasible             15/18  17/18   11/18  14/18
+t_raw_first_s_c      59.03  13.52  210.73  65.46
+t_feas_first_s_c     99.29   16.7   214.5  94.73
+cost_first             6.2   12.8    18.7  12.45
+cost_best              6.2   12.8    18.7  12.45
+n_sol                  1.0    1.0     1.0    1.0
+T_coarse               5.4   21.7    35.6   21.5
+n_prims                6.0   10.0    22.0   10.0
+gap_v_max             1.15   1.28    1.28   1.07
+gap_w_max             0.94   1.28    1.46   1.31
+gear_coarse            1.0   14.0    40.0   17.0
+tort_coarse           1.21   2.65    3.82    2.6
+vw_coarse             0.93   1.91    1.18   1.63
+length_m              5.53   6.58    6.29   6.26
+tortuosity            1.25   1.48    1.44   1.42
+max_vw                1.34   0.58    0.31   0.63
+  distmatch vs 其他 (成對, 每張圖 x 每個 N): 
+    solved_raw       long: 只有dm成功 0 / 只有long成功 1 p=1  short: 只有dm成功 6 / 只有short成功 0 p=0.031  mixed: 只有dm成功 2 / 只有mixed成功 0 p=0.5
+    feasible         long: 只有dm成功 1 / 只有long成功 3 p=0.62  short: 只有dm成功 5 / 只有short成功 1 p=0.22  mixed: 只有dm成功 3 / 只有mixed成功 2 p=1
+    t_raw_first_s_c  long: n=18 dm 59.03 vs 13.52 dm較低 0.11 p=<0.001  short: n=18 dm 59.03 vs 210.73 dm較低 0.89 p=<0.001  mixed: n=18 dm 59.03 vs 65.46 dm較低 0.72 p=0.039
+    t_feas_first_s_c long: n=18 dm 99.29 vs 16.70 dm較低 0.11 p=0.0034  short: n=18 dm 99.29 vs 214.50 dm較低 0.78 p=0.0084  mixed: n=18 dm 99.29 vs 94.73 dm較低 0.61 p=0.27
+    cost_first       long: n=14 dm 5.90 vs 13.90 dm較低 0.93 p=<0.001  short: n=10 dm 8.15 vs 19.20 dm較低 1.00 p=0.002  mixed: n=12 dm 5.90 vs 11.80 dm較低 0.92 p=0.0015
+    cost_best        long: n=14 dm 5.90 vs 13.90 dm較低 0.93 p=<0.001  short: n=10 dm 8.15 vs 19.20 dm較低 1.00 p=0.002  mixed: n=12 dm 5.90 vs 11.80 dm較低 0.92 p=0.0015
+    n_sol            long: n=18 dm 1.00 vs 1.00 dm較低 0.17 p=0.32  short: n=18 dm 1.00 vs 1.00 dm較低 0.06 p=0.1  mixed: n=18 dm 1.00 vs 1.00 dm較低 0.11 p=0.65
+    T_coarse         long: n=17 dm 5.40 vs 22.00 dm較低 1.00 p=<0.001  short: n=11 dm 7.50 vs 35.60 dm較低 1.00 p=<0.001  mixed: n=15 dm 5.80 vs 21.50 dm較低 1.00 p=<0.001
+    n_prims          long: n=17 dm 6.00 vs 11.00 dm較低 0.82 p=0.0011  short: n=11 dm 7.00 vs 22.00 dm較低 1.00 p=<0.001  mixed: n=15 dm 6.00 vs 10.00 dm較低 1.00 p=<0.001
+    gap_v_max        long: n=17 dm 1.15 vs 1.27 dm較低 0.65 p=0.4  short: n=11 dm 1.15 vs 1.28 dm較低 0.64 p=0.32  mixed: n=15 dm 1.15 vs 1.07 dm較低 0.53 p=0.68
+    gap_w_max        long: n=17 dm 0.94 vs 1.29 dm較低 0.76 p=0.023  short: n=11 dm 1.07 vs 1.46 dm較低 0.82 p=0.0098  mixed: n=15 dm 0.94 vs 1.31 dm較低 0.87 p=0.0043
+    gear_coarse      long: n=17 dm 1.00 vs 14.00 dm較低 1.00 p=<0.001  short: n=11 dm 2.00 vs 40.00 dm較低 1.00 p=<0.001  mixed: n=15 dm 2.00 vs 17.00 dm較低 1.00 p=<0.001
+    tort_coarse      long: n=17 dm 1.21 vs 2.77 dm較低 1.00 p=<0.001  short: n=11 dm 1.43 vs 3.82 dm較低 1.00 p=<0.001  mixed: n=15 dm 1.23 vs 2.60 dm較低 1.00 p=<0.001
+    vw_coarse        long: n=17 dm 0.93 vs 1.92 dm較低 1.00 p=<0.001  short: n=11 dm 1.14 vs 1.18 dm較低 0.73 p=0.83  mixed: n=15 dm 0.93 vs 1.63 dm較低 0.73 p=0.022
+    length_m         long: n=14 dm 5.56 vs 6.60 dm較低 0.57 p=0.084  short: n=10 dm 5.74 vs 6.32 dm較低 0.80 p=0.037  mixed: n=12 dm 5.56 vs 5.82 dm較低 0.75 p=0.15
+    tortuosity       long: n=14 dm 1.25 vs 1.52 dm較低 0.57 p=0.084  short: n=10 dm 1.31 vs 1.43 dm較低 0.80 p=0.037  mixed: n=12 dm 1.25 vs 1.34 dm較低 0.75 p=0.15
+    max_vw           long: n=14 dm 1.41 vs 0.62 dm較低 0.14 p=0.0012  short: n=10 dm 1.41 vs 0.28 dm較低 0.10 p=0.0059  mixed: n=12 dm 1.52 vs 0.59 dm較低 0.17 p=0.034
+  各圖中位數 (t_feas_first_s_c / cost_first):
+      t_feas_first_s_c                     cost_first                  
+lib          distmatch  long  mixed  short  distmatch  long mixed short
+map                                                                    
+barn0             59.4  30.2  114.5  174.1        6.6  12.8  11.8  16.1
+barn4             28.1   5.4  101.1  151.8        9.9  14.6  12.9  39.3
+barn5            156.3  20.7   94.7  265.6        4.4  11.4  13.7  18.7
+
+--- idbastar
+lib              distmatch   long  short  mixed
+solved_raw           18/18  18/18  17/18  18/18
+feasible             18/18  18/18  17/18  18/18
+t_raw_first_s_c       2.08   2.16   8.04   3.26
+t_feas_first_s_c      4.61    4.6   15.1  11.71
+cost_first           10.25  10.35   25.8  20.65
+cost_best             6.75    7.7   12.2  10.75
+n_sol                  3.0    3.0    3.0    3.0
+T_coarse             12.95   24.2   47.1   40.2
+n_prims               10.0   11.0   31.0   23.0
+gap_v_max             1.31    1.1   1.28   1.29
+gap_w_max             0.95   1.46   1.52   1.32
+gear_coarse            6.0   15.5   60.0   45.5
+tort_coarse           2.08   2.95   4.93   4.58
+vw_coarse             2.21   5.02   1.76   4.36
+length_m              5.54   5.59   6.28   6.13
+tortuosity            1.25   1.26   1.43   1.41
+max_vw                1.16   1.29   0.76   0.98
+  distmatch vs 其他 (成對, 每張圖 x 每個 N): 
+    solved_raw       long: 只有dm成功 0 / 只有long成功 0 p=1  short: 只有dm成功 1 / 只有short成功 0 p=1  mixed: 只有dm成功 0 / 只有mixed成功 0 p=1
+    feasible         long: 只有dm成功 0 / 只有long成功 0 p=1  short: 只有dm成功 1 / 只有short成功 0 p=1  mixed: 只有dm成功 0 / 只有mixed成功 0 p=1
+    t_raw_first_s_c  long: n=18 dm 2.08 vs 2.16 dm較低 0.44 p=0.7  short: n=18 dm 2.08 vs 8.04 dm較低 1.00 p=<0.001  mixed: n=18 dm 2.08 vs 3.26 dm較低 0.83 p=0.0056
+    t_feas_first_s_c long: n=18 dm 4.61 vs 4.60 dm較低 0.50 p=0.35  short: n=18 dm 4.61 vs 15.10 dm較低 1.00 p=<0.001  mixed: n=18 dm 4.61 vs 11.71 dm較低 1.00 p=<0.001
+    cost_first       long: n=18 dm 10.25 vs 10.35 dm較低 0.56 p=0.21  short: n=17 dm 9.80 vs 25.80 dm較低 0.94 p=<0.001  mixed: n=18 dm 10.25 vs 20.65 dm較低 0.83 p=0.004
+    cost_best        long: n=18 dm 6.75 vs 7.70 dm較低 0.56 p=0.076  short: n=17 dm 6.80 vs 12.20 dm較低 0.88 p=<0.001  mixed: n=18 dm 6.75 vs 10.75 dm較低 0.83 p=<0.001
+    n_sol            long: n=18 dm 3.00 vs 3.00 dm較低 0.00 p=1  short: n=18 dm 3.00 vs 3.00 dm較低 0.00 p=0.18  mixed: n=18 dm 3.00 vs 3.00 dm較低 0.00 p=1
+    T_coarse         long: n=18 dm 12.95 vs 24.20 dm較低 1.00 p=<0.001  short: n=17 dm 12.40 vs 47.10 dm較低 1.00 p=<0.001  mixed: n=18 dm 12.95 vs 40.20 dm較低 1.00 p=<0.001
+    n_prims          long: n=18 dm 10.00 vs 11.00 dm較低 0.56 p=0.037  short: n=17 dm 10.00 vs 31.00 dm較低 1.00 p=<0.001  mixed: n=18 dm 10.00 vs 23.00 dm較低 1.00 p=<0.001
+    gap_v_max        long: n=18 dm 1.31 vs 1.10 dm較低 0.44 p=0.8  short: n=17 dm 1.33 vs 1.28 dm較低 0.59 p=0.28  mixed: n=18 dm 1.31 vs 1.29 dm較低 0.44 p=1
+    gap_w_max        long: n=18 dm 0.95 vs 1.46 dm較低 0.61 p=0.034  short: n=17 dm 0.96 vs 1.52 dm較低 0.71 p=0.027  mixed: n=18 dm 0.95 vs 1.32 dm較低 0.72 p=0.0077
+    gear_coarse      long: n=18 dm 6.00 vs 15.50 dm較低 1.00 p=<0.001  short: n=17 dm 6.00 vs 60.00 dm較低 1.00 p=<0.001  mixed: n=18 dm 6.00 vs 45.50 dm較低 1.00 p=<0.001
+    tort_coarse      long: n=18 dm 2.08 vs 2.95 dm較低 0.89 p=<0.001  short: n=17 dm 2.11 vs 4.93 dm較低 0.94 p=<0.001  mixed: n=18 dm 2.08 vs 4.58 dm較低 1.00 p=<0.001
+    vw_coarse        long: n=18 dm 2.21 vs 5.02 dm較低 1.00 p=<0.001  short: n=17 dm 2.21 vs 1.75 dm較低 0.24 p=0.08  mixed: n=18 dm 2.21 vs 4.36 dm較低 1.00 p=<0.001
+    length_m         long: n=18 dm 5.54 vs 5.59 dm較低 0.56 p=0.26  short: n=17 dm 5.50 vs 6.28 dm較低 0.76 p=0.0067  mixed: n=18 dm 5.54 vs 6.13 dm較低 0.78 p=0.01
+    tortuosity       long: n=18 dm 1.25 vs 1.26 dm較低 0.56 p=0.23  short: n=17 dm 1.24 vs 1.43 dm較低 0.76 p=0.0067  mixed: n=18 dm 1.25 vs 1.41 dm較低 0.78 p=0.01
+    max_vw           long: n=18 dm 1.16 vs 1.29 dm較低 0.50 p=0.93  short: n=17 dm 1.19 vs 0.76 dm較低 0.29 p=0.089  mixed: n=18 dm 1.16 vs 0.98 dm較低 0.39 p=0.37
+  各圖中位數 (t_feas_first_s_c / cost_first):
+      t_feas_first_s_c                   cost_first                  
+lib          distmatch  long mixed short  distmatch  long mixed short
+map                                                                  
+barn0              7.1  14.5  25.0  54.0       11.1   9.7  21.0  26.6
+barn4              4.1   4.0  11.7  16.0       14.6  15.5  27.7  27.3
+barn5              4.3   3.3   7.2  13.7        7.0   9.4  17.5  25.5
+
+=== B. dynoplan DDP / dbastar (指標 = dynoplan 可行者的中位數; 檢查 = 可行者中通過的條數)
+lib                    distmatch      long     short     mixed
+feasible                   15/17     17/18     11/11     14/15
+duration_s                   6.2      12.8      18.7     12.45
+length_m                    5.53      6.58      6.29      6.26
+tortuosity                  1.25      1.48      1.44      1.42
+abs_turn_rad                3.18      7.84      8.09      6.36
+gear_changes                 1.0       2.0       2.0       2.0
+reverse_dist_m              0.03      1.37      2.53      1.96
+jerk_lin_rms                0.88      0.44       0.2      0.29
+jerk_ang_rms                1.14      0.28      0.13      0.32
+jerk_lin_max                 1.7      0.83       0.8      1.25
+jerk_ang_max                1.79      0.96      0.71       0.8
+ijl                         7.92      2.48       0.9      1.95
+ija                         7.12       1.0      0.51      1.17
+dj_lin                   2359.77  32646.26  39985.67  14866.37
+dj_ang                   7237.65  16727.91  20267.96   11124.1
+max_vw                      1.34      0.58      0.31      0.63
+min_clearance_m              0.0       0.0       0.0       0.0
+過:term_ok                  15/15     17/17     11/11     14/14
+過:slip_ok_all              15/15     17/17     11/11     14/14
+過:no_reverse                7/15      5/17      0/11      1/14
+過:bounds_ok                13/15     17/17     11/11     14/14
+過:jerk_ok                   2/15      8/17      9/11      9/14
+過:collision_free_exact     12/15     14/17      8/11     11/14
+過:verified                  1/15      4/17      0/11      1/14
+    feasible         long: 只有dm可行 1 / 只有long可行 2 p=1  short: 只有dm可行 0 / 只有short可行 1 p=1  mixed: 只有dm可行 1 / 只有mixed可行 2 p=1
+    duration_s       long: n=14 dm 5.90 vs 13.90 dm較低 0.93 p=<0.001  short: n=10 dm 8.15 vs 19.20 dm較低 1.00 p=0.002  mixed: n=12 dm 5.90 vs 11.80 dm較低 0.92 p=0.0015
+    length_m         long: n=14 dm 5.56 vs 6.60 dm較低 0.57 p=0.084  short: n=10 dm 5.74 vs 6.32 dm較低 0.80 p=0.037  mixed: n=12 dm 5.56 vs 5.82 dm較低 0.75 p=0.15
+    tortuosity       long: n=14 dm 1.25 vs 1.52 dm較低 0.57 p=0.084  short: n=10 dm 1.31 vs 1.43 dm較低 0.80 p=0.037  mixed: n=12 dm 1.25 vs 1.34 dm較低 0.75 p=0.15
+    abs_turn_rad     long: n=14 dm 3.18 vs 7.84 dm較低 0.79 p=0.016  short: n=10 dm 4.01 vs 7.05 dm較低 0.70 p=0.28  mixed: n=12 dm 3.18 vs 5.78 dm較低 0.83 p=0.064
+    gear_changes     long: n=14 dm 1.00 vs 2.00 dm較低 0.57 p=0.12  short: n=10 dm 1.50 vs 2.00 dm較低 0.50 p=0.34  mixed: n=12 dm 1.00 vs 2.00 dm較低 0.58 p=0.086
+    reverse_dist_m   long: n=14 dm 0.08 vs 1.69 dm較低 0.50 p=0.72  short: n=10 dm 0.91 vs 2.36 dm較低 0.60 p=0.92  mixed: n=12 dm 0.08 vs 1.26 dm較低 0.67 p=0.11
+    jerk_lin_rms     long: n=14 dm 0.98 vs 0.37 dm較低 0.14 p=0.0012  short: n=10 dm 1.18 vs 0.20 dm較低 0.10 p=0.0039  mixed: n=12 dm 1.10 vs 0.29 dm較低 0.17 p=0.042
+    jerk_ang_rms     long: n=14 dm 1.15 vs 0.24 dm較低 0.07 p=<0.001  short: n=10 dm 1.03 vs 0.12 dm較低 0.00 p=0.002  mixed: n=12 dm 1.20 vs 0.32 dm較低 0.08 p=0.027
+    jerk_lin_max     long: n=14 dm 1.98 vs 0.71 dm較低 0.21 p=0.035  short: n=10 dm 2.29 vs 0.62 dm較低 0.10 p=0.027  mixed: n=12 dm 2.01 vs 1.39 dm較低 0.33 p=0.68
+    jerk_ang_max     long: n=14 dm 1.88 vs 0.80 dm較低 0.14 p=0.0085  short: n=10 dm 1.71 vs 0.59 dm較低 0.20 p=0.049  mixed: n=12 dm 1.96 vs 0.80 dm較低 0.33 p=0.38
+    ijl              long: n=14 dm 7.99 vs 2.28 dm較低 0.21 p=0.17  short: n=10 dm 9.95 vs 0.80 dm較低 0.10 p=0.049  mixed: n=12 dm 7.99 vs 1.61 dm較低 0.25 p=0.092
+    ija              long: n=14 dm 7.20 vs 0.88 dm較低 0.14 p=0.0067  short: n=10 dm 8.38 vs 0.35 dm較低 0.10 p=0.02  mixed: n=12 dm 7.20 vs 1.17 dm較低 0.08 p=0.034
+    dj_lin           long: n=14 dm 2367.61 vs 33841.80 dm較低 0.86 p=0.03  short: n=10 dm 6025.23 vs 31397.26 dm較低 0.70 p=0.11  mixed: n=12 dm 2367.61 vs 9758.97 dm較低 0.83 p=0.021
+    dj_ang           long: n=14 dm 5486.62 vs 13161.37 dm較低 0.79 p=0.025  short: n=10 dm 7289.61 vs 22070.92 dm較低 0.80 p=0.014  mixed: n=12 dm 5486.62 vs 11124.10 dm較低 0.92 p=0.0068
+    max_vw           long: n=14 dm 1.41 vs 0.62 dm較低 0.14 p=0.0012  short: n=10 dm 1.41 vs 0.28 dm較低 0.10 p=0.0059  mixed: n=12 dm 1.52 vs 0.59 dm較低 0.17 p=0.034
+    min_clearance_m  long: n=14 dm 0.01 vs 0.01 dm較低 0.43 p=0.47  short: n=10 dm 0.01 vs 0.01 dm較低 0.40 p=0.67  mixed: n=12 dm 0.01 vs 0.00 dm較低 0.17 p=0.19
+
+=== B. dynoplan DDP / idb_first (指標 = dynoplan 可行者的中位數; 檢查 = 可行者中通過的條數)
+lib                    distmatch     long     short     mixed
+feasible                   16/18    18/18     16/17     16/18
+duration_s                 10.25    10.35     26.55      20.2
+length_m                    6.03      7.2      6.66      6.85
+tortuosity                  1.37     1.64      1.52      1.54
+abs_turn_rad                9.56     7.85     11.02      11.0
+gear_changes                 2.0      0.5       2.0       2.0
+reverse_dist_m              1.05     0.09      4.22      1.95
+jerk_lin_rms                 0.8      0.4      0.16      0.27
+jerk_ang_rms                0.57     0.39      0.15      0.18
+jerk_lin_max                1.84     0.73      0.58      1.12
+jerk_ang_max                1.66     1.04      0.55      0.76
+ijl                         6.44     1.55      0.77       1.4
+ija                          4.1     1.55      0.54       0.6
+dj_lin                  39637.44  5437.07  103611.8  131078.1
+dj_ang                   6727.42   4514.0  38371.25  16428.27
+max_vw                      1.15      0.6      0.31      0.52
+min_clearance_m              0.0     0.01       0.0       0.0
+過:term_ok                  16/16    18/18     16/16     16/16
+過:slip_ok_all              16/16    18/18     16/16     16/16
+過:no_reverse                2/16     9/18      0/16      2/16
+過:bounds_ok                16/16    18/18     16/16     16/16
+過:jerk_ok                   7/16    10/18     12/16     12/16
+過:collision_free_exact     13/16    15/18     11/16     11/16
+過:verified                  0/16     2/18      0/16      2/16
+    feasible         long: 只有dm可行 0 / 只有long可行 2 p=0.5  short: 只有dm可行 1 / 只有short可行 2 p=1  mixed: 只有dm可行 2 / 只有mixed可行 2 p=1
+    duration_s       long: n=16 dm 10.25 vs 10.35 dm較低 0.56 p=0.25  short: n=14 dm 9.60 vs 25.50 dm較低 0.79 p=0.004  mixed: n=14 dm 10.25 vs 18.40 dm較低 0.79 p=0.058
+    length_m         long: n=16 dm 6.03 vs 7.21 dm較低 0.62 p=0.32  short: n=14 dm 6.43 vs 6.61 dm較低 0.71 p=0.15  mixed: n=14 dm 6.03 vs 6.41 dm較低 0.57 p=0.43
+    tortuosity       long: n=16 dm 1.37 vs 1.64 dm較低 0.62 p=0.3  short: n=14 dm 1.46 vs 1.52 dm較低 0.71 p=0.15  mixed: n=14 dm 1.37 vs 1.43 dm較低 0.57 p=0.43
+    abs_turn_rad     long: n=16 dm 9.56 vs 7.85 dm較低 0.38 p=0.5  short: n=14 dm 10.41 vs 11.02 dm較低 0.57 p=0.54  mixed: n=14 dm 9.56 vs 10.41 dm較低 0.50 p=0.39
+    gear_changes     long: n=16 dm 2.00 vs 0.50 dm較低 0.00 p=0.0044  short: n=14 dm 2.00 vs 2.50 dm較低 0.43 p=0.15  mixed: n=14 dm 2.00 vs 2.00 dm較低 0.43 p=0.5
+    reverse_dist_m   long: n=16 dm 1.05 vs 0.09 dm較低 0.38 p=0.73  short: n=14 dm 1.16 vs 4.36 dm較低 0.86 p=0.0023  mixed: n=14 dm 1.05 vs 1.85 dm較低 0.64 p=0.17
+    jerk_lin_rms     long: n=16 dm 0.79 vs 0.40 dm較低 0.19 p=0.0034  short: n=14 dm 0.87 vs 0.20 dm較低 0.14 p=<0.001  mixed: n=14 dm 0.71 vs 0.27 dm較低 0.36 p=0.14
+    jerk_ang_rms     long: n=16 dm 0.57 vs 0.39 dm較低 0.31 p=0.051  short: n=14 dm 0.83 vs 0.15 dm較低 0.29 p=0.03  mixed: n=14 dm 0.56 vs 0.17 dm較低 0.29 p=0.064
+    jerk_lin_max     long: n=16 dm 1.84 vs 0.92 dm較低 0.25 p=0.083  short: n=14 dm 2.06 vs 0.85 dm較低 0.29 p=0.058  mixed: n=14 dm 1.84 vs 1.11 dm較低 0.36 p=0.39
+    jerk_ang_max     long: n=16 dm 1.67 vs 1.04 dm較低 0.38 p=0.23  short: n=14 dm 1.67 vs 0.57 dm較低 0.43 p=0.36  mixed: n=14 dm 1.50 vs 0.76 dm較低 0.36 p=0.12
+    ijl              long: n=16 dm 6.44 vs 1.55 dm較低 0.25 p=0.013  short: n=14 dm 9.15 vs 1.09 dm較低 0.14 p=0.0031  mixed: n=14 dm 6.44 vs 1.40 dm較低 0.36 p=0.17
+    ija              long: n=16 dm 4.10 vs 1.55 dm較低 0.31 p=0.051  short: n=14 dm 6.50 vs 0.80 dm較低 0.29 p=0.02  mixed: n=14 dm 3.39 vs 0.60 dm較低 0.36 p=0.17
+    dj_lin           long: n=16 dm 39637.44 vs 5437.07 dm較低 0.31 p=0.18  short: n=14 dm 33996.71 vs 108915.82 dm較低 0.57 p=0.12  mixed: n=14 dm 39637.44 vs 72655.22 dm較低 0.64 p=0.14
+    dj_ang           long: n=16 dm 6727.42 vs 4793.28 dm較低 0.56 p=1  short: n=14 dm 6231.81 vs 38371.25 dm較低 0.79 p=0.017  mixed: n=14 dm 6727.42 vs 11262.77 dm較低 0.64 p=0.33
+    max_vw           long: n=16 dm 1.15 vs 0.66 dm較低 0.31 p=0.25  short: n=14 dm 1.37 vs 0.35 dm較低 0.21 p=0.0052  mixed: n=14 dm 1.05 vs 0.52 dm較低 0.29 p=0.049
+    min_clearance_m  long: n=16 dm 0.01 vs 0.01 dm較低 0.44 p=0.84  short: n=14 dm 0.01 vs 0.01 dm較低 0.57 p=0.096  mixed: n=14 dm 0.01 vs 0.01 dm較低 0.36 p=0.17
+
+=== B. dynoplan DDP / idb_best (指標 = dynoplan 可行者的中位數; 檢查 = 可行者中通過的條數)
+lib                    distmatch     long     short     mixed
+feasible                   18/18    18/18     17/17     18/18
+duration_s                  6.75      7.7      12.2     10.75
+length_m                    5.54     5.59      6.28      6.13
+tortuosity                  1.25     1.26      1.43      1.41
+abs_turn_rad                4.71     5.94      7.07      7.72
+gear_changes                 1.5      1.0       2.0       2.0
+reverse_dist_m              0.21     0.12      4.19      2.22
+jerk_lin_rms                 0.9     0.97      0.33      0.78
+jerk_ang_rms                1.06     1.16      0.38       0.6
+jerk_lin_max                1.82     1.79      1.22      1.96
+jerk_ang_max                1.74     2.06      1.21      1.63
+ijl                          5.9     6.57      2.47      5.07
+ija                         7.22     8.37      2.81      4.48
+dj_lin                   3090.93  2546.33  14257.81  19662.96
+dj_ang                   4669.58  4835.25  12896.03   8256.36
+max_vw                      1.16     1.29      0.58      0.98
+min_clearance_m              0.0      0.0       0.0       0.0
+過:term_ok                  18/18    18/18     17/17     18/18
+過:slip_ok_all              18/18    18/18     17/17     18/18
+過:no_reverse                7/18     7/18      1/17      2/18
+過:bounds_ok                17/18    18/18     17/17     18/18
+過:jerk_ok                   0/18     5/18      9/17      6/18
+過:collision_free_exact     16/18    14/18     11/17     12/18
+過:verified                  0/18     1/18      1/17      1/18
+    feasible         long: 只有dm可行 0 / 只有long可行 0 p=1  short: 只有dm可行 0 / 只有short可行 0 p=1  mixed: 只有dm可行 0 / 只有mixed可行 0 p=1
+    duration_s       long: n=18 dm 6.75 vs 7.70 dm較低 0.56 p=0.076  short: n=17 dm 6.80 vs 12.20 dm較低 0.88 p=<0.001  mixed: n=18 dm 6.75 vs 10.75 dm較低 0.83 p=<0.001
+    length_m         long: n=18 dm 5.54 vs 5.59 dm較低 0.56 p=0.26  short: n=17 dm 5.50 vs 6.28 dm較低 0.76 p=0.0067  mixed: n=18 dm 5.54 vs 6.13 dm較低 0.78 p=0.01
+    tortuosity       long: n=18 dm 1.25 vs 1.26 dm較低 0.56 p=0.23  short: n=17 dm 1.24 vs 1.43 dm較低 0.76 p=0.0067  mixed: n=18 dm 1.25 vs 1.41 dm較低 0.78 p=0.01
+    abs_turn_rad     long: n=18 dm 4.71 vs 5.94 dm較低 0.61 p=0.18  short: n=17 dm 4.71 vs 7.07 dm較低 0.82 p=0.0046  mixed: n=18 dm 4.71 vs 7.71 dm較低 0.67 p=0.01
+    gear_changes     long: n=18 dm 1.50 vs 1.00 dm較低 0.17 p=0.5  short: n=17 dm 2.00 vs 2.00 dm較低 0.65 p=0.048  mixed: n=18 dm 1.50 vs 2.00 dm較低 0.56 p=0.041
+    reverse_dist_m   long: n=18 dm 0.21 vs 0.12 dm較低 0.33 p=0.83  short: n=17 dm 0.30 vs 4.19 dm較低 0.71 p=0.0093  mixed: n=18 dm 0.21 vs 2.22 dm較低 0.56 p=0.36
+    jerk_lin_rms     long: n=18 dm 0.90 vs 0.97 dm較低 0.39 p=0.7  short: n=17 dm 0.89 vs 0.33 dm較低 0.29 p=0.15  mixed: n=18 dm 0.90 vs 0.78 dm較低 0.28 p=0.12
+    jerk_ang_rms     long: n=18 dm 1.06 vs 1.17 dm較低 0.44 p=0.8  short: n=17 dm 1.00 vs 0.38 dm較低 0.24 p=0.023  mixed: n=18 dm 1.06 vs 0.59 dm較低 0.39 p=0.11
+    jerk_lin_max     long: n=18 dm 1.81 vs 1.79 dm較低 0.50 p=1  short: n=17 dm 1.45 vs 1.22 dm較低 0.35 p=0.55  mixed: n=18 dm 1.81 vs 1.96 dm較低 0.56 p=0.8
+    jerk_ang_max     long: n=18 dm 1.74 vs 2.06 dm較低 0.39 p=0.93  short: n=17 dm 1.81 vs 1.21 dm較低 0.41 p=0.58  mixed: n=18 dm 1.74 vs 1.63 dm較低 0.50 p=0.77
+    ijl              long: n=18 dm 5.90 vs 6.57 dm較低 0.50 p=0.97  short: n=17 dm 6.26 vs 2.47 dm較低 0.41 p=0.64  mixed: n=18 dm 5.90 vs 5.07 dm較低 0.50 p=0.93
+    ija              long: n=18 dm 7.22 vs 8.37 dm較低 0.44 p=0.83  short: n=17 dm 6.53 vs 2.81 dm較低 0.35 p=0.19  mixed: n=18 dm 7.22 vs 4.48 dm較低 0.44 p=0.35
+    dj_lin           long: n=18 dm 3090.93 vs 2546.33 dm較低 0.44 p=0.93  short: n=17 dm 3367.51 vs 14257.81 dm較低 0.76 p=0.064  mixed: n=18 dm 3090.93 vs 19662.96 dm較低 0.83 p=0.012
+    dj_ang           long: n=18 dm 4669.58 vs 4835.25 dm較低 0.44 p=0.61  short: n=17 dm 4280.20 vs 12896.03 dm較低 0.88 p=0.0011  mixed: n=18 dm 4669.58 vs 8256.36 dm較低 0.61 p=0.17
+    max_vw           long: n=18 dm 1.16 vs 1.29 dm較低 0.50 p=0.93  short: n=17 dm 1.19 vs 0.58 dm較低 0.29 p=0.064  mixed: n=18 dm 1.16 vs 0.98 dm較低 0.39 p=0.37
+    min_clearance_m  long: n=18 dm 0.01 vs 0.01 dm較低 0.44 p=0.77  short: n=17 dm 0.01 vs 0.01 dm較低 0.47 p=0.83  mixed: n=18 dm 0.01 vs 0.00 dm較低 0.28 p=0.14

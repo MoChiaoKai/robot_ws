@@ -1,0 +1,100 @@
+distmatch 500 {'cand': 30.3, 'distinct': 30.095, 'eff': 0.993, 'reach': 0.573, 'follow': 0.175, 'adv': 1.389, 'zero': 0.0}
+distmatch 1000 {'cand': 62.0, 'distinct': 59.833, 'eff': 0.967, 'reach': 0.434, 'follow': 0.383, 'adv': 3.62, 'zero': 0.0}
+distmatch 2000 {'cand': 125.485, 'distinct': 112.48, 'eff': 0.897, 'reach': 0.347, 'follow': 0.674, 'adv': 7.065, 'zero': 0.0}
+distmatch 3000 {'cand': 201.469, 'distinct': 164.122, 'eff': 0.816, 'reach': 0.291, 'follow': 0.865, 'adv': 9.746, 'zero': 0.0}
+distmatch 4000 {'cand': 275.766, 'distinct': 204.368, 'eff': 0.744, 'reach': 0.253, 'follow': 0.932, 'adv': 11.77, 'zero': 0.0}
+distmatch_uniq 500 {'cand': 30.28, 'distinct': 30.093, 'eff': 0.993, 'reach': 0.573, 'follow': 0.175, 'adv': 1.389, 'zero': 0.0}
+distmatch_uniq 1000 {'cand': 61.86, 'distinct': 60.87, 'eff': 0.985, 'reach': 0.437, 'follow': 0.378, 'adv': 3.597, 'zero': 0.0}
+distmatch_uniq 2000 {'cand': 128.589, 'distinct': 124.554, 'eff': 0.969, 'reach': 0.344, 'follow': 0.692, 'adv': 7.29, 'zero': 0.0}
+distmatch_uniq 3000 {'cand': 200.67, 'distinct': 189.084, 'eff': 0.943, 'reach': 0.297, 'follow': 0.86, 'adv': 9.616, 'zero': 0.0}
+distmatch_uniq 4000 {'cand': 271.365, 'distinct': 247.834, 'eff': 0.914, 'reach': 0.265, 'follow': 0.932, 'adv': 11.237, 'zero': 0.0}
+long 500 {'cand': 10.679, 'distinct': 10.675, 'eff': 1.0, 'reach': 1.038, 'follow': 0.004, 'adv': 0.042, 'zero': 0.0}
+long 1000 {'cand': 22.302, 'distinct': 22.229, 'eff': 0.997, 'reach': 0.895, 'follow': 0.008, 'adv': 0.127, 'zero': 0.0}
+long 2000 {'cand': 45.171, 'distinct': 44.938, 'eff': 0.995, 'reach': 0.837, 'follow': 0.009, 'adv': 0.139, 'zero': 0.0}
+long 3000 {'cand': 64.952, 'distinct': 64.336, 'eff': 0.991, 'reach': 0.795, 'follow': 0.013, 'adv': 0.187, 'zero': 0.0}
+long 4000 {'cand': 85.809, 'distinct': 84.677, 'eff': 0.987, 'reach': 0.765, 'follow': 0.014, 'adv': 0.199, 'zero': 0.0}
+distmatch_quota_b1 500 {'cand': 54.497, 'distinct': 52.553, 'eff': 0.969, 'reach': 0.315, 'follow': 0.733, 'adv': 7.51, 'zero': 0.003}
+distmatch_quota_b1 1000 {'cand': 105.984, 'distinct': 99.558, 'eff': 0.945, 'reach': 0.29, 'follow': 0.839, 'adv': 9.331, 'zero': 0.0}
+distmatch_quota_b1 2000 {'cand': 209.277, 'distinct': 194.894, 'eff': 0.937, 'reach': 0.273, 'follow': 0.901, 'adv': 10.642, 'zero': 0.0}
+distmatch_quota_b1 3000 {'cand': 308.874, 'distinct': 282.163, 'eff': 0.92, 'reach': 0.251, 'follow': 0.923, 'adv': 11.448, 'zero': 0.0}
+distmatch_quota_b1 4000 {'cand': 409.284, 'distinct': 369.191, 'eff': 0.909, 'reach': 0.243, 'follow': 0.932, 'adv': 12.06, 'zero': 0.0}
+distmatch_quota_b0.5 500 {'cand': 48.288, 'distinct': 45.963, 'eff': 0.956, 'reach': 0.317, 'follow': 0.724, 'adv': 7.131, 'zero': 0.0}
+distmatch_quota_b0.5 1000 {'cand': 88.036, 'distinct': 82.035, 'eff': 0.935, 'reach': 0.286, 'follow': 0.834, 'adv': 8.477, 'zero': 0.0}
+distmatch_quota_b0.5 2000 {'cand': 169.55, 'distinct': 154.198, 'eff': 0.913, 'reach': 0.265, 'follow': 0.912, 'adv': 10.083, 'zero': 0.0}
+distmatch_quota_b0.5 3000 {'cand': 249.349, 'distinct': 225.884, 'eff': 0.91, 'reach': 0.255, 'follow': 0.928, 'adv': 10.847, 'zero': 0.0}
+distmatch_quota_b0.5 4000 {'cand': 336.329, 'distinct': 300.869, 'eff': 0.899, 'reach': 0.246, 'follow': 0.938, 'adv': 11.512, 'zero': 0.0}
+distmatch_quota_b0 500 {'cand': 27.116, 'distinct': 26.421, 'eff': 0.975, 'reach': 0.37, 'follow': 0.556, 'adv': 4.833, 'zero': 0.0}
+distmatch_quota_b0 1000 {'cand': 34.922, 'distinct': 33.462, 'eff': 0.959, 'reach': 0.338, 'follow': 0.668, 'adv': 5.695, 'zero': 0.0}
+distmatch_quota_b0 2000 {'cand': 68.909, 'distinct': 64.325, 'eff': 0.934, 'reach': 0.29, 'follow': 0.82, 'adv': 7.662, 'zero': 0.0}
+distmatch_quota_b0 3000 {'cand': 106.886, 'distinct': 99.213, 'eff': 0.928, 'reach': 0.278, 'follow': 0.882, 'adv': 8.58, 'zero': 0.0}
+distmatch_quota_b0 4000 {'cand': 152.696, 'distinct': 139.686, 'eff': 0.915, 'reach': 0.265, 'follow': 0.904, 'adv': 9.229, 'zero': 0.0}
+
+cand
+N                       500      1000     2000     3000     4000
+lib                                                             
+distmatch             30.300   62.000  125.485  201.469  275.766
+distmatch_uniq        30.280   61.860  128.589  200.670  271.365
+long                  10.679   22.302   45.171   64.952   85.809
+distmatch_quota_b1    54.497  105.984  209.277  308.874  409.284
+distmatch_quota_b0.5  48.288   88.036  169.550  249.349  336.329
+distmatch_quota_b0    27.116   34.922   68.909  106.886  152.696
+
+distinct
+N                       500     1000     2000     3000     4000
+lib                                                            
+distmatch             30.095  59.833  112.480  164.122  204.368
+distmatch_uniq        30.093  60.870  124.554  189.084  247.834
+long                  10.675  22.229   44.938   64.336   84.677
+distmatch_quota_b1    52.553  99.558  194.894  282.163  369.191
+distmatch_quota_b0.5  45.963  82.035  154.198  225.884  300.869
+distmatch_quota_b0    26.421  33.462   64.325   99.213  139.686
+
+eff
+N                      500    1000   2000   3000   4000
+lib                                                    
+distmatch             0.993  0.967  0.897  0.816  0.744
+distmatch_uniq        0.993  0.985  0.969  0.943  0.914
+long                  1.000  0.997  0.995  0.991  0.987
+distmatch_quota_b1    0.969  0.945  0.937  0.920  0.909
+distmatch_quota_b0.5  0.956  0.935  0.913  0.910  0.899
+distmatch_quota_b0    0.975  0.959  0.934  0.928  0.915
+
+reach
+N                      500    1000   2000   3000   4000
+lib                                                    
+distmatch             0.573  0.434  0.347  0.291  0.253
+distmatch_uniq        0.573  0.437  0.344  0.297  0.265
+long                  1.038  0.895  0.837  0.795  0.765
+distmatch_quota_b1    0.315  0.290  0.273  0.251  0.243
+distmatch_quota_b0.5  0.317  0.286  0.265  0.255  0.246
+distmatch_quota_b0    0.370  0.338  0.290  0.278  0.265
+
+follow
+N                      500    1000   2000   3000   4000
+lib                                                    
+distmatch             0.175  0.383  0.674  0.865  0.932
+distmatch_uniq        0.175  0.378  0.692  0.860  0.932
+long                  0.004  0.008  0.009  0.013  0.014
+distmatch_quota_b1    0.733  0.839  0.901  0.923  0.932
+distmatch_quota_b0.5  0.724  0.834  0.912  0.928  0.938
+distmatch_quota_b0    0.556  0.668  0.820  0.882  0.904
+
+adv
+N                      500    1000    2000    3000    4000
+lib                                                       
+distmatch             1.389  3.620   7.065   9.746  11.770
+distmatch_uniq        1.389  3.597   7.290   9.616  11.237
+long                  0.042  0.127   0.139   0.187   0.199
+distmatch_quota_b1    7.510  9.331  10.642  11.448  12.060
+distmatch_quota_b0.5  7.131  8.477  10.083  10.847  11.512
+distmatch_quota_b0    4.833  5.695   7.662   8.580   9.229
+
+zero
+N                      500   1000  2000  3000  4000
+lib                                                
+distmatch             0.000   0.0   0.0   0.0   0.0
+distmatch_uniq        0.000   0.0   0.0   0.0   0.0
+long                  0.000   0.0   0.0   0.0   0.0
+distmatch_quota_b1    0.003   0.0   0.0   0.0   0.0
+distmatch_quota_b0.5  0.000   0.0   0.0   0.0   0.0
+distmatch_quota_b0    0.000   0.0   0.0   0.0   0.0

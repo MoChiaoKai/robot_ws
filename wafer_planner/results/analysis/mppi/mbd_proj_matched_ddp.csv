@@ -1,0 +1,14 @@
+method,map,N,horizon,ddp_duration,duration_s,length_m,tortuosity,abs_turn_rad,gear_changes,reverse_dist_m,jerk_lin_max,jerk_lin_rms,jerk_ang_max,jerk_ang_rms,max_vw,slip_ok,min_clearance_m,collision_free,goal_dist_m,verified,rate,wall_s,n_solves,term_ok,slip_ok_all,no_reverse,bounds_ok,jerk_ok,collision_free_exact,bad
+mbd_matched,barn0,10000,54,5.5,5.5,5.035,1.117,2.1,0,0.0,4.07,1.83,5.79,2.12,1.183,True,-0.09,False,0.008,False,1.0434782608695652,2.58,1,True,True,True,True,True,False,"[""collision_free_exact""]"
+mbd_matched,barn0,1000,92,9.3,9.3,6.168,1.369,11.86,0,0.0,3.73,1.48,6.4,2.45,1.897,True,0.022,True,0.017,True,0.5858411082487385,3.98,1,True,True,True,True,True,True,[]
+mbd_matched,barn0,5000,54,5.5,5.5,4.635,1.028,1.92,0,0.0,2.59,1.33,3.63,1.62,0.871,True,0.007,True,0.018,True,0.8230314179062643,3.81,1,True,True,True,True,True,True,[]
+mbd_matched,barn0,8000,53,5.4,5.4,5.061,1.119,2.06,0,0.0,3.28,1.66,6.01,2.03,1.293,True,-0.094,False,0.017,False,0.8244444444444446,3.35,1,True,True,True,True,True,False,"[""collision_free_exact""]"
+mbd_matched,barn4,1000,64,6.5,6.5,1.623,3.165,11.03,0,0.0,3.5,1.58,7.16,3.97,1.751,True,0.0,True,4.141,False,0.4148148148148148,3.27,1,False,True,True,True,True,True,"[""term_ok""]"
+mbd_matched,barn4,3000,79,8.0,8.0,5.08,1.109,2.8,0,0.0,4.45,1.91,9.15,3.66,0.916,True,0.001,True,0.544,False,1.0239268058957343,3.71,1,False,True,True,True,True,True,"[""term_ok""]"
+mbd_matched,barn4,8000,57,5.8,20.7,9.248,3.853,2.78,1,2.403,4.67,1.19,8.61,2.13,3.004,True,-0.108,False,2.479,False,0.8312499999999999,3.15,1,False,True,False,True,True,False,"[""term_ok"", ""no_reverse"", ""collision_free_exact""]"
+mbd_matched,barn5,10000,38,3.9,4.0,4.893,1.168,2.42,0,0.0,4.99,3.04,7.81,2.9,2.799,True,0.002,True,0.178,True,0.6820512820512821,2.22,1,True,True,True,True,True,True,[]
+mbd_matched,barn5,1000,66,6.7,6.7,5.213,1.202,5.23,0,0.0,4.02,2.02,7.3,2.82,1.152,True,0.013,True,0.017,True,0.625,6.04,1,True,True,True,True,True,True,[]
+mbd_matched,barn5,3000,47,4.8,4.8,5.09,1.171,2.45,0,0.0,3.13,1.36,2.96,1.42,2.01,True,0.021,True,0.013,True,0.7334871948719793,2.17,1,True,True,True,True,True,True,[]
+mbd_matched,barn5,5000,40,4.1,4.1,5.013,1.169,2.43,0,0.0,4.98,2.4,5.87,2.33,2.633,True,0.004,True,0.072,True,0.4866411163422725,2.05,1,True,True,True,True,True,True,[]
+mbd_matched,barn5,500,59,6.0,6.0,7.36,1.703,8.72,0,0.0,4.57,1.69,5.83,2.44,5.357,True,0.007,True,0.033,True,0.7005665508608964,2.66,1,True,True,True,True,True,True,[]
+mbd_matched,barn5,8000,65,6.6,6.6,5.214,1.198,2.51,0,0.0,2.02,0.68,2.31,0.74,1.002,True,0.101,True,0.002,True,1.3017616213048318,2.88,1,True,True,True,True,True,True,[]
