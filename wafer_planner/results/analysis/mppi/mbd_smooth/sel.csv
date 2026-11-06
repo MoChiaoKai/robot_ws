@@ -1,0 +1,11 @@
+cfg,w,map,N,duration_s,length_m,tortuosity,abs_turn_rad,gear_changes,reverse_dist_m,jerk_lin_max,jerk_lin_rms,jerk_ang_max,jerk_ang_rms,max_vw,slip_ok,min_clearance_m,collision_free,goal_dist_m,verified,rate,wall_s,n_solves,term_ok,slip_ok_all,no_reverse,bounds_ok,jerk_ok,collision_free_exact,bad
+sel,"{""th_select"": true}",barn0,1000,6.2,4.715,1.048,2.26,0,0.0,2.81,1.18,3.75,1.42,0.821,True,0.047,True,0.027,True,0.4,2.77,1,True,True,True,True,True,True,[]
+sel,"{""th_select"": true}",barn0,3000,5.6,6.685,1.48,3.01,0,0.0,3.29,1.33,4.23,1.71,2.806,True,0.003,True,0.031,True,0.4,3.03,1,True,True,True,True,True,True,[]
+sel,"{""th_select"": true}",barn0,5000,5.7,6.709,1.48,3.0,0,0.0,3.14,1.24,4.13,1.65,2.775,True,0.004,True,0.029,True,0.4,3.03,1,True,True,True,True,True,True,[]
+sel,"{""th_select"": true}",barn0,500,12.5,7.815,1.747,15.96,0,0.0,4.19,1.61,7.59,3.44,2.713,True,0.006,True,0.184,True,0.4,12.79,1,True,True,True,True,True,True,[]
+sel,"{""th_select"": true}",barn0,8000,5.5,4.634,1.03,1.94,0,0.0,2.69,1.11,3.38,1.51,0.965,True,0.007,True,0.042,True,0.7,21.03,4,True,True,True,True,True,True,[]
+sel,"{""th_select"": true}",barn4,10000,5.9,5.327,1.172,2.95,0,0.0,2.01,1.04,5.71,2.14,1.65,True,0.002,True,0.158,True,0.4,24.28,1,True,True,True,True,True,True,[]
+sel,"{""th_select"": true}",barn4,1000,11.1,5.777,1.306,5.31,0,0.0,3.23,1.12,7.98,3.14,1.1,True,0.02,True,0.022,True,0.8,40.5,5,True,True,True,True,True,True,[]
+sel,"{""th_select"": true}",barn4,3000,21.6,6.446,1.517,6.8,0,0.0,4.12,1.04,7.87,1.83,2.284,True,0.0,True,0.569,False,0.8,39.86,9,False,True,True,True,True,True,"[""term_ok""]"
+sel,"{""th_select"": true}",barn4,5000,6.1,5.325,1.183,3.09,0,0.0,2.7,1.04,5.28,2.05,1.629,True,0.0,True,0.115,True,0.5,43.79,2,True,True,True,True,True,True,[]
+sel,"{""th_select"": true}",barn4,500,9.2,6.57,1.467,8.96,0,0.0,3.28,1.44,7.61,3.02,1.53,True,0.01,True,0.053,True,0.4,9.49,1,True,True,True,True,True,True,[]

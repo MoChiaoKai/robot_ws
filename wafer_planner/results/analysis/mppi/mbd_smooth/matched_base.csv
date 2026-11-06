@@ -1,0 +1,14 @@
+cfg,map,N,horizon,ddp_duration,ddp_jerk_lin_rms,ddp_jerk_ang_rms,ddp_min_clearance_m,duration_s,length_m,tortuosity,abs_turn_rad,gear_changes,reverse_dist_m,jerk_lin_max,jerk_lin_rms,jerk_ang_max,jerk_ang_rms,max_vw,slip_ok,min_clearance_m,collision_free,goal_dist_m,verified,rate,wall_s,n_solves,term_ok,slip_ok_all,no_reverse,bounds_ok,jerk_ok,collision_free_exact,bad
+base,barn0,10000,54,5.5,0.99,1.31,0.049,5.5,4.621,1.028,1.91,0,0.0,2.26,1.2,3.08,1.46,0.951,True,0.008,True,0.04,True,1.0434782608695652,2.46,1,True,True,True,True,True,True,[]
+base,barn0,1000,92,9.3,1.1,1.23,0.05,9.3,5.966,1.333,11.86,0,0.0,3.66,1.38,5.56,2.03,1.692,True,0.003,True,0.039,True,0.5858411082487385,3.81,1,True,True,True,True,True,True,[]
+base,barn0,5000,54,5.5,1.04,1.28,0.049,5.5,4.615,1.028,1.92,0,0.0,2.46,1.18,3.27,1.51,0.997,True,0.001,True,0.035,True,0.8230314179062643,3.67,1,True,True,True,True,True,True,[]
+base,barn0,8000,53,5.4,1.04,1.38,0.049,5.4,4.637,1.03,1.95,0,0.0,2.55,1.22,3.59,1.53,1.009,True,0.006,True,0.038,True,0.8244444444444446,3.22,1,True,True,True,True,True,True,[]
+base,barn4,1000,64,6.5,2.07,4.17,0.044,6.5,1.353,2.634,11.01,0,0.0,3.46,1.41,6.8,3.11,2.177,True,0.001,True,4.142,False,0.4148148148148148,3.16,1,False,True,True,True,True,True,"[""term_ok""]"
+base,barn4,3000,79,8.0,2.48,4.94,0.028,8.0,5.138,1.101,2.52,0,0.0,4.3,1.81,8.57,3.22,0.856,True,0.0,True,0.537,False,1.0239268058957343,3.59,1,False,True,True,True,True,True,"[""term_ok""]"
+base,barn4,8000,57,5.8,1.96,3.98,0.044,20.7,8.12,2.453,2.86,1,1.266,4.0,1.15,8.24,2.04,2.843,True,-0.144,False,1.469,False,0.8312499999999999,2.87,1,False,True,False,True,True,False,"[""term_ok"", ""no_reverse"", ""collision_free_exact""]"
+base,barn5,10000,38,3.9,3.16,2.6,0.047,4.0,4.808,1.171,2.41,0,0.0,4.99,2.79,7.32,2.75,2.81,True,0.002,True,0.269,False,0.6820512820512821,2.05,1,False,True,True,True,True,True,"[""term_ok""]"
+base,barn5,1000,66,6.7,1.39,2.52,0.047,6.7,4.87,1.121,5.18,0,0.0,4.01,1.91,5.67,2.13,1.026,True,0.009,True,0.01,True,0.625,5.79,1,True,True,True,True,True,True,[]
+base,barn5,3000,47,4.8,1.94,3.41,0.047,4.8,5.117,1.178,2.48,0,0.0,3.4,1.42,2.71,1.48,2.035,True,0.046,True,0.023,True,0.7334871948719793,2.08,1,True,True,True,True,True,True,[]
+base,barn5,5000,40,4.1,2.27,2.16,0.049,4.2,4.947,1.169,2.41,0,0.0,4.98,2.29,5.9,2.36,2.608,True,0.004,True,0.14,True,0.4866411163422725,1.97,1,True,True,True,True,True,True,[]
+base,barn5,500,59,6.0,0.63,0.69,0.05,6.1,7.215,1.681,8.72,0,0.0,4.49,1.72,5.65,2.43,5.177,True,0.007,True,0.061,True,0.7005665508608964,2.57,1,True,True,True,True,True,True,[]
+base,barn5,8000,65,6.6,0.48,0.52,0.05,6.6,5.218,1.2,2.52,0,0.0,1.69,0.63,1.79,0.65,1.046,True,0.109,True,0.004,True,1.3017616213048318,2.75,1,True,True,True,True,True,True,[]

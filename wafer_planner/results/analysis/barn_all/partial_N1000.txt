@@ -1,0 +1,59 @@
+地圖 260 張, N = [1000, 2000], 共 1959 次
+
+=== N = 1000 (中位數; 成功率為比例; t_feas_mean = 平均, 失敗記 120 s)
+                  β=0   β=0.25    β=0.5  原版 distmatch     long     short    mixed
+粗略解成功           1.000    1.000    1.000         1.000    0.965     0.942    0.981
+DDP 後可行         0.992    0.992    0.996         0.973    0.877     0.904    0.927
+t_raw_first     1.170    2.680    4.150         5.130    2.970    18.520    9.260
+t_feas_first    1.670    3.010    4.580         6.320    9.650    24.490   15.160
+coarse_cost     5.100    4.800    4.700         8.600   24.400    34.400   32.400
+ddp_cost        4.500    4.400    4.400         6.500   13.600    16.500   15.400
+ddp_length      4.750    4.730    4.730         5.190    6.000     5.620    5.810
+cand_per_exp   30.250   60.910   76.210        51.300   18.910    26.330   22.790
+expands       117.500  117.000  140.500       273.500  518.000  1033.000  727.000
+t_feas_mean     3.530    6.420    8.350        12.130   28.300    37.220   27.340
+
+  對 long 成對 (同地圖):
+    β=0: solved_raw 只有long:只有它 0:9 p=0.0039; feasible 只有long:只有它 2:32 p=<0.001; t_feas_first 9.65->1.67 (n=260, 它較小 98%, p=<0.001); ddp_cost 13.50->4.45 (n=226, 它較小 99%, p=<0.001); coarse_cost 24.40->5.10 (n=251, 它較小 100%, p=<0.001)
+    β=0.25: solved_raw 只有long:只有它 0:9 p=0.0039; feasible 只有long:只有它 2:32 p=<0.001; t_feas_first 9.65->3.01 (n=260, 它較小 83%, p=<0.001); ddp_cost 13.60->4.40 (n=226, 它較小 99%, p=<0.001); coarse_cost 24.40->4.80 (n=251, 它較小 100%, p=<0.001)
+    β=0.5: solved_raw 只有long:只有它 0:9 p=0.0039; feasible 只有long:只有它 1:32 p=<0.001; t_feas_first 9.65->4.58 (n=260, 它較小 76%, p=<0.001); ddp_cost 13.50->4.40 (n=227, 它較小 100%, p=<0.001); coarse_cost 24.40->4.70 (n=251, 它較小 100%, p=<0.001)
+    原版 distmatch: solved_raw 只有long:只有它 0:9 p=0.0039; feasible 只有long:只有它 6:31 p=<0.001; t_feas_first 9.65->6.32 (n=260, 它較小 67%, p=<0.001); ddp_cost 13.40->6.50 (n=222, 它較小 92%, p=<0.001); coarse_cost 24.40->8.60 (n=251, 它較小 99%, p=<0.001)
+    short: solved_raw 只有long:只有它 13:7 p=0.26; feasible 只有long:只有它 18:25 p=0.36; t_feas_first 9.65->24.49 (n=260, 它較小 24%, p=<0.001); ddp_cost 13.80->16.70 (n=210, 它較小 31%, p=<0.001); coarse_cost 24.40->34.40 (n=238, 它較小 13%, p=<0.001)
+    mixed: solved_raw 只有long:只有它 4:8 p=0.39; feasible 只有long:只有它 15:28 p=0.066; t_feas_first 9.65->15.16 (n=260, 它較小 30%, p=<0.001); ddp_cost 13.50->15.30 (n=213, 它較小 38%, p=<0.001); coarse_cost 24.40->32.40 (n=247, 它較小 22%, p=<0.001)
+
+  對 β=0 成對 (同地圖):
+    β=0.25: solved_raw 只有β=0:只有它 0:0 p=1; feasible 只有β=0:只有它 2:2 p=1; t_feas_first 1.67->3.01 (n=260, 它較小 20%, p=<0.001); ddp_cost 4.50->4.40 (n=256, 它較小 52%, p=0.022); coarse_cost 5.10->4.80 (n=260, 它較小 67%, p=<0.001)
+    β=0.5: solved_raw 只有β=0:只有它 0:0 p=1; feasible 只有β=0:只有它 1:2 p=1; t_feas_first 1.67->4.58 (n=260, 它較小 9%, p=<0.001); ddp_cost 4.50->4.40 (n=257, 它較小 54%, p=<0.001); coarse_cost 5.10->4.70 (n=260, 它較小 77%, p=<0.001)
+    原版 distmatch: solved_raw 只有β=0:只有它 0:0 p=1; feasible 只有β=0:只有它 7:2 p=0.18; t_feas_first 1.67->6.32 (n=260, 它較小 7%, p=<0.001); ddp_cost 4.50->6.50 (n=251, 它較小 19%, p=<0.001); coarse_cost 5.10->8.60 (n=260, 它較小 5%, p=<0.001)
+    long: solved_raw 只有β=0:只有它 9:0 p=0.0039; feasible 只有β=0:只有它 32:2 p=<0.001; t_feas_first 1.67->9.65 (n=260, 它較小 2%, p=<0.001); ddp_cost 4.45->13.50 (n=226, 它較小 1%, p=<0.001); coarse_cost 5.10->24.40 (n=251, 它較小 0%, p=<0.001)
+    short: solved_raw 只有β=0:只有它 15:0 p=<0.001; feasible 只有β=0:只有它 25:2 p=<0.001; t_feas_first 1.67->24.49 (n=260, 它較小 1%, p=<0.001); ddp_cost 4.40->16.50 (n=233, 它較小 0%, p=<0.001); coarse_cost 5.10->34.40 (n=245, 它較小 0%, p=<0.001)
+    mixed: solved_raw 只有β=0:只有它 5:0 p=0.062; feasible 只有β=0:只有它 19:2 p=<0.001; t_feas_first 1.67->15.16 (n=260, 它較小 1%, p=<0.001); ddp_cost 4.40->15.40 (n=239, 它較小 0%, p=<0.001); coarse_cost 5.10->32.40 (n=255, 它較小 0%, p=<0.001)
+
+=== N = 2000 (中位數; 成功率為比例; t_feas_mean = 平均, 失敗記 120 s)
+                  β=0  β=0.25  β=0.5  原版 distmatch  long  short  mixed
+粗略解成功           1.000     NaN    NaN           NaN   NaN    NaN    NaN
+DDP 後可行         0.978     NaN    NaN           NaN   NaN    NaN    NaN
+t_raw_first     2.480     NaN    NaN           NaN   NaN    NaN    NaN
+t_feas_first    2.720     NaN    NaN           NaN   NaN    NaN    NaN
+coarse_cost     4.500     NaN    NaN           NaN   NaN    NaN    NaN
+ddp_cost        4.300     NaN    NaN           NaN   NaN    NaN    NaN
+ddp_length      4.700     NaN    NaN           NaN   NaN    NaN    NaN
+cand_per_exp   62.170     NaN    NaN           NaN   NaN    NaN    NaN
+expands       102.000     NaN    NaN           NaN   NaN    NaN    NaN
+t_feas_mean     6.200     NaN    NaN           NaN   NaN    NaN    NaN
+
+  對 long 成對 (同地圖):
+    β=0: solved_raw 只有long:只有它 0:0 p=1; feasible 只有long:只有它 0:0 p=1; t_feas_first nan->nan (n=0, 它較小 nan%, p=1); ddp_cost nan->nan (n=0, 它較小 nan%, p=1); coarse_cost nan->nan (n=0, 它較小 nan%, p=1)
+    β=0.25: solved_raw 只有long:只有它 0:0 p=1; feasible 只有long:只有它 0:0 p=1; t_feas_first nan->nan (n=0, 它較小 nan%, p=1); ddp_cost nan->nan (n=0, 它較小 nan%, p=1); coarse_cost nan->nan (n=0, 它較小 nan%, p=1)
+    β=0.5: solved_raw 只有long:只有它 0:0 p=1; feasible 只有long:只有它 0:0 p=1; t_feas_first nan->nan (n=0, 它較小 nan%, p=1); ddp_cost nan->nan (n=0, 它較小 nan%, p=1); coarse_cost nan->nan (n=0, 它較小 nan%, p=1)
+    原版 distmatch: solved_raw 只有long:只有它 0:0 p=1; feasible 只有long:只有它 0:0 p=1; t_feas_first nan->nan (n=0, 它較小 nan%, p=1); ddp_cost nan->nan (n=0, 它較小 nan%, p=1); coarse_cost nan->nan (n=0, 它較小 nan%, p=1)
+    short: solved_raw 只有long:只有它 0:0 p=1; feasible 只有long:只有它 0:0 p=1; t_feas_first nan->nan (n=0, 它較小 nan%, p=1); ddp_cost nan->nan (n=0, 它較小 nan%, p=1); coarse_cost nan->nan (n=0, 它較小 nan%, p=1)
+    mixed: solved_raw 只有long:只有它 0:0 p=1; feasible 只有long:只有它 0:0 p=1; t_feas_first nan->nan (n=0, 它較小 nan%, p=1); ddp_cost nan->nan (n=0, 它較小 nan%, p=1); coarse_cost nan->nan (n=0, 它較小 nan%, p=1)
+
+  對 β=0 成對 (同地圖):
+    β=0.25: solved_raw 只有β=0:只有它 0:0 p=1; feasible 只有β=0:只有它 0:0 p=1; t_feas_first nan->nan (n=0, 它較小 nan%, p=1); ddp_cost nan->nan (n=0, 它較小 nan%, p=1); coarse_cost nan->nan (n=0, 它較小 nan%, p=1)
+    β=0.5: solved_raw 只有β=0:只有它 0:0 p=1; feasible 只有β=0:只有它 0:0 p=1; t_feas_first nan->nan (n=0, 它較小 nan%, p=1); ddp_cost nan->nan (n=0, 它較小 nan%, p=1); coarse_cost nan->nan (n=0, 它較小 nan%, p=1)
+    原版 distmatch: solved_raw 只有β=0:只有它 0:0 p=1; feasible 只有β=0:只有它 0:0 p=1; t_feas_first nan->nan (n=0, 它較小 nan%, p=1); ddp_cost nan->nan (n=0, 它較小 nan%, p=1); coarse_cost nan->nan (n=0, 它較小 nan%, p=1)
+    long: solved_raw 只有β=0:只有它 0:0 p=1; feasible 只有β=0:只有它 0:0 p=1; t_feas_first nan->nan (n=0, 它較小 nan%, p=1); ddp_cost nan->nan (n=0, 它較小 nan%, p=1); coarse_cost nan->nan (n=0, 它較小 nan%, p=1)
+    short: solved_raw 只有β=0:只有它 0:0 p=1; feasible 只有β=0:只有它 0:0 p=1; t_feas_first nan->nan (n=0, 它較小 nan%, p=1); ddp_cost nan->nan (n=0, 它較小 nan%, p=1); coarse_cost nan->nan (n=0, 它較小 nan%, p=1)
+    mixed: solved_raw 只有β=0:只有它 0:0 p=1; feasible 只有β=0:只有它 0:0 p=1; t_feas_first nan->nan (n=0, 它較小 nan%, p=1); ddp_cost nan->nan (n=0, 它較小 nan%, p=1); coarse_cost nan->nan (n=0, 它較小 nan%, p=1)
