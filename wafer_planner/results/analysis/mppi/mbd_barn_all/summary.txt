@@ -1,0 +1,76 @@
+路線: distmatch_quota_b0 N=1000, db-A* 有解 257 條 (排除 ['barn0', 'barn4', 'barn5'])
+
+方法                        通過 duration_s jerk_lin_r jerk_ang_r dimless_li jerk_lin_m jerk_ang_m min_cleara reverse_di     wall_s
+ddp_fair            239/ 257      4.300      1.980      2.100   1087.118      5.000      4.980      0.047      0.000     28.870
+trk_s5              244/ 257      5.100      1.600      1.380   1013.275      3.710      3.355      0.007      0.000     18.205
+j16m10d4            241/ 257      5.200      1.630      1.420   1159.758      3.710      3.440      0.012      0.000     16.960
+matched_trk_s5      171/ 239      4.600      1.590      1.340   1031.685      3.820      3.300      0.010      0.000      5.480
+matched_j16m10d4    152/ 239      4.400      1.700      1.325   1063.933      3.885      3.185      0.014      0.000      2.610
+
+未通過的檢查項目 (次數):
+  ddp_fair           {'collision_free_exact': 16, 'term_ok': 5, 'bounds_ok': 5}
+  trk_s5             {'term_ok': 11, 'collision_free_exact': 2}
+  j16m10d4           {'term_ok': 13, 'collision_free_exact': 3}
+  matched_trk_s5     {'term_ok': 65, 'collision_free_exact': 2, 'no_reverse': 1}
+  matched_j16m10d4   {'term_ok': 81, 'collision_free_exact': 12, 'no_reverse': 3}
+
+trk_s5 vs j16m10d4: 配對 257 條; 通過 244 vs 241 (只有 trk_s5 過 10, 只有 j16m10d4 過 7, McNemar p=0.629)
+  兩者都通過 n=234:  中位數 trk_s5 / j16m10d4   成對中位比   trk_s5 較低的比例   Wilcoxon p
+  duration_s          4.900 /    5.200    1.000   21.4%   1.1e-06
+  jerk_lin_rms        1.605 /    1.630    0.975   64.1%   8.1e-11
+  jerk_ang_rms        1.315 /    1.400    0.979   59.8%   5e-07
+  dimless_lin       998.385 / 1146.016    0.877   75.2%   2.7e-23
+  jerk_lin_max        3.710 /    3.720    0.986   60.3%   1.8e-07
+  jerk_ang_max        3.335 /    3.400    1.000   41.9%   0.37
+  min_clearance_m     0.007 /    0.012    1.000   36.8%   0.81
+  reverse_dist_m      0.000 /    0.000      nan    0.0%   nan
+  wall_s             17.325 /   15.810    1.310   16.2%   1.3e-18
+
+trk_s5 vs ddp_fair: 配對 257 條; 通過 244 vs 239 (只有 trk_s5 過 14, 只有 ddp_fair 過 9, McNemar p=0.405)
+  兩者都通過 n=230:  中位數 trk_s5 / ddp_fair   成對中位比   trk_s5 較低的比例   Wilcoxon p
+  duration_s          4.900 /    4.300    1.049   40.0%   0.059
+  jerk_lin_rms        1.600 /    1.990    0.796   63.9%   1.3e-07
+  jerk_ang_rms        1.315 /    2.060    0.668   73.5%   1.4e-14
+  dimless_lin      1009.765 / 1056.709    1.004   48.7%   0.11
+  jerk_lin_max        3.680 /    5.000    0.865   73.9%   3.6e-09
+  jerk_ang_max        3.340 /    4.930    0.693   70.4%   3e-15
+  min_clearance_m     0.007 /    0.047    0.184   75.7%   2.8e-23
+  reverse_dist_m      0.000 /    0.000      nan    0.0%   nan
+  wall_s             17.475 /   27.885    0.536   68.7%   1.5e-09
+
+j16m10d4 vs ddp_fair: 配對 257 條; 通過 241 vs 239 (只有 j16m10d4 過 10, 只有 ddp_fair 過 8, McNemar p=0.815)
+  兩者都通過 n=231:  中位數 j16m10d4 / ddp_fair   成對中位比   j16m10d4 較低的比例   Wilcoxon p
+  duration_s          5.200 /    4.300    1.081   33.3%   3.6e-05
+  jerk_lin_rms        1.630 /    1.960    0.836   60.2%   5.7e-06
+  jerk_ang_rms        1.400 /    2.020    0.695   69.3%   1.5e-11
+  dimless_lin      1152.457 / 1057.692    1.239   35.5%   1.1e-05
+  jerk_lin_max        3.690 /    5.000    0.866   71.9%   5e-07
+  jerk_ang_max        3.430 /    4.870    0.717   71.4%   3.5e-13
+  min_clearance_m     0.012 /    0.047    0.271   75.3%   7.1e-23
+  reverse_dist_m      0.000 /    0.000      nan    0.0%   nan
+  wall_s             16.780 /   28.230    0.424   72.7%   3.2e-12
+
+matched_trk_s5 vs ddp_fair: 配對 239 條; 通過 171 vs 239 (只有 matched_trk_s5 過 0, 只有 ddp_fair 過 68, McNemar p=6.78e-21)
+  兩者都通過 n=171:  中位數 matched_trk_s5 / ddp_fair   成對中位比   matched_trk_s5 較低的比例   Wilcoxon p
+  duration_s          4.600 /    4.600    1.000    0.0%   6.3e-06
+  jerk_lin_rms        1.590 /    1.760    1.038   37.4%   0.098
+  jerk_ang_rms        1.340 /    1.780    0.893   62.6%   2.9e-08
+  dimless_lin      1031.685 /  934.544    1.146   30.4%   0.0013
+  jerk_lin_max        3.820 /    4.740    0.988   69.6%   0.00027
+  jerk_ang_max        3.300 /    4.330    0.904   60.2%   6e-07
+  min_clearance_m     0.010 /    0.048    0.243   77.2%   2.1e-16
+  reverse_dist_m      0.000 /    0.000      nan    0.0%   nan
+  wall_s              5.480 /   29.880    0.170   98.8%   9.1e-30
+
+matched_j16m10d4 vs ddp_fair: 配對 239 條; 通過 152 vs 239 (只有 matched_j16m10d4 過 0, 只有 ddp_fair 過 87, McNemar p=1.29e-26)
+  兩者都通過 n=152:  中位數 matched_j16m10d4 / ddp_fair   成對中位比   matched_j16m10d4 較低的比例   Wilcoxon p
+  duration_s          4.400 /    4.400    1.000    0.0%   4.2e-06
+  jerk_lin_rms        1.700 /    1.790    1.054   28.9%   0.0011
+  jerk_ang_rms        1.325 /    1.665    0.936   57.2%   6.1e-05
+  dimless_lin      1063.933 /  920.480    1.199   21.7%   1.4e-05
+  jerk_lin_max        3.885 /    4.890    0.995   61.2%   0.12
+  jerk_ang_max        3.185 /    4.205    0.901   63.2%   1.7e-06
+  min_clearance_m     0.014 /    0.048    0.318   71.1%   5.4e-13
+  reverse_dist_m      0.000 /    0.000      nan    0.0%   nan
+  wall_s              2.610 /   29.625    0.080   98.7%   1.2e-26
+done
