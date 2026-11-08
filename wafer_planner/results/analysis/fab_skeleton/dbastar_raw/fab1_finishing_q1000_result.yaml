@@ -1,0 +1,76 @@
+alg: dbastar
+time_stamp: 08-11-2026--15-15-28
+env_file: /home/mo/robot_ws/wafer_planner/data/envs/fab/fab1_finishing.yaml
+cfg_file: 
+results_file: /tmp/claude-1000/-home-mo-robot-ws/1432eb15-0516-4a5b-bae0-416b0b2176f8/scratchpad/fab/dbastar/fab1_finishing_q1000_result.yaml
+options dbastar:
+  fix_seed: 1
+  new_invariance: 0
+  connect_radius_h: 0.5
+  use_collision_shape: 1
+  delta: 0.8
+  alpha: 0.5
+  maxCost: inf
+  heuristic: 1
+  max_motions: 10000000000
+  heu_resolution: 0.5
+  delta_factor_goal: 1
+  cost_delta_factor: 1
+  num_sample_trials: 20000
+  max_expands: 1000000
+  cut_actions: 0
+  limit_branching_factor: 1000000
+  debug: 0
+  add_after_expand: 0
+  motionsFile: /home/mo/robot_ws/wafer_planner/data/primitives/distmatch_quota_b0/jackal_primitives_1000_distmatch_quota_b0.bin
+  outFile: /tmp/claude-1000/-home-mo-robot-ws/1432eb15-0516-4a5b-bae0-416b0b2176f8/scratchpad/fab/dbastar/fab1_finishing_q1000_traj.yaml
+  search_timelimit: 300000
+  max_size_heu_map: 4000
+  heu_map_file: 
+  heu_connection_radius: 1
+  use_nigh_nn: 1
+  check_cols: 1
+  weight_jerk: 0.05
+  anytime_search: 0
+  bin_file: 
+  bin_neighbors: 0
+  weight_reverse: 0
+  weight_gear: 0
+  weight_turn: 0
+  sdf_k_narrow: 0
+  sdf_k_open: 0
+  sdf_d_narrow: 0.3
+  sdf_d_open: 0.8
+  sdf_w_progress: 1
+  sdf_clearance_cap: 1
+  sdf_resolution: 0.02
+cost: 23.3
+solved: 1
+cost_with_delta_time: -1
+time_search: 92164.7
+data:
+  build_heuristic: 17792.837947
+  check_bounds: 4.344912
+  delta: 0.800000
+  expands: 5027
+  motions_tree_size: 0
+  num_col_motions: 173836
+  num_nn_motions: 0
+  num_nn_states: 0
+  num_primitives: 1000
+  prepare_time: 0.000000
+  solved: 1
+  states_tree_size: 0
+  terminate_status: SOLVED
+  time_alloc_primitive: 0.000000
+  time_collisions: 4931.879516
+  time_hfun: 13029.411770
+  time_lazy_expand: 2458.709345
+  time_nearestMotion: 2439.112179
+  time_nearestNode: 62161.232907
+  time_nearestNode_add: 1430.755981
+  time_nearestNode_search: 60730.476926
+  time_queue: 65.243136
+  time_search: 92164.739474
+  time_transform_primitive: 6031.560413
+  total_time: 0.000000

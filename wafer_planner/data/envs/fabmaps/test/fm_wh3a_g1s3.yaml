@@ -1,0 +1,70 @@
+# movingai/warehouse-20-40-10-2-1.map 比例 1.0 裁窗 (35, 50, 32, 24); 細格 0.1 m, 20 個方塊; 停靠點 -> 停靠點
+name: jackal-fm_wh3a_g1s3
+environment:
+  min: [0.0, 0.0]
+  max: [32.4, 24.4]
+  obstacles:
+  - type: box
+    center: [16.2, 24.3]
+    size: [32.4, 0.2]
+  - type: box
+    center: [0.1, 12.1]
+    size: [0.2, 24.2]
+  - type: box
+    center: [21.2, 23.2]
+    size: [10.0, 2.0]
+  - type: box
+    center: [29.8, 23.2]
+    size: [5.2, 2.0]
+  - type: box
+    center: [32.3, 11.1]
+    size: [0.2, 22.2]
+  - type: box
+    center: [21.2, 20.2]
+    size: [10.0, 2.0]
+  - type: box
+    center: [29.7, 20.2]
+    size: [5.0, 2.0]
+  - type: box
+    center: [21.2, 17.2]
+    size: [10.0, 2.0]
+  - type: box
+    center: [29.7, 17.2]
+    size: [5.0, 2.0]
+  - type: box
+    center: [21.2, 14.2]
+    size: [10.0, 2.0]
+  - type: box
+    center: [29.7, 14.2]
+    size: [5.0, 2.0]
+  - type: box
+    center: [21.2, 11.2]
+    size: [10.0, 2.0]
+  - type: box
+    center: [29.7, 11.2]
+    size: [5.0, 2.0]
+  - type: box
+    center: [21.2, 8.2]
+    size: [10.0, 2.0]
+  - type: box
+    center: [29.7, 8.2]
+    size: [5.0, 2.0]
+  - type: box
+    center: [21.2, 5.2]
+    size: [10.0, 2.0]
+  - type: box
+    center: [29.7, 5.2]
+    size: [5.0, 2.0]
+  - type: box
+    center: [21.2, 2.2]
+    size: [10.0, 2.0]
+  - type: box
+    center: [29.7, 2.2]
+    size: [5.0, 2.0]
+  - type: box
+    center: [16.2, 0.1]
+    size: [32.0, 0.2]
+robots:
+- type: jackal
+  start: [1.692, 23.7081, 1.5708, 0.0, 0.0]
+  goal: [15.5771, 7.3558, 0.0, 0.0, 0.0]

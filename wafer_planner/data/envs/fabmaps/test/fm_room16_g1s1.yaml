@@ -1,0 +1,79 @@
+# movingai/room-64-64-16.map 比例 1.0 裁窗 (8, 0, 40, 32); 細格 0.1 m, 23 個方塊; 停靠點 -> 停靠點
+name: jackal-fm_room16_g1s1
+environment:
+  min: [0.0, 0.0]
+  max: [40.4, 32.4]
+  obstacles:
+  - type: box
+    center: [20.2, 32.3]
+    size: [40.4, 0.2]
+  - type: box
+    center: [2.1, 31.7]
+    size: [4.2, 1.0]
+  - type: box
+    center: [11.2, 31.7]
+    size: [12.0, 1.0]
+  - type: box
+    center: [18.7, 31.7]
+    size: [1.0, 1.0]
+  - type: box
+    center: [26.2, 31.7]
+    size: [12.0, 1.0]
+  - type: box
+    center: [34.2, 31.7]
+    size: [2.0, 1.0]
+  - type: box
+    center: [38.3, 31.7]
+    size: [4.2, 1.0]
+  - type: box
+    center: [0.1, 15.6]
+    size: [0.2, 31.2]
+  - type: box
+    center: [8.7, 27.2]
+    size: [1.0, 8.0]
+  - type: box
+    center: [24.7, 26.2]
+    size: [1.0, 10.0]
+  - type: box
+    center: [40.3, 15.6]
+    size: [0.2, 31.2]
+  - type: box
+    center: [8.7, 21.7]
+    size: [1.0, 1.0]
+  - type: box
+    center: [8.7, 10.1]
+    size: [1.0, 20.2]
+  - type: box
+    center: [24.7, 19.2]
+    size: [1.0, 2.0]
+  - type: box
+    center: [24.7, 14.7]
+    size: [1.0, 5.0]
+  - type: box
+    center: [4.2, 8.1]
+    size: [8.0, 16.2]
+  - type: box
+    center: [16.7, 15.7]
+    size: [15.0, 1.0]
+  - type: box
+    center: [27.2, 15.7]
+    size: [4.0, 1.0]
+  - type: box
+    center: [31.7, 15.7]
+    size: [3.0, 1.0]
+  - type: box
+    center: [37.2, 15.7]
+    size: [6.0, 1.0]
+  - type: box
+    center: [24.7, 5.6]
+    size: [1.0, 11.2]
+  - type: box
+    center: [16.7, 0.1]
+    size: [15.0, 0.2]
+  - type: box
+    center: [32.7, 0.1]
+    size: [15.0, 0.2]
+robots:
+- type: jackal
+  start: [36.4196, 0.7771, -1.5708, 0.0, 0.0]
+  goal: [6.1443, 30.5536, 1.5708, 0.0, 0.0]
