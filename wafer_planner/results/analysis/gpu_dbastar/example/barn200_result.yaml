@@ -1,0 +1,58 @@
+alg: gpu_dbastar
+preset: cpu
+env_file: /home/mo/robot_ws/wafer_planner/data/envs/barn_test/barn200.yaml
+motionsFile: /home/mo/robot_ws/wafer_planner/data/primitives/distmatch_quota_d0.6_b0/jackal_primitives_8000_distmatch_quota_d0.6_b0.bin
+models_base_path: /home/mo/robot_ws/wafer_planner/data/models
+se2: 0
+options:
+  delta: 0.6
+  alpha: 0.5
+  batch: 32
+  heuristic: 1
+  heu_zero_vel: 0
+  bins: 0
+  bin_neighbors: 0
+  sdf_k_narrow: 0
+  sdf_k_open: 0
+  sdf_clearance_cap: 1
+  collision: box
+  eval_map: warp
+  loop: device
+  resolve: parallel
+  weight_jerk: 0.05
+  weight_reverse: 0
+  weight_gear: 0
+  weight_turn: 0
+  search_timelimit: 120000
+status: SOLVED
+solved: 1
+cost: 3.6
+cost_search: 4.44483
+time_search: 11.1417
+time_sdf: 1.37589
+time_upload: 149.819
+time_load: 697.442
+time_verify: 16.4882
+coarse_verified: 1
+coarse_first_bad: -1
+num_primitives: 8000
+disabled_primitives: 0
+data:
+  expands: 161
+  rounds: 5
+  nodes: 1926
+  candidates: 16475
+  checked: 16475
+  checked_pad32: 18752
+  t_eval_kernel_ms: 5.33811
+  collision_free: 5512
+  inserted: 1925
+  updated: 839
+  proposal_overflow: 0
+  conflict_overflow: 0
+  t_select_ms: 0.15872
+  t_filter_ms: 2.86618
+  t_eval_ms: 5.33811
+  t_dedup_ms: 1.99168
+  t_resolve_ms: 0.160768
+  resolve_passes: 17

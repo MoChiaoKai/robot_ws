@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU db-A* 全 GPU 流程</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fcfcfb; --card: #ffffff; --ink: #1f1f1e; --ink2: #52514e; --muted: #7a7972; --line: #e4e3df;
+  --cpu: #6b6a63; --cpu-bg: #f3f2ef;
+  --gpu: #2a78d6; --gpu-bg: #eef5fd;
+  --xfer: #c96a16; --xfer-bg: #fdf3ea;
+  --sync: #6250d6; --sync-bg: #f0eefc;
+  --ok: #1a8a5f; --ok-bg: #eaf6f0;
+  --old: #a3a29b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1a1a19; --card: #232322; --ink: #f0efec; --ink2: #c3c2b7; --muted: #9a998f; --line: #3a3a37;
+    --cpu: #b5b4ab; --cpu-bg: #2b2b29; --gpu: #5a9ef0; --gpu-bg: #1d2a3a; --xfer: #e39047; --xfer-bg: #34261a;
+    --sync: #9085e9; --sync-bg: #26233a; --ok: #3dbb8a; --ok-bg: #1b2e26; --old: #77766f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1a19; --card: #232322; --ink: #f0efec; --ink2: #c3c2b7; --muted: #9a998f; --line: #3a3a37;
+  --cpu: #b5b4ab; --cpu-bg: #2b2b29; --gpu: #5a9ef0; --gpu-bg: #1d2a3a; --xfer: #e39047; --xfer-bg: #34261a;
+  --sync: #9085e9; --sync-bg: #26233a; --ok: #3dbb8a; --ok-bg: #1b2e26; --old: #77766f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.6 "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 28px 16px 60px; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 36px 0 10px; }
+.sub { color: var(--ink2); margin: 0 0 12px; }
+code { font: 13px/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; background: var(--cpu-bg);
+  padding: 1px 5px; border-radius: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink2); margin: 10px 0 4px; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+  margin-right: 6px; vertical-align: -1px; border: 2px solid var(--c); background: var(--cb); }
+.lg-cpu { --c: var(--cpu); --cb: var(--cpu-bg); } .lg-gpu { --c: var(--gpu); --cb: var(--gpu-bg); }
+.lg-x { --c: var(--xfer); --cb: var(--xfer-bg); } .lg-s { --c: var(--sync); --cb: var(--sync-bg); }
+
+/* 泳道: CPU | GPU */
+.lanes { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; background: var(--card); }
+.lanes > div { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.lanes .hd { font-weight: 700; color: var(--ink2); background: var(--cpu-bg); font-size: 14px; }
+.lanes .hd.g { background: var(--gpu-bg); color: var(--gpu); }
+.lanes .when { font-weight: 700; font-size: 14px; color: var(--ink2); background: var(--bg); }
+.lanes .when small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.lanes .c { border-left: 1px solid var(--line); }
+.lanes .last { border-bottom: none; }
+.box { border-radius: 8px; padding: 6px 10px; margin: 4px 0; font-size: 14px; border: 1px solid var(--line); background: var(--card); }
+.box.cpu { border-left: 4px solid var(--cpu); }
+.box.gpu { border-left: 4px solid var(--gpu); background: var(--gpu-bg); }
+.box.x { border: 1.5px dashed var(--xfer); background: var(--xfer-bg); color: var(--ink); }
+.box.big { border-left: 6px solid var(--gpu); font-weight: 600; }
+.box .n { display: inline-block; min-width: 20px; height: 20px; border-radius: 10px; background: var(--xfer); color: #fff;
+  font-size: 12px; text-align: center; line-height: 20px; margin-right: 6px; font-weight: 700; }
+.note { font-size: 13px; color: var(--muted); }
+@media (max-width: 760px) {
+  .lanes { grid-template-columns: 1fr; }
+  .lanes .hd { display: none; }
+  .lanes .c { border-left: none; }
+}
+
+/* 常駐 kernel 內的階段 */
+.kernel { border: 2px solid var(--gpu); border-radius: 12px; padding: 14px; background: var(--card); position: relative; }
+.kernel-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.kernel-h b { color: var(--gpu); font-size: 16px; }
+.launch { display: inline-block; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--gpu);
+  background: var(--gpu-bg); border-radius: 4px; padding: 1px 6px; }
+.loop { position: relative; border: 2px dashed var(--line); border-radius: 12px; padding: 30px 12px 10px 44px; }
+.loop-label { position: absolute; top: 6px; left: 44px; font-weight: 700; color: var(--ink2); font-size: 14px; }
+.rail { position: absolute; left: 14px; top: 36px; bottom: 26px; width: 16px; border: 2px solid var(--muted);
+  border-right: none; border-radius: 10px 0 0 10px; }
+.rail::before { content: ""; position: absolute; right: -2px; top: -7px; border: 6px solid transparent; border-left: 9px solid var(--muted); }
+.st { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: start; background: var(--card);
+  border: 1px solid var(--line); border-left: 4px solid var(--gpu); border-radius: 8px; padding: 8px 12px; }
+.st .tag { font-weight: 800; color: var(--gpu); font-size: 15px; }
+.st .t { font-weight: 700; }
+.st .who { font-size: 13px; color: var(--ink2); }
+.st ul { margin: 2px 0 0; padding-left: 18px; }
+.st li { margin: 1px 0; }
+.st.new { border-left-color: var(--ok); }
+.st.new .tag { color: var(--ok); }
+.chip { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 10px; padding: 0 8px; margin-left: 6px; }
+.chip.new { color: var(--ok); border: 1px solid var(--ok); }
+.chip.old { color: var(--old); border: 1px solid var(--old); text-decoration: line-through; }
+.sync { display: flex; align-items: center; gap: 8px; margin: 5px 0; font-size: 12px; color: var(--sync); font-weight: 700; }
+.sync::before, .sync::after { content: ""; flex: 1; height: 2px; background: var(--sync); opacity: .55; }
+.decide { margin: 6px 0; padding: 6px 10px; border-radius: 8px; background: var(--sync-bg); font-size: 13px; color: var(--ink); }
+.sub-steps { margin: 6px 0 0; display: grid; gap: 4px; }
+.sub-steps div { background: var(--ok-bg); border-radius: 6px; padding: 4px 8px; font-size: 14px; }
+.end { margin-top: 10px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+th { color: var(--ink2); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.tbl-wrap { overflow-x: auto; }
+.good { color: var(--ok); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+<h1>GPU db-A* 整體流程（全 GPU 版）</h1>
+<p class="sub">預設 <code>--loop device --resolve parallel</code>。整個搜尋在<b>一個常駐 kernel</b> 裡跑完，階段之間用
+<code>grid.sync()</code> 等所有 block，中間不回 CPU。每次查詢和 CPU 只交換兩次：起終點進去、結果出來。
+程式：<code>gpu_planner/cpp_planner/src/gpu_dbastar/planner.cu</code> 的 <code>k_search</code>。</p>
+<div class="legend">
+  <span class="lg-cpu">CPU</span><span class="lg-gpu">GPU</span>
+  <span class="lg-x">CPU ↔ GPU 交換（編號 = 第幾次）</span><span class="lg-s">grid.sync（全部 block 等齊，約 1 µs）</span>
+</div>
+
+<h2>1. 整體：從基元庫到輸出</h2>
+<div class="lanes">
+  <div class="hd"></div><div class="hd c">CPU</div><div class="hd g c">GPU</div>
+
+  <div class="when">離線<small>做一次</small></div>
+  <div class="c"><div class="box cpu">產生基元庫（distmatch quota，去重）→ <code>.bin</code></div></div>
+  <div class="c"></div>
+
+  <div class="when">換地圖時<small>做一次</small></div>
+  <div class="c">
+    <div class="box cpu">讀基元庫、地圖、roadmap；基元轉成 SoA、分桶、先算好成本</div>
+  </div>
+  <div class="c">
+    <div class="box x"><span class="n">0</span>上傳：基元庫、障礙方塊（常數記憶體）、roadmap</div>
+    <div class="box gpu">建距離場 SDF（每格一個 thread → texture）</div>
+  </div>
+
+  <div class="when">每次查詢<small>這一段全在 GPU</small></div>
+  <div class="c">
+    <div class="box cpu">給起點、終點，發一次 kernel</div>
+  </div>
+  <div class="c">
+    <div class="box x"><span class="n">1</span>起點、終點進去；節點陣列歸零、放入起點</div>
+    <div class="box gpu big">常駐 kernel <code>k_search</code>：db-A* 搜尋（每輪 S1–S8，見第 2 節）＋ 沿父節點回溯</div>
+    <div class="box x"><span class="n">2</span>結果出來：狀態、cost、統計、解路徑（一次拷回）</div>
+  </div>
+
+  <div class="when last">之後</div>
+  <div class="c last">
+    <div class="box cpu">接成粗略軌跡、寫檔</div>
+    <div class="box cpu">DDP 精修（目前在 CPU，dynoplan）</div>
+  </div>
+  <div class="c last">
+    <div class="box gpu">⑥ 驗證（每個位姿一個 thread）</div>
+    <div class="box gpu">MBD / MPPI 精修（在 GPU）</div>
+    <p class="note" style="margin:4px 0 0">現在 DDP 還在 CPU，所以軌跡要出 GPU 一次；精修全部換成 GPU 版以後，粗略路徑可以直接留在 GPU 上接下去。</p>
+  </div>
+</div>
+
+<h2>2. 常駐 kernel 裡的每一輪</h2>
+<div class="kernel">
+  <div class="kernel-h">
+    <b>k_search（一次 cooperative launch）</b>
+    <span class="launch">GTX 1060：50 個 block（每個 SM 5 個）× 256 thread = 12,800 個 thread，全部同時在 GPU 上</span>
+  </div>
+  <p class="note" style="margin:0 0 8px">每個 thread 用迴圈輪流處理多個工作（grid-stride）。需要的數量（取出幾個、候選總數 E、提案數 P、新增數）都放在 GPU 記憶體的計數器，
+    每個 thread 自己讀，所以不必回 CPU 決定下一個 kernel 要開多大。計數器有兩份，奇數輪、偶數輪輪流用。</p>
+
+  <div class="loop">
+    <div class="loop-label">每一輪（直到找到終點）</div>
+    <div class="rail" title="回到 S1"></div>
+
+    <div class="st new"><div class="tag">S1</div><div>
+      <div class="t">選節點（一）<span class="chip new">新</span><span class="chip old">CUB 全部排序</span></div>
+      <div class="who">每個 warp 掃一段節點；每個 block 合併</div>
+      <ul>
+        <li>先做上一輪的收尾：被更新的舊節點重設，節點數加上新增數，檢查節點池有沒有滿</li>
+        <li>每個 warp 只留 f 最小的 32 個（warp 內 bitonic 排序再合併，順序規則同 CUB：f 小、g 大、編號小）</li>
+        <li>每個 block 把 8 個 warp 的結果合併成 32 個</li>
+      </ul></div></div>
+    <div class="sync">grid.sync</div>
+
+    <div class="st new"><div class="tag">S2</div><div>
+      <div class="t">選節點（二）<span class="chip new">新</span></div>
+      <div class="who">只有 block 0</div>
+      <ul>
+        <li>合併所有 block 的 32 個 → 取前 batch（32）個，標成已展開，看有沒有到終點</li>
+        <li>停止條件也在這裡判斷：展開數上限、時間上限（GPU 計時器）</li>
+        <li>把下一輪要用的計數器歸零</li>
+      </ul></div></div>
+    <div class="sync">grid.sync</div>
+    <div class="decide">每個 thread 讀同一份「停止 / 到終點 / 取出 0 個」→ 全部一起離開迴圈，不會有人卡在 grid.sync</div>
+
+    <div class="st"><div class="tag">S3</div><div>
+      <div class="t">篩候選</div>
+      <div class="who">每個 block 輪流處理一個取出的節點，256 個 thread 各篩一條基元</div>
+      <ul><li>分桶、接點距離、碰撞前截斷（和舊版同一段程式）</li></ul></div></div>
+    <div class="sync">grid.sync</div>
+
+    <div class="st"><div class="tag">S4</div><div>
+      <div class="t">檢查候選</div>
+      <div class="who">每個 block 自己算候選起點（前綴和放 shared memory）<span class="chip old">CPU 算前綴和</span>；每條候選一個 warp（或 thread / 16 / 8 個 lane）</div>
+      <ul><li>碰撞、出界、中途終點、h、g（和舊版同一段程式）</li></ul></div></div>
+    <div class="sync">grid.sync</div>
+
+    <div class="st"><div class="tag">S5</div><div>
+      <div class="t">和舊節點去重</div>
+      <div class="who">每條候選一個 warp，lane 0–26 各查一個鄰近雜湊格</div></div></div>
+    <div class="sync">grid.sync</div>
+
+    <div class="st"><div class="tag">S6</div><div>
+      <div class="t">同一輪新節點的近鄰</div>
+      <div class="who">每條候選一個 warp，和排在前面的比距離；順便設好 S7 的初始狀態</div></div></div>
+    <div class="sync">grid.sync</div>
+
+    <div class="st new"><div class="tag">S7</div><div>
+      <div class="t">決定哪些新節點插入<span class="chip new">新：平行</span><span class="chip old">1 個 thread 逐條</span></div>
+      <div class="who">每條候選一個 thread；結果和逐條處理完全相同</div>
+      <div class="sub-steps">
+        <div><b>a.</b> 一回合一回合：一條候選只看排在它前面的近鄰。前面的近鄰都決定了，就能決定自己：有近鄰插入 → 不插入；全部不插入 → 插入。
+          每回合至少決定一條，重複到全部決定（每回合一個 grid.sync，實測每輪平均 2–3 回合）</div>
+        <div><b>b.</b> 不插入的，對插入的近鄰提出「我這條路比較便宜」，用 <code>atomicMin</code> 留最便宜的；每個 block 數自己那段插入幾條 → grid.sync</div>
+        <div><b>c.</b> 套用更新；新節點編號 = 前面 block 的總數 + 段內前綴和（依編號順序，和逐條處理一樣）→ grid.sync</div>
+      </div></div></div>
+
+    <div class="st" style="margin-top:6px"><div class="tag">S8</div><div>
+      <div class="t">更新舊節點、插入新節點</div>
+      <div class="who">每個提案 / 每條候選一個 thread；新節點掛進雜湊格（<code>atomicExch</code>）</div></div></div>
+    <div class="sync">grid.sync → 回到 S1</div>
+  </div>
+
+  <div class="st new end"><div class="tag">結束</div><div>
+    <div class="t">寫結果、回溯<span class="chip new">新：在 GPU</span><span class="chip old">CPU 回溯</span></div>
+    <div class="who">控制 thread（block 0 的第 0 個 thread）寫狀態、cost、統計；解出時沿父節點走回起點，路徑寫進 GPU 緩衝區，最後只拷回一次</div></div></div>
+</div>
+
+<h2>3. 和舊版（<code>--loop host</code>）比</h2>
+<div class="panel tbl-wrap">
+  <table>
+    <thead><tr><th></th><th>舊版</th><th>新版（預設）</th></tr></thead>
+    <tbody>
+      <tr><td>誰控制迴圈</td><td>CPU：每輪從 GPU 讀回 5 次計數器（另外傳上去 2 次），再決定下一個 kernel 要開多大</td><td>GPU 常駐 kernel；階段之間 grid.sync（約 1 µs）</td></tr>
+      <tr><td>每次查詢的 kernel 發射</td><td>每輪約 20 次（CUB 排序就佔 10 次左右）</td><td>1 次</td></tr>
+      <tr><td>選節點</td><td>CUB 把所有節點排序</td><td>只選前 32 名</td></tr>
+      <tr><td>決定插入</td><td>1 個 thread 逐條，其他都在等</td><td>平行，一回合一回合決定</td></tr>
+      <tr><td>回溯</td><td>CPU</td><td>GPU</td></tr>
+      <tr><td>結果</td><td colspan="2">完全相同：9 組設定 × 3 張圖逐一比對，展開數、節點數、cost、粗略軌跡都一樣（BARN 260 張完整比對排在實驗後面跑）</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>4. 速度（初步：3 張圖、每組取 3 次最快；GPU 同時在跑別的實驗）</h2>
+<div class="panel tbl-wrap">
+  <table>
+    <thead><tr><th>設定</th><th>地圖</th><th class="num">舊版搜尋</th><th class="num">新版搜尋</th><th class="num">倍數</th><th class="num">決定插入：舊 → 新</th></tr></thead>
+    <tbody id="tt"></tbody>
+  </table>
+  <p class="note">決定插入原本是大型設定裡最慢的一步（1 個 thread；SE(2) δ0.6 N500 barn0 實測佔 GPU 時間 58%），平行後幾乎消失。
+    新版合併成一個 kernel，暫存器限制在 48 個（每個 SM 放 5 個 block），GTX 1060 上試過 1 / 3 / 4 / 5 / 6，5 最平均。</p>
+</div>
+</main>
+<script>
+(function () {
+  const rows = [
+    ['平移 δ0.8 N1000（cpu_k32）', 'barn0', 6.3, 2.6, '3.6 → 0.24'],
+    ['平移 δ0.8 N1000（cpu_k32）', 'barn100', 3.9, 1.9, '2.2 → 0.14'],
+    ['SE(2) 文件設定（doc_hybrid）', 'barn0', 1.5, 0.8, '0.54 → 0.10'],
+    ['SE(2) 文件設定（doc_hybrid）', 'barn100', 3.0, 1.5, '1.3 → 0.19'],
+    ['平移 δ0.6 N8000', 'barn0', 72.2, 33.2, '42.8 → 0.73'],
+    ['平移 δ0.6 N8000', 'barn100', 19.7, 8.6, '12.4 → 0.22'],
+    ['SE(2) δ0.6 N500', 'barn0', 124.4, 61.0, '69.7 → 1.24'],
+    ['SE(2) δ0.6 N500', 'barn100', 35.8, 16.9, '21.1 → 0.40'],
+  ];
+  const tb = document.getElementById('tt');
+  rows.forEach(([c, m, a, b, r]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${c}</td><td>${m}</td><td class="num">${a} ms</td><td class="num">${b} ms</td>` +
+      `<td class="num good">${(a / b).toFixed(1)}×</td><td class="num">${r} ms</td>`;
+    tb.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>

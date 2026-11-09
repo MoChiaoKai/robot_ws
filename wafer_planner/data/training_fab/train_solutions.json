@@ -1,0 +1,323 @@
+{
+ "source": "fab_maps_ablation.py: GPU db-A* distmatch_quota_b0 N=1000 + dynoplan DDP on data/envs/fabmaps/train",
+ "runs": [
+  {
+   "task": "fm_wh1a_g0s0",
+   "feasible": 1,
+   "cost": 25.1
+  },
+  {
+   "task": "fm_wh1a_g0s1",
+   "feasible": 1,
+   "cost": 14.8
+  },
+  {
+   "task": "fm_wh1a_g0s2",
+   "feasible": 1,
+   "cost": 25
+  },
+  {
+   "task": "fm_wh1a_g0s3",
+   "feasible": 1,
+   "cost": 23.2
+  },
+  {
+   "task": "fm_wh1a_g1s0",
+   "feasible": 1,
+   "cost": 24.1
+  },
+  {
+   "task": "fm_wh1a_g1s1",
+   "feasible": 1,
+   "cost": 25.7
+  },
+  {
+   "task": "fm_wh1a_g1s2",
+   "feasible": 1,
+   "cost": 37.3
+  },
+  {
+   "task": "fm_wh1a_g1s3",
+   "feasible": 1,
+   "cost": 15.4
+  },
+  {
+   "task": "fm_wh1b_g0s0",
+   "feasible": 1,
+   "cost": 17.5
+  },
+  {
+   "task": "fm_wh1b_g0s1",
+   "feasible": 1,
+   "cost": 28.2
+  },
+  {
+   "task": "fm_wh1b_g0s2",
+   "feasible": 1,
+   "cost": 16.5
+  },
+  {
+   "task": "fm_wh1b_g0s3",
+   "feasible": 1,
+   "cost": 35.1
+  },
+  {
+   "task": "fm_wh1b_g1s0",
+   "feasible": 1,
+   "cost": 16.9
+  },
+  {
+   "task": "fm_wh1b_g1s1",
+   "feasible": 1,
+   "cost": 45.2
+  },
+  {
+   "task": "fm_wh1b_g1s2",
+   "feasible": 1,
+   "cost": 26
+  },
+  {
+   "task": "fm_wh1b_g1s3",
+   "feasible": 1,
+   "cost": 22.9
+  },
+  {
+   "task": "fm_wh1c_g0s0",
+   "feasible": 0
+  },
+  {
+   "task": "fm_wh1c_g0s1",
+   "feasible": 0
+  },
+  {
+   "task": "fm_wh1c_g0s2",
+   "feasible": 1,
+   "cost": 24.8
+  },
+  {
+   "task": "fm_wh1c_g0s3",
+   "feasible": 1,
+   "cost": 18.4
+  },
+  {
+   "task": "fm_wh1c_g1s0",
+   "feasible": 1,
+   "cost": 18.6
+  },
+  {
+   "task": "fm_wh1c_g1s1",
+   "feasible": 1,
+   "cost": 18.7
+  },
+  {
+   "task": "fm_wh1c_g1s2",
+   "feasible": 1,
+   "cost": 28.8
+  },
+  {
+   "task": "fm_wh1c_g1s3",
+   "feasible": 1,
+   "cost": 33.7
+  },
+  {
+   "task": "fm_wh4a_g0s0",
+   "feasible": 1,
+   "cost": 25.4
+  },
+  {
+   "task": "fm_wh4a_g0s1",
+   "feasible": 1,
+   "cost": 23.3
+  },
+  {
+   "task": "fm_wh4a_g0s2",
+   "feasible": 1,
+   "cost": 22.6
+  },
+  {
+   "task": "fm_wh4a_g0s3",
+   "feasible": 1,
+   "cost": 25.7
+  },
+  {
+   "task": "fm_wh4a_g1s0",
+   "feasible": 1,
+   "cost": 25.7
+  },
+  {
+   "task": "fm_wh4a_g1s1",
+   "feasible": 1,
+   "cost": 25.8
+  },
+  {
+   "task": "fm_wh4a_g1s2",
+   "feasible": 1,
+   "cost": 22.2
+  },
+  {
+   "task": "fm_wh4a_g1s3",
+   "feasible": 1,
+   "cost": 18.3
+  },
+  {
+   "task": "fm_wh4b_g0s0",
+   "feasible": 1,
+   "cost": 31.3
+  },
+  {
+   "task": "fm_wh4b_g0s1",
+   "feasible": 1,
+   "cost": 25.5
+  },
+  {
+   "task": "fm_wh4b_g0s2",
+   "feasible": 1,
+   "cost": 26.6
+  },
+  {
+   "task": "fm_wh4b_g0s3",
+   "feasible": 1,
+   "cost": 16.9
+  },
+  {
+   "task": "fm_wh4b_g1s0",
+   "feasible": 1,
+   "cost": 33.1
+  },
+  {
+   "task": "fm_wh4b_g1s1",
+   "feasible": 1,
+   "cost": 15.8
+  },
+  {
+   "task": "fm_wh4b_g1s2",
+   "feasible": 1,
+   "cost": 10.1
+  },
+  {
+   "task": "fm_wh4b_g1s3",
+   "feasible": 1,
+   "cost": 19.3
+  },
+  {
+   "task": "fm_room8a_g0s0",
+   "feasible": 1,
+   "cost": 16.8
+  },
+  {
+   "task": "fm_room8a_g0s1",
+   "feasible": 1,
+   "cost": 13.5
+  },
+  {
+   "task": "fm_room8a_g0s2",
+   "feasible": 1,
+   "cost": 39.1
+  },
+  {
+   "task": "fm_room8a_g0s3",
+   "feasible": 1,
+   "cost": 18.2
+  },
+  {
+   "task": "fm_room8a_g1s0",
+   "feasible": 1,
+   "cost": 16.8
+  },
+  {
+   "task": "fm_room8a_g1s1",
+   "feasible": 1,
+   "cost": 21.3
+  },
+  {
+   "task": "fm_room8a_g1s2",
+   "feasible": 1,
+   "cost": 50.4
+  },
+  {
+   "task": "fm_room8a_g1s3",
+   "feasible": 1,
+   "cost": 19.5
+  },
+  {
+   "task": "fm_room8b_g0s0",
+   "feasible": 1,
+   "cost": 16.8
+  },
+  {
+   "task": "fm_room8b_g0s1",
+   "feasible": 1,
+   "cost": 42.3
+  },
+  {
+   "task": "fm_room8b_g0s2",
+   "feasible": 1,
+   "cost": 20.9
+  },
+  {
+   "task": "fm_room8b_g0s3",
+   "feasible": 1,
+   "cost": 13.3
+  },
+  {
+   "task": "fm_room8b_g1s0",
+   "feasible": 1,
+   "cost": 11.7
+  },
+  {
+   "task": "fm_room8b_g1s1",
+   "feasible": 1,
+   "cost": 46.3
+  },
+  {
+   "task": "fm_room8b_g1s2",
+   "feasible": 1,
+   "cost": 22.8
+  },
+  {
+   "task": "fm_room8b_g1s3",
+   "feasible": 1,
+   "cost": 19.9
+  },
+  {
+   "task": "fm_depot_g0s0",
+   "feasible": 1,
+   "cost": 9.2
+  },
+  {
+   "task": "fm_depot_g0s1",
+   "feasible": 1,
+   "cost": 13.7
+  },
+  {
+   "task": "fm_depot_g0s2",
+   "feasible": 1,
+   "cost": 18.2
+  },
+  {
+   "task": "fm_depot_g0s3",
+   "feasible": 1,
+   "cost": 10.6
+  },
+  {
+   "task": "fm_depot_g1s0",
+   "feasible": 1,
+   "cost": 8.4
+  },
+  {
+   "task": "fm_depot_g1s1",
+   "feasible": 1,
+   "cost": 12.9
+  },
+  {
+   "task": "fm_depot_g1s2",
+   "feasible": 1,
+   "cost": 13.7
+  },
+  {
+   "task": "fm_depot_g1s3",
+   "feasible": 1,
+   "cost": 13.5
+  }
+ ]
+}
