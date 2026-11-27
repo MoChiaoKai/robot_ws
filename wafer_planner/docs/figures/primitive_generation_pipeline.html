@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Primitive Generation Pipeline</title>
+<style>
+:root {
+  --bg: #f6f8fb; --card: #ffffff; --ink: #1c2733; --ink2: #4f5d6b; --muted: #7b8794; --line: #d8e0ea;
+  --navy: #15304d; --blue: #2766b0; --blue2: #8fb3df; --blue-bg: #edf3fb;
+  --teal: #0f7c6b; --teal-bg: #e4f3ef; --violet: #6046c4; --violet-bg: #efebfb;
+  --amber: #b4600f; --amber-bg: #fcf1e5; --red: #c8463b; --gray: #b9c2cc;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: var(--bg); }
+body { width: 1920px; height: 1080px; position: relative; overflow: hidden; color: var(--ink);
+  font-family: "Lato", "DejaVu Sans", sans-serif; }
+.abs { position: absolute; }
+
+/* header */
+.title { left: 40px; top: 30px; font-size: 40px; font-weight: 900; color: var(--navy); letter-spacing: -0.3px; }
+.subtitle { left: 42px; top: 84px; font-size: 19px; color: var(--ink2); }
+.legend { right: 40px; top: 40px; display: flex; gap: 12px; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; padding: 4px 10px 4px 8px;
+  border-radius: 999px; white-space: nowrap; }
+.chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.chip.train { color: var(--teal); background: var(--teal-bg); } .chip.train i { background: var(--teal); }
+.chip.free { color: var(--violet); background: var(--violet-bg); } .chip.free i { background: var(--violet); }
+.chip.ok { color: var(--blue); background: var(--blue-bg); } .chip.ok i { background: var(--blue); }
+
+/* cards */
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 18px 22px 0;
+  box-shadow: 0 2px 6px rgba(21, 48, 77, 0.05), 0 8px 24px rgba(21, 48, 77, 0.05); display: flex; flex-direction: column; }
+.card.train { border-top: 5px solid var(--teal); }
+.card.free { border-top: 5px solid var(--violet); }
+.card.plain { border-top: 5px solid var(--blue); }
+.head { display: flex; align-items: center; gap: 12px; }
+.num { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 900; font-size: 18px;
+  display: flex; align-items: center; justify-content: center; flex: none; }
+.name { font-size: 22px; font-weight: 900; color: var(--navy); line-height: 1.15; }
+.head .chip { margin-left: auto; }
+ul { padding: 0; list-style: none; margin-top: 12px; }
+li { position: relative; padding-left: 16px; font-size: 16px; line-height: 1.42; color: var(--ink); margin-bottom: 3px; }
+li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 6px; height: 6px; border-radius: 2px; background: var(--blue2); }
+b { font-weight: 900; color: var(--navy); }
+.m { font-family: "DejaVu Sans", sans-serif; font-size: 14.5px; }
+.glyph { margin-top: auto; }
+.count { border-top: 1.5px solid var(--line); margin: 10px -22px 0; padding: 9px 22px 11px; display: flex; align-items: baseline; gap: 10px;
+  background: #fafbfd; border-radius: 0 0 14px 14px; }
+.count .n { font-size: 28px; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; letter-spacing: -0.3px; }
+.count .u { font-size: 15px; color: var(--ink2); font-weight: 700; }
+
+/* pair kinds (card 1) */
+.kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+.kind { border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px 9px; background: #fbfcfe; }
+.kind .kt { display: flex; justify-content: space-between; align-items: baseline; }
+.kind .kn { font-size: 15.5px; font-weight: 900; color: var(--navy); }
+.kind .kp { font-size: 20px; font-weight: 900; color: var(--blue); font-variant-numeric: tabular-nums; }
+.kind .kd { font-size: 13.5px; line-height: 1.35; color: var(--ink2); margin-top: 2px; }
+
+/* output band */
+.out { left: 40px; top: 900px; width: 1840px; height: 74px; border-radius: 16px; background: var(--navy); color: #fff;
+  display: flex; align-items: center; padding: 0 28px; gap: 22px; }
+.out .ot { font-size: 23px; font-weight: 900; }
+.out .os { font-size: 17px; color: #c9d8ea; }
+.out .ns { display: flex; gap: 8px; margin-left: auto; }
+.out .ns span { font-size: 16px; font-weight: 900; padding: 6px 12px; border-radius: 9px; background: rgba(255,255,255,0.12);
+  font-variant-numeric: tabular-nums; }
+.out .to { font-size: 17px; font-weight: 700; color: #fff; padding: 7px 14px; border-radius: 9px; background: var(--blue); }
+
+/* notes */
+.note { top: 990px; height: 62px; border-radius: 12px; padding: 9px 16px; font-size: 15px; line-height: 1.4; display: flex; gap: 12px;
+  align-items: center; }
+.note .nt { font-weight: 900; font-size: 15px; white-space: nowrap; }
+.note.fair { left: 40px; width: 1000px; background: var(--teal-bg); color: #164d44; }
+.note.fair .nt { color: var(--teal); }
+.note.cons { left: 1060px; width: 820px; background: var(--amber-bg); color: #6b3d10; }
+.note.cons .nt { color: var(--amber); }
+</style>
+</head>
+<body>
+
+<div class="abs title">Training-Map-Based Primitive Generation</div>
+<div class="abs subtitle">Offline, run once. Builds the motion-primitive library that GPU db-A* searches with.</div>
+<div class="abs legend">
+  <span class="chip train"><i></i>step uses training maps</span>
+  <span class="chip free"><i></i>step sees no obstacles</span>
+  <span class="chip ok"><i></i>neither</span>
+</div>
+
+<!-- connectors -->
+<svg class="abs" style="left:0;top:0" width="1920" height="1080">
+  <g stroke="#9db6d3" stroke-width="3" fill="none" stroke-linecap="round">
+    <line x1="480" y1="306" x2="520" y2="306"/>
+    <line x1="1320" y1="306" x2="1360" y2="306"/>
+    <path d="M1620 486 V510 Q1620 520 1610 520 H270 Q260 520 260 530 V554"/>
+    <line x1="480" y1="718" x2="520" y2="718"/>
+    <line x1="1080" y1="718" x2="1120" y2="718"/>
+  </g>
+  <g fill="#9db6d3">
+    <circle cx="480" cy="306" r="5"/><circle cx="520" cy="306" r="5"/>
+    <circle cx="1320" cy="306" r="5"/><circle cx="1360" cy="306" r="5"/>
+    <circle cx="1620" cy="486" r="5"/><circle cx="260" cy="554" r="5"/>
+    <circle cx="480" cy="718" r="5"/><circle cx="520" cy="718" r="5"/>
+    <circle cx="1080" cy="718" r="5"/><circle cx="1120" cy="718" r="5"/>
+  </g>
+</svg>
+
+<!-- ROW 1 -->
+<div class="abs card train" style="left:40px; top:126px; width:440px; height:360px;">
+  <div class="head"><div class="num">0</div><div class="name">Training Solutions</div></div>
+  <ul>
+    <li><b>40 BARN training maps</b>, disjoint from the 260 test maps</li>
+    <li>Solved by db-A* + DDP</li>
+    <li>Each state is <span class="m">(x, y, θ, v, ω)</span></li>
+  </ul>
+  <svg class="glyph" width="396" height="92" viewBox="0 0 396 92">
+    <rect x="0" y="0" width="396" height="92" rx="10" fill="#f2f6f9" stroke="#d8e0ea"/>
+    <g fill="#c3ccd6">
+      <rect x="36" y="0" width="18" height="44"/><rect x="96" y="48" width="18" height="44"/>
+      <rect x="150" y="0" width="18" height="34"/><rect x="150" y="62" width="18" height="30"/>
+      <rect x="214" y="30" width="18" height="62"/><rect x="270" y="0" width="18" height="50"/>
+      <rect x="330" y="42" width="18" height="50"/>
+    </g>
+    <path d="M12 70 C 40 72, 60 64, 75 46 S 108 18, 130 26 S 160 50, 186 46 S 205 14, 245 16 S 262 66, 300 70 S 340 22, 384 24"
+          fill="none" stroke="#0f7c6b" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="#0f7c6b"><circle cx="75" cy="46" r="4"/><circle cx="130" cy="26" r="4"/><circle cx="186" cy="46" r="4"/>
+      <circle cx="245" cy="16" r="4"/><circle cx="300" cy="70" r="4"/></g>
+    <circle cx="12" cy="70" r="6" fill="#fff" stroke="#0f7c6b" stroke-width="3"/>
+    <circle cx="384" cy="24" r="6" fill="#0f7c6b"/>
+  </svg>
+  <div class="count"><span class="n">24</span><span class="u">feasible solutions</span><span class="n" style="margin-left:14px">3,250</span><span class="u">states</span></div>
+</div>
+
+<div class="abs card train" style="left:520px; top:126px; width:800px; height:360px;">
+  <div class="head"><div class="num">1</div><div class="name">Boundary-State Pairs</div></div>
+  <ul>
+    <li>Anchor: random training-solution segment, <b>T = 10–40 steps</b>; keep only its <b>two end states</b>.</li>
+  </ul>
+  <div class="kinds">
+    <div class="kind">
+      <div class="kt"><span class="kn">Direct</span><span class="kp">69%</span></div>
+      <svg width="226" height="62" viewBox="0 0 226 62">
+        <line x1="6" y1="48" x2="220" y2="48" stroke="#b9c2cc" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="8" y="61" font-size="11" fill="#7b8794" font-family="DejaVu Sans">v = 0</text>
+        <path d="M14 30 C 60 6, 100 40, 140 22 S 190 12, 210 16" fill="none" stroke="#2766b0" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="14" cy="30" r="5.5" fill="#2766b0"/><circle cx="210" cy="16" r="5.5" fill="#2766b0"/>
+      </svg>
+      <div class="kd">Both ends moving the same way: use the pair as is.</div>
+    </div>
+    <div class="kind">
+      <div class="kt"><span class="kn">Cut</span><span class="kp">27%</span></div>
+      <svg width="226" height="62" viewBox="0 0 226 62">
+        <line x1="6" y1="34" x2="220" y2="34" stroke="#b9c2cc" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M14 10 C 50 6, 80 14, 112 34" fill="none" stroke="#2766b0" stroke-width="3" stroke-linecap="round"/>
+        <path d="M112 34 C 140 52, 180 58, 210 54" fill="none" stroke="#b9c2cc" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6"/>
+        <line x1="112" y1="4" x2="112" y2="60" stroke="#c8463b" stroke-width="2.5"/>
+        <circle cx="14" cy="10" r="5.5" fill="#2766b0"/><circle cx="112" cy="34" r="5.5" fill="#2766b0"/>
+        <circle cx="210" cy="54" r="5" fill="#fff" stroke="#b9c2cc" stroke-width="2"/>
+      </svg>
+      <div class="kd">Ends move in opposite directions: cut where v = 0, keep one piece.</div>
+    </div>
+    <div class="kind">
+      <div class="kt"><span class="kn">Rest</span><span class="kp">4%</span></div>
+      <svg width="226" height="62" viewBox="0 0 226 62">
+        <line x1="6" y1="50" x2="220" y2="50" stroke="#b9c2cc" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M14 50 C 60 50, 90 20, 210 14" fill="none" stroke="#2766b0" stroke-width="3" stroke-linecap="round"/>
+        <path d="M14 50 C 60 50, 100 30, 210 28" fill="none" stroke="#8fb3df" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+        <circle cx="14" cy="50" r="5.5" fill="#fff" stroke="#2766b0" stroke-width="3"/>
+        <circle cx="210" cy="14" r="5.5" fill="#2766b0"/><circle cx="210" cy="28" r="4.5" fill="#8fb3df"/>
+      </svg>
+      <div class="kd">One end at rest: perturbed variant (only 48 real start/stop segments).</div>
+    </div>
+  </div>
+  <ul style="margin-top:10px">
+    <li>Slip clip at both ends: <span class="m">|v·ω| ≤ 0.98 μg</span></li>
+  </ul>
+  <div class="count"><span class="n">16,000</span><span class="u">pairs</span></div>
+</div>
+
+<div class="abs card free" style="left:1360px; top:126px; width:520px; height:360px;">
+  <div class="head"><div class="num">2</div><div class="name">BVP Optimization</div></div>
+  <ul>
+    <li>Each pair is solved as a two-point BVP (Crocoddyl).</li>
+    <li>Fixed horizon: try <b>0.5T, T, 2T</b> and keep the first feasible one.</li>
+    <li>Free-time re-solve replaces it only if shorter.</li>
+    <li>Accepted only if every state meets the bounds and <span class="m">|v·ω| ≤ μg</span>.</li>
+  </ul>
+  <svg class="glyph" width="476" height="58" viewBox="0 0 476 58">
+    <path d="M30 40 C 130 46, 170 6, 260 14 S 400 46, 446 22" fill="none" stroke="#6046c4" stroke-width="3.5" stroke-linecap="round"/>
+    <g stroke="#15304d" stroke-width="3" stroke-linecap="round"><line x1="30" y1="40" x2="52" y2="41"/><line x1="446" y1="22" x2="466" y2="12"/></g>
+    <circle cx="30" cy="40" r="7" fill="#15304d"/><circle cx="446" cy="22" r="7" fill="#15304d"/>
+    <text x="22" y="20" font-size="13" fill="#4f5d6b" font-family="Lato" font-weight="700">x₀</text>
+    <text x="410" y="52" font-size="13" fill="#4f5d6b" font-family="Lato" font-weight="700">x_T</text>
+  </svg>
+  <div class="count"><span class="n">15,995</span><span class="u">feasible trajectories</span></div>
+</div>
+
+<!-- ROW 2 -->
+<div class="abs card plain" style="left:40px; top:554px; width:440px; height:328px;">
+  <div class="head"><div class="num">3</div><div class="name">Cutting</div></div>
+  <ul>
+    <li>Each trajectory is cut into <b>1–3 pieces</b> of 6–40 steps: head, tail, and a random middle piece.</li>
+    <li>Every piece is still dynamically feasible.</li>
+  </ul>
+  <svg class="glyph" width="396" height="80" viewBox="0 0 396 80">
+    <rect x="6" y="2" width="384" height="20" rx="10" fill="#dfe7f0"/>
+    <text x="198" y="16.5" font-size="12.5" font-weight="700" fill="#4f5d6b" font-family="Lato" text-anchor="middle">one BVP trajectory</text>
+    <rect x="6" y="30" width="150" height="20" rx="10" fill="#2766b0"/>
+    <text x="81" y="44.5" font-size="12.5" font-weight="900" fill="#fff" font-family="Lato" text-anchor="middle">head</text>
+    <rect x="230" y="30" width="160" height="20" rx="10" fill="#2766b0"/>
+    <text x="310" y="44.5" font-size="12.5" font-weight="900" fill="#fff" font-family="Lato" text-anchor="middle">tail</text>
+    <rect x="110" y="58" width="170" height="20" rx="10" fill="#8fb3df"/>
+    <text x="195" y="72.5" font-size="12.5" font-weight="900" fill="#fff" font-family="Lato" text-anchor="middle">random middle</text>
+  </svg>
+  <div class="count"><span class="n">27,457</span><span class="u">pieces</span></div>
+</div>
+
+<div class="abs card train" style="left:520px; top:554px; width:560px; height:328px;">
+  <div class="head"><div class="num">4</div><div class="name">Canonical Form &amp; Collision Filter</div></div>
+  <ul>
+    <li>Rotate each piece so it starts at <span class="m">(0, 0, 0, v, ω)</span>.</li>
+    <li>Place it at <b>600 poses</b> on training solutions (24 maps × 25).</li>
+    <li>Keep it if collision-free at <b>≥ 10%</b> of the poses.</li>
+  </ul>
+  <svg class="glyph" width="516" height="74" viewBox="0 0 516 74">
+    <rect x="0" y="0" width="516" height="74" rx="10" fill="#f2f6f9" stroke="#d8e0ea"/>
+    <g fill="#c3ccd6"><rect x="120" y="0" width="22" height="30"/><rect x="250" y="44" width="22" height="30"/><rect x="390" y="0" width="22" height="36"/></g>
+    <path d="M14 60 C 90 62, 150 46, 200 36 S 320 14, 380 50 S 470 56, 502 44" fill="none" stroke="#0f7c6b" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <g fill="none" stroke-width="3" stroke-linecap="round">
+      <path d="M60 58 C 90 56, 110 44, 128 26" stroke="#c8463b"/>
+      <path d="M200 36 C 230 30, 250 26, 280 24" stroke="#2766b0"/>
+      <path d="M440 54 C 460 54, 480 50, 500 40" stroke="#2766b0"/>
+    </g>
+    <g><circle cx="60" cy="58" r="4.5" fill="#0f7c6b"/><circle cx="200" cy="36" r="4.5" fill="#0f7c6b"/><circle cx="440" cy="54" r="4.5" fill="#0f7c6b"/></g>
+    <text x="134" y="46" font-size="12.5" font-weight="900" fill="#c8463b" font-family="Lato">hit</text>
+    <text x="226" y="16" font-size="12.5" font-weight="900" fill="#2766b0" font-family="Lato">free</text>
+  </svg>
+  <div class="count"><span class="n">22,370</span><span class="u">primitives in the pool</span></div>
+</div>
+
+<div class="abs card train" style="left:1120px; top:554px; width:760px; height:328px;">
+  <div class="head"><div class="num">5</div><div class="name">Quota Selection <span style="font-weight:700;color:var(--ink2);font-size:18px">(δ = 0.6)</span></div></div>
+  <div style="display:flex; gap:18px; margin-top:2px;">
+    <ul style="flex:1">
+      <li>Drop primitives with progress <b>≤ δ/2</b>.</li>
+      <li><b>Slots</b> = start (v, ω) cells (83) × 16 heading bins = <b>1,328</b>.</li>
+      <li>β = 0: <b>equal weight</b> for every cell visited by training solutions.</li>
+      <li>Fill slots in turn; in a slot pick the <b>farthest</b> primitive; skip duplicates within δ/2.</li>
+    </ul>
+    <div style="flex:none; width:210px; margin-top:4px">
+    <svg width="210" height="150" viewBox="0 0 210 150">
+      <text x="6" y="74" font-size="13" font-weight="700" fill="#4f5d6b" font-family="DejaVu Sans">v</text>
+      <text x="112" y="148" font-size="13" font-weight="700" fill="#4f5d6b" font-family="DejaVu Sans" text-anchor="middle">ω</text>
+      <g transform="translate(22,2) scale(1,0.78)">
+        <rect x="0" y="0" width="180" height="168" fill="#fbfcfe" stroke="#d8e0ea" stroke-width="1.2"/>
+        <g fill="#2766b0">
+          <rect x="60" y="24" width="29" height="23" rx="3"/><rect x="90" y="24" width="29" height="23" rx="3"/>
+          <rect x="30" y="48" width="29" height="23" rx="3"/><rect x="60" y="48" width="29" height="23" rx="3"/>
+          <rect x="90" y="48" width="29" height="23" rx="3"/><rect x="120" y="48" width="29" height="23" rx="3"/>
+          <rect x="30" y="72" width="29" height="23" rx="3"/><rect x="60" y="72" width="29" height="23" rx="3"/>
+          <rect x="90" y="72" width="29" height="23" rx="3"/><rect x="120" y="72" width="29" height="23" rx="3"/>
+          <rect x="60" y="96" width="29" height="23" rx="3"/><rect x="90" y="96" width="29" height="23" rx="3"/>
+          <rect x="60" y="120" width="29" height="23" rx="3"/>
+        </g>
+        <g fill="#8fb3df">
+          <rect x="30" y="24" width="29" height="23" rx="3"/><rect x="120" y="24" width="29" height="23" rx="3"/>
+          <rect x="0" y="72" width="29" height="23" rx="3"/><rect x="150" y="72" width="29" height="23" rx="3"/>
+          <rect x="30" y="96" width="29" height="23" rx="3"/><rect x="120" y="96" width="29" height="23" rx="3"/>
+          <rect x="90" y="120" width="29" height="23" rx="3"/><rect x="90" y="144" width="29" height="23" rx="3"/>
+        </g>
+        <line x1="0" y1="84" x2="180" y2="84" stroke="#15304d" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+        <line x1="90" y1="0" x2="90" y2="168" stroke="#15304d" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+      </g>
+    </svg>
+    <div style="font-size:12.5px; color:var(--ink2); line-height:1.5; padding-left:22px">
+      <div><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#2766b0;vertical-align:-1px"></span> visited: weight 1</div>
+      <div><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#8fb3df;vertical-align:-1px"></span> unvisited: weight 0.5</div>
+    </div>
+    </div>
+  </div>
+  <div class="count" style="margin-top:auto"><span class="n">22,215</span><span class="u">candidates · any prefix is a balanced library</span></div>
+</div>
+
+<!-- OUTPUT -->
+<div class="abs out">
+  <div class="ot">Motion-Primitive Library</div>
+  <div class="os">translation-invariant · start at origin · 16 heading bins</div>
+  <div class="ns"><span>N = 1,000</span><span>2,000</span><span>4,000</span><span>8,000</span><span>16,000</span></div>
+  <div class="to">loaded by GPU db-A* (online)</div>
+</div>
+
+<!-- NOTES -->
+<div class="abs note fair"><span class="nt">Fairness</span><span>Test maps are never used. Step 2 sees no obstacles, so a pair passes on only a state transition. After step 0, training-map obstacles are used only by the step-4 filter.</span></div>
+<div class="abs note cons"><span class="nt">Not enforced here</span><span>Jerk and reversing are not limited during generation; the refinement stage handles them.</span></div>
+
+</body>
+</html>
