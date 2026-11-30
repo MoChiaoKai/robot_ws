@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>GPU db-A* Detailed Flow</title>
+<style>html,body{margin:0;background:#fff;overflow:hidden} body{width:2000px;height:1600px} text{font-family:"Liberation Sans",Arial,Helvetica,sans-serif}</style>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1600" viewBox="0 0 2000 1600">
+<defs><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#2f6db5"/></marker><marker id="ho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#d0661c"/></marker></defs>
+<rect width="2000" height="1600" fill="#fff"/>
+<rect x="110" y="78" width="374" height="92" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="297.0" y="134.2" font-size="29" text-anchor="middle" fill="#111">Start &amp; Goal</text>
+<rect x="590" y="78" width="320" height="92" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="750.0" y="134.2" font-size="29" text-anchor="middle" fill="#111">Map</text>
+<rect x="1063" y="38" width="407" height="150" rx="3" fill="none" stroke="#d0661c" stroke-width="3" stroke-dasharray="18 10"/>
+<rect x="1099.72" y="21" width="332.56" height="40.599999999999994" fill="#fff"/>
+<text x="1266" y="50" font-size="29" font-weight="700" text-anchor="middle" fill="#d0661c">CUDA Texture Memory</text>
+<rect x="1080" y="78" width="374" height="92" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1267.0" y="134.2" font-size="29" text-anchor="middle" fill="#111">Signed Distance Field</text>
+<rect x="1483" y="38" width="407" height="150" rx="3" fill="none" stroke="#d0661c" stroke-width="3" stroke-dasharray="18 10"/>
+<rect x="1527.84" y="21" width="316.32000000000005" height="40.599999999999994" fill="#fff"/>
+<text x="1686" y="50" font-size="29" font-weight="700" text-anchor="middle" fill="#d0661c">CUDA Global Memory</text>
+<rect x="1500" y="78" width="374" height="92" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1687.0" y="134.2" font-size="29" text-anchor="middle" fill="#111">Motion Primitives</text>
+<path d="M910 124 L1078 124" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1267 170 L1267 212 L1687 212 L1687 170" fill="none" stroke="#d0661c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1477 212 L1477 246" fill="none" stroke="#d0661c" stroke-width="3" stroke-linejoin="round" marker-end="url(#ho)"/>
+<rect x="30" y="250" width="1940" height="1218" rx="3" fill="none" stroke="#f07070" stroke-width="3" stroke-dasharray="22 12"/>
+<text x="1000" y="296" font-size="40" font-weight="700" text-anchor="middle" fill="#f07070">Persistent GPU Kernel</text>
+<rect x="110" y="320" width="1780" height="196" rx="3" fill="none" stroke="#2f6db5" stroke-width="3"/>
+<text x="1000" y="362" font-size="34" text-anchor="middle" fill="#2f6db5">Batch Node Selection</text>
+<rect x="130" y="382" width="440" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="350.0" y="449.1" font-size="29" text-anchor="middle" fill="#111">Top-32 per Warp</text>
+<rect x="780" y="382" width="440" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1000.0" y="449.1" font-size="29" text-anchor="middle" fill="#111">Block &amp; Global Merge</text>
+<rect x="1428" y="382" width="440" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1648.0" y="449.1" font-size="29" text-anchor="middle" fill="#111">Goal &amp; Stop Check</text>
+<path d="M570 439 L778 439" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1220 439 L1426 439" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="110" y="582" width="1780" height="196" rx="3" fill="none" stroke="#2f6db5" stroke-width="3"/>
+<text x="1000" y="624" font-size="34" text-anchor="middle" fill="#2f6db5">Candidate Generation &amp; Ranking</text>
+<rect x="130" y="644" width="370" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="315.0" y="711.1" font-size="29" text-anchor="middle" fill="#111">(v, ω) Bin Lookup</text>
+<rect x="586" y="644" width="370" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="771.0" y="691.6" font-size="29" text-anchor="middle" fill="#111">Connection Filter</text>
+<text x="771.0" y="730.7" font-size="29" text-anchor="middle" fill="#111">(distance ≤ αδ)</text>
+<rect x="1042" y="644" width="370" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1227.0" y="691.6" font-size="29" text-anchor="middle" fill="#111">Goal-Progress</text>
+<text x="1227.0" y="730.7" font-size="29" text-anchor="middle" fill="#111">Scoring</text>
+<rect x="1498" y="644" width="370" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1683.0" y="691.6" font-size="29" text-anchor="middle" fill="#111">Adaptive Top-K</text>
+<text x="1683.0" y="730.7" font-size="29" text-anchor="middle" fill="#111">Selection</text>
+<path d="M500 701 L584 701" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M956 701 L1040 701" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1412 701 L1496 701" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="110" y="844" width="1780" height="196" rx="3" fill="none" stroke="#2f6db5" stroke-width="3"/>
+<text x="1000" y="886" font-size="34" text-anchor="middle" fill="#2f6db5">SDF Collision Check</text>
+<rect x="130" y="906" width="370" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="315.0" y="953.6" font-size="29" text-anchor="middle" fill="#111">Transform to</text>
+<text x="315.0" y="992.7" font-size="29" text-anchor="middle" fill="#111">Node Pose</text>
+<rect x="586" y="906" width="370" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="771.0" y="973.1" font-size="29" text-anchor="middle" fill="#111">Bounds &amp; SDF Check</text>
+<rect x="1042" y="906" width="370" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1227.0" y="953.6" font-size="29" text-anchor="middle" fill="#111">Intermediate</text>
+<text x="1227.0" y="992.7" font-size="29" text-anchor="middle" fill="#111">Goal Check</text>
+<rect x="1498" y="906" width="370" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1683.0" y="953.6" font-size="29" text-anchor="middle" fill="#111">Cost &amp; Heuristic</text>
+<text x="1683.0" y="992.7" font-size="29" text-anchor="middle" fill="#111">Evaluation (g, h)</text>
+<path d="M500 963 L584 963" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M956 963 L1040 963" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1412 963 L1496 963" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<text x="999.0" y="952" font-size="24" text-anchor="middle" fill="#222">free</text>
+<rect x="110" y="1106" width="1780" height="196" rx="3" fill="none" stroke="#2f6db5" stroke-width="3"/>
+<text x="1000" y="1148" font-size="34" text-anchor="middle" fill="#2f6db5">Duplicate Pruning &amp; Insertion</text>
+<rect x="130" y="1168" width="370" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="315.0" y="1215.6" font-size="29" text-anchor="middle" fill="#111">Existing-Node</text>
+<text x="315.0" y="1254.7" font-size="29" text-anchor="middle" fill="#111">Radius Query</text>
+<rect x="586" y="1168" width="370" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="771.0" y="1215.6" font-size="29" text-anchor="middle" fill="#111">Same-Batch</text>
+<text x="771.0" y="1254.7" font-size="29" text-anchor="middle" fill="#111">Conflict Query</text>
+<rect x="1042" y="1168" width="370" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1227.0" y="1215.6" font-size="29" text-anchor="middle" fill="#111">Parallel Conflict</text>
+<text x="1227.0" y="1254.7" font-size="29" text-anchor="middle" fill="#111">Resolution</text>
+<rect x="1498" y="1168" width="370" height="114" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1683.0" y="1215.6" font-size="29" text-anchor="middle" fill="#111">Cost Update &amp;</text>
+<text x="1683.0" y="1254.7" font-size="29" text-anchor="middle" fill="#111">Node Insertion</text>
+<path d="M500 1225 L584 1225" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M956 1225 L1040 1225" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1412 1225 L1496 1225" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1000 516 L1000 580" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<text x="1020" y="558" font-size="26" text-anchor="start" fill="#222">popped nodes (≤ 32)</text>
+<path d="M1000 778 L1000 842" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<text x="1020" y="820" font-size="26" text-anchor="start" fill="#222">candidates</text>
+<path d="M1000 1040 L1000 1104" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<text x="1020" y="1082" font-size="26" text-anchor="start" fill="#222">collision-free children</text>
+<path d="M297 170 L297 318" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1000 1302 L1000 1342 L70 1342 L70 439 L108 439" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="427.0" y="1325" width="206.0" height="36.4" fill="#fff"/>
+<text x="530" y="1351" font-size="26" text-anchor="middle" fill="#222">Next Iteration</text>
+<path d="M1868 439 L1930 439 L1930 1399 L1870 1399" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="1849.0" y="854" width="180.0" height="36.4" fill="#fff" transform="rotate(-90 1939 880)"/>
+<text x="1939" y="880" font-size="26" text-anchor="middle" fill="#222" transform="rotate(-90 1939 880)">goal reached</text>
+<rect x="1498" y="1354" width="370" height="90" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1683.0" y="1409.2" font-size="29" text-anchor="middle" fill="#111">Path Backtracking</text>
+<path d="M1683 1444 L1683 1500" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="1498" y="1502" width="370" height="84" rx="4" fill="#fff" stroke="#5cae78" stroke-width="3"/>
+<text x="1683.0" y="1554.2" font-size="29" text-anchor="middle" fill="#111">Coarse Trajectory</text>
+</svg></body></html>

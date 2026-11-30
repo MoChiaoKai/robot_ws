@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>GPU Parallel Mapping</title>
+<style>html,body{margin:0;background:#fff;overflow:hidden} body{width:2000px;height:1090px} text{font-family:"Liberation Sans",Arial,Helvetica,sans-serif}</style>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1090" viewBox="0 0 2000 1090">
+<defs><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#2f6db5"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#6b7280"/></marker></defs>
+<rect width="2000" height="1090" fill="#fff"/>
+<rect x="30" y="30" width="1940" height="880" rx="3" fill="#fff" stroke="#2f6db5" stroke-width="3.5"/>
+<text x="1000" y="78" font-size="34" text-anchor="middle" fill="#2f6db5">Persistent Cooperative Kernel (Launched Once per Search)</text>
+<text x="1000" y="114" font-size="22" text-anchor="middle" fill="#6b7280">all thread blocks stay resident on the GPU (#SM × 5 blocks × 256 threads); stages are separated by grid-wide sync</text>
+<rect x="58" y="140" width="440" height="690" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="278.0" y="186" font-size="30" text-anchor="middle" fill="#111">Batch Node</text>
+<text x="278.0" y="224" font-size="30" text-anchor="middle" fill="#111">Selection</text>
+<path d="M58.0 252.0 L498.0 252.0" fill="none" stroke="#b4c4d8" stroke-width="2" stroke-linejoin="round"/>
+<text x="278.0" y="300" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6db5">1 warp → 32 open nodes</text>
+<text x="278.0" y="332" font-size="22" text-anchor="middle" fill="#6b7280">lane = node</text>
+<text x="80" y="742" font-size="20" text-anchor="start" fill="#333">Bitonic sort per warp, merge per block;</text>
+<text x="80" y="772" font-size="20" text-anchor="start" fill="#333">block 0 merges all blocks, pops the</text>
+<text x="80" y="802" font-size="20" text-anchor="start" fill="#333">best B ≤ 32 nodes, checks the goal.</text>
+<rect x="544" y="140" width="440" height="690" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="764.0" y="186" font-size="30" text-anchor="middle" fill="#111">Candidate Generation</text>
+<text x="764.0" y="224" font-size="30" text-anchor="middle" fill="#111">&amp; Ranking</text>
+<path d="M544.0 252.0 L984.0 252.0" fill="none" stroke="#b4c4d8" stroke-width="2" stroke-linejoin="round"/>
+<text x="764.0" y="300" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6db5">1 block → 1 popped node</text>
+<text x="764.0" y="332" font-size="22" text-anchor="middle" fill="#6b7280">thread = primitive</text>
+<text x="566" y="742" font-size="20" text-anchor="start" fill="#333">Threads scan the node's (v, ω) bin,</text>
+<text x="566" y="772" font-size="20" text-anchor="start" fill="#333">keep αδ-close starts (prefix-sum</text>
+<text x="566" y="802" font-size="20" text-anchor="start" fill="#333">compaction), score → adaptive top-K.</text>
+<rect x="1030" y="140" width="440" height="690" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1250.0" y="186" font-size="30" text-anchor="middle" fill="#111">SDF Collision</text>
+<text x="1250.0" y="224" font-size="30" text-anchor="middle" fill="#111">Check</text>
+<path d="M1030.0 252.0 L1470.0 252.0" fill="none" stroke="#b4c4d8" stroke-width="2" stroke-linejoin="round"/>
+<text x="1250.0" y="300" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6db5">1 warp → 1 candidate</text>
+<text x="1250.0" y="332" font-size="22" text-anchor="middle" fill="#6b7280">lane = circle × path segment (2 × 16)</text>
+<text x="1052" y="742" font-size="20" text-anchor="start" fill="#333">16 path segments for each of the 2</text>
+<text x="1052" y="772" font-size="20" text-anchor="start" fill="#333">circles; SDF skips free length.</text>
+<text x="1052" y="802" font-size="20" text-anchor="start" fill="#333">Warp vote: any lane hits → reject.</text>
+<rect x="1516" y="140" width="440" height="690" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1736.0" y="186" font-size="30" text-anchor="middle" fill="#111">Duplicate Pruning</text>
+<text x="1736.0" y="224" font-size="30" text-anchor="middle" fill="#111">&amp; Insertion</text>
+<path d="M1516.0 252.0 L1956.0 252.0" fill="none" stroke="#b4c4d8" stroke-width="2" stroke-linejoin="round"/>
+<text x="1736.0" y="300" font-size="26" font-weight="700" text-anchor="middle" fill="#2f6db5">1 warp → 1 child node</text>
+<text x="1736.0" y="332" font-size="22" text-anchor="middle" fill="#6b7280">lane = hash cell (27)</text>
+<text x="1538" y="742" font-size="20" text-anchor="start" fill="#333">Radius query over 27 neighbour cells;</text>
+<text x="1538" y="772" font-size="20" text-anchor="start" fill="#333">same-batch conflicts kept in fixed</text>
+<text x="1538" y="802" font-size="20" text-anchor="start" fill="#333">order; 1 thread per insert / update.</text>
+<path d="M498.0 196.0 L542.0 196.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M521.0 260.0 L521.0 460.0" fill="none" stroke="#6b7280" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<path d="M521.0 580.0 L521.0 830.0" fill="none" stroke="#6b7280" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<text x="528.0" y="520" font-size="20" text-anchor="middle" fill="#6b7280" transform="rotate(-90 528.0 520)">grid sync</text>
+<path d="M984.0 196.0 L1028.0 196.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1007.0 260.0 L1007.0 460.0" fill="none" stroke="#6b7280" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<path d="M1007.0 580.0 L1007.0 830.0" fill="none" stroke="#6b7280" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<text x="1014.0" y="520" font-size="20" text-anchor="middle" fill="#6b7280" transform="rotate(-90 1014.0 520)">grid sync</text>
+<path d="M1470.0 196.0 L1514.0 196.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1493.0 260.0 L1493.0 460.0" fill="none" stroke="#6b7280" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<path d="M1493.0 580.0 L1493.0 830.0" fill="none" stroke="#6b7280" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<text x="1500.0" y="520" font-size="20" text-anchor="middle" fill="#6b7280" transform="rotate(-90 1500.0 520)">grid sync</text>
+<text x="78" y="372" font-size="18" text-anchor="start" fill="#6b7280">open list (node pool)</text>
+<rect x="78" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="98" y="382" width="18" height="26" rx="2" fill="#eef0f3" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="118" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="138" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="158" y="382" width="18" height="26" rx="2" fill="#eef0f3" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="178" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="198" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="218" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="238" y="382" width="18" height="26" rx="2" fill="#eef0f3" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="258" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="278" y="382" width="18" height="26" rx="2" fill="#eef0f3" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="298" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="318" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="338" y="382" width="18" height="26" rx="2" fill="#eef0f3" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="358" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="378" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="398" y="382" width="18" height="26" rx="2" fill="#eef0f3" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="418" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="438" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="458" y="382" width="18" height="26" rx="2" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.5"/>
+<path d="M80.0 414.0 L80.0 420.0 L174.0 420.0 L174.0 414.0" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="127" y="442" font-size="18" text-anchor="middle" fill="#6b7280">warp 0</text>
+<rect x="86" y="462" width="82" height="34" rx="4" fill="#fff" stroke="#2f6db5" stroke-width="2"/>
+<text x="127" y="485" font-size="18" text-anchor="middle" fill="#2f6db5">top 32</text>
+<path d="M127.0 496.0 L278.0 556.0" fill="none" stroke="#2f6db5" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M180.0 414.0 L180.0 420.0 L274.0 420.0 L274.0 414.0" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="227" y="442" font-size="18" text-anchor="middle" fill="#6b7280">warp 1</text>
+<rect x="186" y="462" width="82" height="34" rx="4" fill="#fff" stroke="#2f6db5" stroke-width="2"/>
+<text x="227" y="485" font-size="18" text-anchor="middle" fill="#2f6db5">top 32</text>
+<path d="M227.0 496.0 L278.0 556.0" fill="none" stroke="#2f6db5" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M280.0 414.0 L280.0 420.0 L374.0 420.0 L374.0 414.0" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="327" y="442" font-size="18" text-anchor="middle" fill="#6b7280">…</text>
+<rect x="286" y="462" width="82" height="34" rx="4" fill="#fff" stroke="#2f6db5" stroke-width="2"/>
+<text x="327" y="485" font-size="18" text-anchor="middle" fill="#2f6db5">top 32</text>
+<path d="M327.0 496.0 L278.0 556.0" fill="none" stroke="#2f6db5" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M380.0 414.0 L380.0 420.0 L474.0 420.0 L474.0 414.0" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="427" y="442" font-size="18" text-anchor="middle" fill="#6b7280">warp W</text>
+<rect x="386" y="462" width="82" height="34" rx="4" fill="#fff" stroke="#2f6db5" stroke-width="2"/>
+<text x="427" y="485" font-size="18" text-anchor="middle" fill="#2f6db5">top 32</text>
+<path d="M427.0 496.0 L278.0 556.0" fill="none" stroke="#2f6db5" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="178" y="558" width="200" height="38" rx="4" fill="#fff" stroke="#2f6db5" stroke-width="2"/>
+<text x="278" y="584" font-size="20" text-anchor="middle" fill="#2f6db5">block merge</text>
+<path d="M278.0 596.0 L278.0 632.0" fill="none" stroke="#2f6db5" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="128" y="634" width="300" height="38" rx="4" fill="#cfe0f5" stroke="#2f6db5" stroke-width="2"/>
+<text x="278" y="660" font-size="20" text-anchor="middle" fill="#111">block 0: pop B ≤ 32 nodes</text>
+<circle cx="614" cy="378" r="17" fill="#cfe0f5" stroke="#2f6db5" stroke-width="2"/>
+<text x="614" y="385" font-size="18" text-anchor="middle" fill="#111">n₁</text>
+<path d="M614.0 395.0 L614.0 418.0" fill="none" stroke="#2f6db5" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="574" y="420" width="80" height="32" rx="4" fill="#fff" stroke="#2f6db5" stroke-width="2"/>
+<text x="614" y="442" font-size="17" text-anchor="middle" fill="#2f6db5">block 1</text>
+<circle cx="709" cy="378" r="17" fill="#cfe0f5" stroke="#2f6db5" stroke-width="2"/>
+<text x="709" y="385" font-size="18" text-anchor="middle" fill="#111">n₂</text>
+<path d="M709.0 395.0 L709.0 418.0" fill="none" stroke="#2f6db5" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="669" y="420" width="80" height="32" rx="4" fill="#fff" stroke="#2f6db5" stroke-width="2"/>
+<text x="709" y="442" font-size="17" text-anchor="middle" fill="#2f6db5">block 2</text>
+<text x="804" y="386" font-size="24" text-anchor="middle" fill="#6b7280">…</text>
+<text x="804" y="448" font-size="22" text-anchor="middle" fill="#6b7280">…</text>
+<circle cx="904" cy="378" r="17" fill="#cfe0f5" stroke="#2f6db5" stroke-width="2"/>
+<text x="904" y="385" font-size="18" text-anchor="middle" fill="#111">n<tspan font-size="13" dy="4">B</tspan></text>
+<path d="M904.0 395.0 L904.0 418.0" fill="none" stroke="#2f6db5" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="864" y="420" width="80" height="32" rx="4" fill="#fff" stroke="#2f6db5" stroke-width="2"/>
+<text x="904" y="442" font-size="17" text-anchor="middle" fill="#2f6db5">block B</text>
+<path d="M669.0 452.0 L564.0 480.0" fill="none" stroke="#6b7280" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M749.0 452.0 L964.0 480.0" fill="none" stroke="#6b7280" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="564" y="480" width="400" height="225" rx="4" fill="#fff" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6 5"/>
+<rect x="584" y="520" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="608" y="520" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="632" y="520" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="656" y="520" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="680" y="520" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="584" y="544" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="608" y="544" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="632" y="544" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="656" y="544" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="680" y="544" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="584" y="568" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="608" y="568" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="632" y="568" width="24" height="24" rx="0" fill="#cfe0f5" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="656" y="568" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="680" y="568" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="584" y="592" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="608" y="592" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="632" y="592" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="656" y="592" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="680" y="592" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="584" y="616" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="608" y="616" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="632" y="616" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="656" y="616" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<rect x="680" y="616" width="24" height="24" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.3"/>
+<text x="644" y="670" font-size="17" text-anchor="middle" fill="#6b7280">(v, ω) bins</text>
+<text x="586" y="510" font-size="15" text-anchor="start" fill="#6b7280">ω →</text>
+<path d="M654.0 580.0 L749.0 600.0" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#hg)"/>
+<path d="M759 600 Q839 600 846.5 516.6" fill="none" stroke="#c3c9d2" stroke-width="1.8"/>
+<path d="M759 600 Q839 600 882.7 531.9" fill="none" stroke="#c3c9d2" stroke-width="1.8"/>
+<path d="M759 600 Q839 600 910.6 551.9" fill="none" stroke="#c3c9d2" stroke-width="1.8"/>
+<path d="M759 600 Q839 600 928.0 575.1" fill="none" stroke="#2f6db5" stroke-width="3"/>
+<path d="M759 600 Q839 600 934.0 600.0" fill="none" stroke="#2f6db5" stroke-width="3"/>
+<path d="M759 600 Q839 600 928.0 624.9" fill="none" stroke="#2f6db5" stroke-width="3"/>
+<path d="M759 600 Q839 600 910.6 648.1" fill="none" stroke="#c3c9d2" stroke-width="1.8"/>
+<path d="M759 600 Q839 600 882.7 668.1" fill="none" stroke="#c3c9d2" stroke-width="1.8"/>
+<path d="M759 600 Q839 600 846.5 683.4" fill="none" stroke="#c3c9d2" stroke-width="1.8"/>
+<circle cx="759" cy="600" r="5" fill="#111"/>
+<text x="844" y="512" font-size="17" text-anchor="middle" fill="#6b7280">thread i tests primitive i</text>
+<text x="929" y="690" font-size="18" font-weight="700" text-anchor="middle" fill="#2f6db5">top-K</text>
+<rect x="1285" y="395" width="120" height="70" rx="2" fill="#d5d9de" stroke="#9aa3ad" stroke-width="1.5"/>
+<text x="1345" y="437" font-size="17" text-anchor="middle" fill="#555">obstacle</text>
+<path d="M1070.0 610.0 L1078.0 610.2 L1085.9 610.0 L1093.6 609.6 L1101.2 608.9 L1108.6 607.9 L1115.8 606.7" fill="none" stroke="#2f6db5" stroke-width="6" stroke-linejoin="round"/>
+<path d="M1115.8 606.7 L1123.0 605.2 L1130.0 603.5 L1137.0 601.6 L1143.9 599.5 L1150.6 597.2 L1157.3 594.7" fill="none" stroke="#8fb3e0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M1157.3 594.7 L1164.0 592.0 L1170.6 589.2 L1177.2 586.2 L1183.7 583.1 L1190.2 579.9 L1196.7 576.6" fill="none" stroke="#2f6db5" stroke-width="6" stroke-linejoin="round"/>
+<path d="M1196.7 576.6 L1203.3 573.2 L1209.8 569.7 L1216.3 566.1 L1222.9 562.4 L1229.6 558.7 L1236.2 555.0" fill="none" stroke="#8fb3e0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M1236.2 555.0 L1243.0 551.2 L1249.8 547.5 L1256.7 543.7 L1263.8 539.9 L1270.9 536.2 L1278.1 532.5" fill="none" stroke="#2f6db5" stroke-width="6" stroke-linejoin="round"/>
+<path d="M1278.1 532.5 L1285.5 528.8 L1293.0 525.2 L1300.6 521.6 L1308.4 518.2 L1316.4 514.8 L1324.5 511.6" fill="none" stroke="#8fb3e0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M1324.5 511.6 L1332.9 508.4 L1341.4 505.4 L1350.2 502.5 L1359.1 499.8 L1368.3 497.3 L1377.8 494.9" fill="none" stroke="#2f6db5" stroke-width="6" stroke-linejoin="round"/>
+<path d="M1377.8 494.9 L1387.4 492.7 L1397.4 490.7 L1407.6 488.9 L1418.1 487.4 L1428.9 486.1 L1440.0 485.0" fill="none" stroke="#8fb3e0" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="1070.0" cy="610.0" r="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1115.8" cy="606.7" r="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1157.3" cy="594.7" r="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1196.7" cy="576.6" r="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1236.2" cy="555.0" r="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1278.1" cy="532.5" r="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1324.5" cy="511.6" r="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1377.8" cy="494.9" r="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<circle cx="1440.0" cy="485.0" r="4" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="1093.60107421875" y="593.5849609375" font-size="17" text-anchor="middle" fill="#6b7280">lanes 0, 16</text>
+<text x="1407.60986328125" y="518.9306640625" font-size="17" text-anchor="middle" fill="#6b7280">lanes 15, 31</text>
+<circle cx="1264.5" cy="540.3" r="15" fill="none" stroke="#444" stroke-width="1.8"/>
+<circle cx="1288.3" cy="526.3" r="15" fill="none" stroke="#444" stroke-width="1.8"/>
+<text x="1316.35832" y="573.34816" font-size="16" text-anchor="start" fill="#444">footprint: 2 circles</text>
+<rect x="1074" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1085" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1096" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1107" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1118" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1129" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1140" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1151" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1162" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1173" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1184" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1195" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1206" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1217" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1228" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1239" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1250" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1261" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1272" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1283" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1294" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1305" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1316" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1327" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1338" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1349" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1360" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1371" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1382" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1393" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1404" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<rect x="1415" y="686" width="9" height="14" rx="1" fill="#5cae78" stroke="none" stroke-width="0"/>
+<text x="1250" y="676" font-size="17" text-anchor="middle" fill="#6b7280">warp vote over 32 lanes → free</text>
+<rect x="1626" y="430" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1662" y="430" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1698" y="430" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1626" y="466" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1662" y="466" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1698" y="466" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1626" y="502" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1662" y="502" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1698" y="502" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1606" y="450" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1642" y="450" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1678" y="450" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1606" y="486" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1642" y="486" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1678" y="486" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1606" y="522" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1642" y="522" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1678" y="522" width="36" height="36" rx="0" fill="#fff" stroke="#b4c4d8" stroke-width="1.5"/>
+<rect x="1586" y="470" width="36" height="36" rx="0" fill="#e8f0fa" stroke="#2f6db5" stroke-width="1.5"/>
+<text x="1604.0" y="494.0" font-size="16" text-anchor="middle" fill="#2f6db5">0</text>
+<rect x="1622" y="470" width="36" height="36" rx="0" fill="#e8f0fa" stroke="#2f6db5" stroke-width="1.5"/>
+<text x="1640.0" y="494.0" font-size="16" text-anchor="middle" fill="#2f6db5">1</text>
+<rect x="1658" y="470" width="36" height="36" rx="0" fill="#e8f0fa" stroke="#2f6db5" stroke-width="1.5"/>
+<text x="1676.0" y="494.0" font-size="16" text-anchor="middle" fill="#2f6db5">2</text>
+<rect x="1586" y="506" width="36" height="36" rx="0" fill="#e8f0fa" stroke="#2f6db5" stroke-width="1.5"/>
+<text x="1604.0" y="530.0" font-size="16" text-anchor="middle" fill="#2f6db5">3</text>
+<rect x="1622" y="506" width="36" height="36" rx="0" fill="#cfe0f5" stroke="#2f6db5" stroke-width="1.5"/>
+<text x="1640.0" y="530.0" font-size="16" text-anchor="middle" fill="#2f6db5">4</text>
+<rect x="1658" y="506" width="36" height="36" rx="0" fill="#e8f0fa" stroke="#2f6db5" stroke-width="1.5"/>
+<text x="1676.0" y="530.0" font-size="16" text-anchor="middle" fill="#2f6db5">5</text>
+<rect x="1586" y="542" width="36" height="36" rx="0" fill="#e8f0fa" stroke="#2f6db5" stroke-width="1.5"/>
+<text x="1604.0" y="566.0" font-size="16" text-anchor="middle" fill="#2f6db5">6</text>
+<rect x="1622" y="542" width="36" height="36" rx="0" fill="#e8f0fa" stroke="#2f6db5" stroke-width="1.5"/>
+<text x="1640.0" y="566.0" font-size="16" text-anchor="middle" fill="#2f6db5">7</text>
+<rect x="1658" y="542" width="36" height="36" rx="0" fill="#e8f0fa" stroke="#2f6db5" stroke-width="1.5"/>
+<text x="1676.0" y="566.0" font-size="16" text-anchor="middle" fill="#2f6db5">8</text>
+<circle cx="1648.0" cy="518.0" r="5" fill="#d9534f"/>
+<circle cx="1648.0" cy="518.0" r="44" fill="none" stroke="#d9534f" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="1640" y="610" font-size="17" text-anchor="middle" fill="#6b7280">3 × 3 × 3 hash cells</text>
+<text x="1640" y="632" font-size="17" text-anchor="middle" fill="#6b7280">(x, y, θ)</text>
+<rect x="1774" y="430" width="166" height="52" rx="4" fill="#fff" stroke="#2f6db5" stroke-width="2"/>
+<text x="1857" y="452" font-size="18" text-anchor="middle" fill="#111">old nodes</text>
+<text x="1857" y="474" font-size="15" text-anchor="middle" fill="#6b7280">warp, 27 lanes</text>
+<path d="M1857.0 482.0 L1857.0 496.0" fill="none" stroke="#2f6db5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="1774" y="498" width="166" height="52" rx="4" fill="#fff" stroke="#2f6db5" stroke-width="2"/>
+<text x="1857" y="520" font-size="18" text-anchor="middle" fill="#111">same batch</text>
+<text x="1857" y="542" font-size="15" text-anchor="middle" fill="#6b7280">warp ballot</text>
+<path d="M1857.0 550.0 L1857.0 564.0" fill="none" stroke="#2f6db5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="1774" y="566" width="166" height="52" rx="4" fill="#fff" stroke="#2f6db5" stroke-width="2"/>
+<text x="1857" y="588" font-size="18" text-anchor="middle" fill="#111">resolve</text>
+<text x="1857" y="610" font-size="15" text-anchor="middle" fill="#6b7280">parallel rounds</text>
+<path d="M1857.0 618.0 L1857.0 632.0" fill="none" stroke="#2f6db5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="1774" y="634" width="166" height="52" rx="4" fill="#cfe0f5" stroke="#2f6db5" stroke-width="2"/>
+<text x="1857" y="656" font-size="18" text-anchor="middle" fill="#111">insert</text>
+<text x="1857" y="678" font-size="15" text-anchor="middle" fill="#6b7280">1 thread / child</text>
+<path d="M1736.0 830.0 L1736.0 872.0 L358.0 872.0 L358.0 832.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="902.64" y="856" width="194.72" height="34.8" fill="#fff"/>
+<text x="1000" y="880" font-size="24" text-anchor="middle" fill="#222">Next Iteration</text>
+<path d="M168.0 830.0 L168.0 968.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<text x="182" y="950" font-size="22" text-anchor="start" fill="#222">goal reached</text>
+<rect x="52" y="970" width="380" height="92" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="242" y="1025" font-size="26" text-anchor="middle" fill="#111">Path Backtracking (on GPU)</text>
+<path d="M432.0 1016.0 L542.0 1016.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="544" y="970" width="440" height="92" rx="4" fill="#fff" stroke="#5cae78" stroke-width="3"/>
+<text x="764" y="1008" font-size="26" text-anchor="middle" fill="#111">Coarse Trajectory</text>
+<text x="764" y="1042" font-size="20" text-anchor="middle" fill="#6b7280">(copied to CPU once)</text>
+</svg></body></html>

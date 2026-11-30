@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>System Overview</title>
+<style>html,body{margin:0;background:#fff;overflow:hidden} body{width:2000px;height:1360px} text{font-family:"Liberation Sans",Arial,Helvetica,sans-serif}</style>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1360" viewBox="0 0 2000 1360">
+<defs><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#2f6db5"/></marker><marker id="ho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#d0661c"/></marker><marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#6b7280"/></marker></defs>
+<rect width="2000" height="1360" fill="#fff"/>
+<rect x="640" y="30" width="1330" height="190" rx="3" fill="none" stroke="#6b7280" stroke-width="3" stroke-dasharray="14 8"/>
+<text x="1305" y="72" font-size="32" text-anchor="middle" fill="#6b7280">Offline Library Construction (CPU)</text>
+<rect x="657" y="100" width="374" height="96" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="844.0" y="158.5" font-size="30" text-anchor="middle" fill="#111">Training Solutions</text>
+<rect x="1129" y="100" width="374" height="96" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1316.0" y="158.5" font-size="30" text-anchor="middle" fill="#111">Primitive Generation</text>
+<rect x="1580" y="100" width="374" height="96" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1767.0" y="158.5" font-size="30" text-anchor="middle" fill="#111">(v, ω) Binning</text>
+<path d="M1031 148 L1127 148" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1503 148 L1578 148" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="47" y="342" width="374" height="96" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="234.0" y="400.5" font-size="30" text-anchor="middle" fill="#111">Start &amp; Goal</text>
+<rect x="560" y="342" width="374" height="96" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="747.0" y="400.5" font-size="30" text-anchor="middle" fill="#111">Map</text>
+<rect x="1063" y="300" width="407" height="156" rx="3" fill="none" stroke="#d0661c" stroke-width="3" stroke-dasharray="18 10"/>
+<rect x="1563" y="300" width="407" height="156" rx="3" fill="none" stroke="#d0661c" stroke-width="3" stroke-dasharray="18 10"/>
+<rect x="1080" y="342" width="374" height="96" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1267.0" y="400.5" font-size="30" text-anchor="middle" fill="#111">Signed Distance Field</text>
+<rect x="1580" y="342" width="374" height="96" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1767.0" y="400.5" font-size="30" text-anchor="middle" fill="#111">Motion Primitives</text>
+<rect x="1069" y="282" width="366.0" height="43.5" fill="#fff"/>
+<text x="1081" y="312" font-size="30" font-weight="700" text-anchor="start" fill="#d0661c">CUDA Texture Memory</text>
+<rect x="1569" y="282" width="348.0" height="43.5" fill="#fff"/>
+<text x="1581" y="312" font-size="30" font-weight="700" text-anchor="start" fill="#d0661c">CUDA Global Memory</text>
+<path d="M934 390 L1078 390" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1935 196 L1935 340" fill="none" stroke="#6b7280" stroke-width="3" stroke-linejoin="round" marker-end="url(#hg)"/>
+<path d="M1267 438 L1267 478 L1767 478 L1767 438" fill="none" stroke="#d0661c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1516 478 L1516 560" fill="none" stroke="#d0661c" stroke-width="3" stroke-linejoin="round" marker-end="url(#ho)"/>
+<rect x="30" y="500" width="1940" height="715" rx="3" fill="none" stroke="#f07070" stroke-width="3" stroke-dasharray="22 12"/>
+<rect x="832.0" y="503" width="336.0" height="58.0" fill="#fff"/>
+<text x="1000" y="543" font-size="40" font-weight="700" text-anchor="middle" fill="#f07070">GPU Execution</text>
+<rect x="47" y="562" width="1906" height="292" rx="3" fill="none" stroke="#2f6db5" stroke-width="3"/>
+<text x="1000" y="603" font-size="36" text-anchor="middle" fill="#2f6db5">Global Kinodynamic Search (db-A*)</text>
+<rect x="63" y="625" width="374" height="150" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="250.0" y="689.5" font-size="30" text-anchor="middle" fill="#111">Batch Node</text>
+<text x="250.0" y="731.5" font-size="30" text-anchor="middle" fill="#111">Selection</text>
+<rect x="562" y="625" width="374" height="150" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="749.0" y="689.5" font-size="30" text-anchor="middle" fill="#111">Candidate Generation</text>
+<text x="749.0" y="731.5" font-size="30" text-anchor="middle" fill="#111">&amp; Ranking</text>
+<rect x="1061" y="625" width="374" height="150" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1248.0" y="689.5" font-size="30" text-anchor="middle" fill="#111">SDF Collision</text>
+<text x="1248.0" y="731.5" font-size="30" text-anchor="middle" fill="#111">Check</text>
+<rect x="1560" y="625" width="374" height="150" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1747.0" y="689.5" font-size="30" text-anchor="middle" fill="#111">Duplicate Pruning</text>
+<text x="1747.0" y="731.5" font-size="30" text-anchor="middle" fill="#111">&amp; Insertion</text>
+<path d="M437 700.0 L560 700.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M936 700.0 L1059 700.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1435 700.0 L1558 700.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M234 438 L234 560" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1747.0 775 L1747.0 820 L250.0 820 L250.0 777" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="893.36" y="803" width="213.28" height="37.699999999999996" fill="#fff"/>
+<text x="1000" y="829" font-size="26" text-anchor="middle" fill="#222">Iteration Loop</text>
+<path d="M1000 854 L1000 928" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<text x="1020" y="900" font-size="26" text-anchor="start" fill="#222">Coarse Trajectory (goal reached)</text>
+<rect x="47" y="930" width="1906" height="268" rx="3" fill="none" stroke="#2f6db5" stroke-width="3"/>
+<text x="1000" y="971" font-size="36" text-anchor="middle" fill="#2f6db5">Sampling-Based Trajectory Refinement</text>
+<rect x="150" y="995" width="440" height="130" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="370.0" y="1049.5" font-size="30" text-anchor="middle" fill="#111">Coarse-Path</text>
+<text x="370.0" y="1091.5" font-size="30" text-anchor="middle" fill="#111">Initialization</text>
+<rect x="780" y="995" width="440" height="130" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1000.0" y="1049.5" font-size="30" text-anchor="middle" fill="#111">Parallel Trajectory</text>
+<text x="1000.0" y="1091.5" font-size="30" text-anchor="middle" fill="#111">Sampling</text>
+<rect x="1410" y="995" width="440" height="130" rx="4" fill="#fff" stroke="#b4c4d8" stroke-width="3"/>
+<text x="1630.0" y="1049.5" font-size="30" text-anchor="middle" fill="#111">Cost-Weighted</text>
+<text x="1630.0" y="1091.5" font-size="30" text-anchor="middle" fill="#111">Update</text>
+<path d="M590 1060.0 L778 1060.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1220 1060.0 L1408 1060.0" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1630.0 1125 L1630.0 1165 L1000.0 1165 L1000.0 1127" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="1208.36" y="1148" width="213.28" height="37.699999999999996" fill="#fff"/>
+<text x="1315.0" y="1174" font-size="26" text-anchor="middle" fill="#222">Iteration Loop</text>
+<path d="M1000 1198 L1000 1250" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="813" y="1252" width="374" height="92" rx="4" fill="#fff" stroke="#5cae78" stroke-width="3"/>
+<text x="1000.0" y="1308.5" font-size="30" text-anchor="middle" fill="#111">Refined Trajectory</text>
+</svg></body></html>
