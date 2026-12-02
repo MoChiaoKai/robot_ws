@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Trajectory-Informed Primitive Generation</title>
+<style>html,body{margin:0;background:#fff;overflow:hidden} body{width:2000px;height:1140px} text{font-family:"Liberation Sans","DejaVu Sans",Arial,Helvetica,sans-serif}</style>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1140" viewBox="0 0 2000 1140">
+<defs><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#2f6db5"/></marker><marker id="ho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#d0661c"/></marker></defs>
+<rect width="2000" height="1140" fill="#fff"/>
+<path d="M90 43 L90 127 A190.0 13 0 0 0 470 127 L470 43" fill="#fff" stroke="#e0b000" stroke-width="3"/>
+<ellipse cx="280.0" cy="43" rx="190.0" ry="13" fill="#fff" stroke="#e0b000" stroke-width="3"/>
+<text x="280.0" y="101.3" font-size="28" text-anchor="middle" fill="#111">Training Trajectories</text>
+<rect x="60" y="210" width="1880" height="400" rx="3" fill="none" stroke="#2f6db5" stroke-width="2.5"/>
+<text x="1000" y="252" font-size="32" font-weight="bold" text-anchor="middle" fill="#2f6db5">State Pair Sampling</text>
+<rect x="100" y="380" width="370" height="120" rx="4" fill="#fff" stroke="#9fb3cc" stroke-width="2.5"/>
+<text x="285.0" y="449.8" font-size="28" text-anchor="middle" fill="#111">Segment Sampling</text>
+<rect x="570" y="380" width="370" height="120" rx="4" fill="#fff" stroke="#9fb3cc" stroke-width="2.5"/>
+<text x="755.0" y="431.6" font-size="28" text-anchor="middle" fill="#111">Endpoint</text>
+<text x="755.0" y="468.0" font-size="28" text-anchor="middle" fill="#111">Velocity Check</text>
+<path d="M470 440 L568 440" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M280 140 L280 378" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M940 440 L1020 440" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1020 340 L1020 540" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1020 340 L1438 340" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<text x="1230.0" y="330" font-size="24" text-anchor="middle" fill="#222">at rest</text>
+<rect x="1440" y="302" width="400" height="76" rx="4" fill="#fff" stroke="#9fb3cc" stroke-width="2.5"/>
+<text x="1640.0" y="349.8" font-size="28" text-anchor="middle" fill="#111">Rest</text>
+<path d="M1020 440 L1438 440" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<text x="1230.0" y="430" font-size="24" text-anchor="middle" fill="#222">opposite velocity</text>
+<rect x="1440" y="402" width="400" height="76" rx="4" fill="#fff" stroke="#9fb3cc" stroke-width="2.5"/>
+<text x="1640.0" y="449.8" font-size="28" text-anchor="middle" fill="#111">Cut</text>
+<path d="M1020 540 L1438 540" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<text x="1230.0" y="530" font-size="24" text-anchor="middle" fill="#222">otherwise</text>
+<rect x="1440" y="502" width="400" height="76" rx="4" fill="#fff" stroke="#9fb3cc" stroke-width="2.5"/>
+<text x="1640.0" y="549.8" font-size="28" text-anchor="middle" fill="#111">Direct</text>
+<path d="M1840 340 L1890 340" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1840 440 L1890 440" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1840 540 L1890 540" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M1890 340 L1890 680 L285 680 L285 778" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<rect x="830" y="659" width="340" height="42" fill="#fff"/>
+<text x="1000" y="689" font-size="28" text-anchor="middle" fill="#222">State Pair (x<tspan baseline-shift="sub" font-size="20">0</tspan>, x<tspan baseline-shift="sub" font-size="20">T</tspan>, T)</text>
+<rect x="60" y="720" width="1880" height="230" rx="3" fill="none" stroke="#2f6db5" stroke-width="2.5"/>
+<text x="1000" y="762" font-size="32" font-weight="bold" text-anchor="middle" fill="#2f6db5">Primitive Synthesis &amp; Selection</text>
+<rect x="100" y="800" width="370" height="110" rx="4" fill="#fff" stroke="#9fb3cc" stroke-width="2.5"/>
+<text x="285.0" y="864.8" font-size="28" text-anchor="middle" fill="#111">Boundary Value Problem</text>
+<rect x="570" y="800" width="370" height="110" rx="4" fill="#fff" stroke="#9fb3cc" stroke-width="2.5"/>
+<text x="755.0" y="864.8" font-size="28" text-anchor="middle" fill="#111">Feasibility Check</text>
+<rect x="1040" y="800" width="370" height="110" rx="4" fill="#fff" stroke="#9fb3cc" stroke-width="2.5"/>
+<text x="1225.0" y="864.8" font-size="28" text-anchor="middle" fill="#111">Trajectory Splitting</text>
+<rect x="1510" y="800" width="370" height="110" rx="4" fill="#fff" stroke="#9fb3cc" stroke-width="2.5"/>
+<text x="1695.0" y="846.9000000000001" font-size="27" text-anchor="middle" fill="#111">Per-(v, ω) Cell</text>
+<text x="1695.0" y="882.0" font-size="27" text-anchor="middle" fill="#111">Quota Selection</text>
+<path d="M470 855 L568 855" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M940 855 L1038 855" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1410 855 L1508 855" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1695 910 L1695 1006" fill="none" stroke="#2f6db5" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#hb)"/>
+<path d="M1505 1021 L1505 1105 A190.0 13 0 0 0 1885 1105 L1885 1021" fill="#fff" stroke="#3f9a60" stroke-width="3"/>
+<ellipse cx="1695.0" cy="1021" rx="190.0" ry="13" fill="#fff" stroke="#3f9a60" stroke-width="3"/>
+<text x="1695.0" y="1079.3" font-size="28" text-anchor="middle" fill="#111">TIP Library</text>
+<rect x="44" y="194" width="1912" height="432" rx="10" fill="none" stroke="#e03131" stroke-width="5"/>
+<rect x="1882" y="174.0" width="74" height="40" rx="8" fill="#e03131"/>
+<text x="1919.0" y="204.0" font-size="28" font-weight="bold" text-anchor="middle" fill="#fff">E3</text>
+<rect x="556" y="786" width="398" height="138" rx="10" fill="none" stroke="#e03131" stroke-width="5"/>
+<rect x="556" y="766.0" width="74" height="40" rx="8" fill="#e03131"/>
+<text x="593.0" y="796.0" font-size="28" font-weight="bold" text-anchor="middle" fill="#fff">E2</text>
+<rect x="1496" y="786" width="398" height="138" rx="10" fill="none" stroke="#e03131" stroke-width="5"/>
+<rect x="1820" y="766.0" width="74" height="40" rx="8" fill="#e03131"/>
+<text x="1857.0" y="796.0" font-size="28" font-weight="bold" text-anchor="middle" fill="#fff">E3</text>
+<rect x="60" y="1044" width="60" height="36" rx="8" fill="none" stroke="#e03131" stroke-width="5"/>
+<text x="138" y="1070" font-size="28" text-anchor="start" fill="#222">Proposed design (Ek = its ablation study)</text>
+</svg></body></html>

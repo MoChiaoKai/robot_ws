@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>System Overview (Simple)</title>
+<style>html,body{margin:0;background:#fff;overflow:hidden} body{width:2000px;height:1130px} text{font-family:"Liberation Sans","DejaVu Sans",Arial,Helvetica,sans-serif}</style>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1130" viewBox="0 0 2000 1130">
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#2f6db5"/></marker></defs>
+<rect width="2000" height="1130" fill="#fff"/>
+<rect x="30" y="30" width="1940" height="220" rx="4" fill="none" stroke="#6b7280" stroke-width="3" stroke-dasharray="14 8"/>
+<text x="50" y="70" font-size="32" font-weight="bold" text-anchor="start" fill="#6b7280">Offline</text>
+<path d="M120 114 L120 206 A210.0 14 0 0 0 540 206 L540 114" fill="#fff" stroke="#e0b000" stroke-width="3"/>
+<ellipse cx="330.0" cy="114" rx="210.0" ry="14" fill="#fff" stroke="#e0b000" stroke-width="3"/>
+<text x="330.0" y="177.5" font-size="30" text-anchor="middle" fill="#111">Training Trajectories</text>
+<rect x="720" y="100" width="560" height="120" rx="6" fill="#fff" stroke="#2f6db5" stroke-width="3.5"/>
+<text x="1000.0" y="149.8" font-size="34" font-weight="bold" text-anchor="middle" fill="#111">① Trajectory-Informed</text>
+<text x="1000.0" y="194.0" font-size="34" font-weight="bold" text-anchor="middle" fill="#111">Primitives (TIP)</text>
+<path d="M1460 114 L1460 206 A210.0 14 0 0 0 1880 206 L1880 114" fill="#fff" stroke="#e0b000" stroke-width="3"/>
+<ellipse cx="1670.0" cy="114" rx="210.0" ry="14" fill="#fff" stroke="#e0b000" stroke-width="3"/>
+<text x="1670.0" y="177.5" font-size="30" text-anchor="middle" fill="#111">Motion Primitive Library</text>
+<path d="M540 160 L716 160" fill="none" stroke="#2f6db5" stroke-width="3" stroke-linejoin="round" marker-end="url(#h)"/>
+<path d="M1280 160 L1456 160" fill="none" stroke="#2f6db5" stroke-width="3" stroke-linejoin="round" marker-end="url(#h)"/>
+<rect x="30" y="290" width="1940" height="820" rx="4" fill="none" stroke="#6b7280" stroke-width="3" stroke-dasharray="14 8"/>
+<text x="50" y="330" font-size="32" font-weight="bold" text-anchor="start" fill="#6b7280">Online</text>
+<path d="M150 384 L150 466 A210.0 14 0 0 0 570 466 L570 384" fill="#fff" stroke="#e0b000" stroke-width="3"/>
+<ellipse cx="360.0" cy="384" rx="210.0" ry="14" fill="#fff" stroke="#e0b000" stroke-width="3"/>
+<text x="360.0" y="442.5" font-size="30" text-anchor="middle" fill="#111">Start &amp; Goal</text>
+<path d="M790 384 L790 466 A210.0 14 0 0 0 1210 466 L1210 384" fill="#fff" stroke="#e0b000" stroke-width="3"/>
+<ellipse cx="1000.0" cy="384" rx="210.0" ry="14" fill="#fff" stroke="#e0b000" stroke-width="3"/>
+<text x="1000.0" y="442.5" font-size="30" text-anchor="middle" fill="#111">Map</text>
+<rect x="555" y="505" width="890" height="205" rx="4" fill="none" stroke="#f07070" stroke-width="3" stroke-dasharray="18 10"/>
+<text x="575" y="541" font-size="28" font-weight="bold" text-anchor="start" fill="#f07070">GPU</text>
+<rect x="590" y="570" width="820" height="120" rx="6" fill="#fff" stroke="#2f6db5" stroke-width="3.5"/>
+<text x="1000.0" y="641.9" font-size="34" font-weight="bold" text-anchor="middle" fill="#111">② Global Kinodynamic Search</text>
+<path d="M360 480 L360 630 L586 630" fill="none" stroke="#2f6db5" stroke-width="3" stroke-linejoin="round" marker-end="url(#h)"/>
+<path d="M1000 480 L1000 566" fill="none" stroke="#2f6db5" stroke-width="3" stroke-linejoin="round" marker-end="url(#h)"/>
+<path d="M1670 220 L1670 630 L1414 630" fill="none" stroke="#2f6db5" stroke-width="3" stroke-linejoin="round" marker-end="url(#h)"/>
+<path d="M1000 690 L1000 806" fill="none" stroke="#2f6db5" stroke-width="3" stroke-linejoin="round" marker-end="url(#h)"/>
+<text x="1020" y="760" font-size="28" text-anchor="start" fill="#222">Coarse Trajectory</text>
+<rect x="590" y="810" width="820" height="120" rx="6" fill="#fff" stroke="#2f6db5" stroke-width="3.5"/>
+<text x="1000.0" y="881.9" font-size="34" font-weight="bold" text-anchor="middle" fill="#111">③ Local Trajectory Optimization</text>
+<path d="M1000 930 L1000 976" fill="none" stroke="#2f6db5" stroke-width="3" stroke-linejoin="round" marker-end="url(#h)"/>
+<path d="M790 994 L790 1076 A210.0 14 0 0 0 1210 1076 L1210 994" fill="#fff" stroke="#3f9a60" stroke-width="3"/>
+<ellipse cx="1000.0" cy="994" rx="210.0" ry="14" fill="#fff" stroke="#3f9a60" stroke-width="3"/>
+<text x="1000.0" y="1052.5" font-size="30" text-anchor="middle" fill="#111">Control Output</text>
+</svg></body></html>
