@@ -1,0 +1,25 @@
+# dynobench envs/unicycle2_v0/bugtrap_0.yaml (Ortiz-Haro iDb-A* benchmark), robot type -> jackal
+name: jackal-paper-bugtrap_0
+environment:
+  min: [0.0, 0.0]
+  max: [6, 6]
+  obstacles:
+  - type: box
+    center: [4.5, 3]
+    size: [0.2, 3.2]
+  - type: box
+    center: [3, 1.5]
+    size: [3.2, 0.2]
+  - type: box
+    center: [3, 4.5]
+    size: [3.2, 0.2]
+  - type: box
+    center: [1.5, 4.05]
+    size: [0.2, 1.1]
+  - type: box
+    center: [1.5, 1.95]
+    size: [0.2, 1.1]
+robots:
+- type: jackal
+  start: [3.8, 3, 0, 0, 0]
+  goal: [5.2, 3, 0, 0, 0]
