@@ -1,0 +1,16 @@
+# 12-04 原論文 unicycle2_v0 (dynobench models/unicycle2_v0.yaml) 用 jackal 動力學表示 (同為二階獨輪車, 方程式相同)
+# 側滑關掉 (friction 很大), 不限迴轉半徑
+dynamics: "jackal"
+shape: "box"
+size: [0.5, 0.25]
+dt: 0.1
+max_vel: 0.5
+min_vel: -0.5
+max_angular_vel: 0.5
+max_acc_abs: 0.25
+max_angular_acc_abs: 0.25
+distance_weights: [1, 0.5, 0.25, 0.25]
+friction_coeff: 1000.0
+gravity: 9.81
+rotation_invariance: false
+bound_weight: 200.0        # upstream unicycle2 x_weightb (DDP 對 v, ω 上下限的懲罰)
