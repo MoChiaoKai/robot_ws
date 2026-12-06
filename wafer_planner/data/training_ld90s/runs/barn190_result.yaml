@@ -1,0 +1,77 @@
+alg: dbastar
+time_stamp: 06-12-2026--16-31-58
+env_file: /home/mo/robot_ws/wafer_planner/data/training_ld90s/envs/barn190.yaml
+cfg_file: 
+results_file: /home/mo/robot_ws/wafer_planner/data/training_ld90s/runs/barn190_result.yaml
+options dbastar:
+  fix_seed: 0
+  new_invariance: 0
+  connect_radius_h: 0.5
+  use_collision_shape: 1
+  delta: 0.8
+  alpha: 0.5
+  maxCost: inf
+  heuristic: 1
+  max_motions: 10000000000
+  heu_resolution: 0.5
+  delta_factor_goal: 1
+  cost_delta_factor: 1
+  num_sample_trials: 3000
+  max_expands: 1000000
+  cut_actions: 0
+  limit_branching_factor: 1000000
+  debug: 0
+  add_after_expand: 0
+  motionsFile: /home/mo/robot_ws/wafer_planner/data/primitives/paper_ld90/jackal_primitives_3000_paper.bin
+  outFile: /home/mo/robot_ws/wafer_planner/data/training_ld90s/runs/barn190_traj.yaml
+  search_timelimit: 60000
+  max_size_heu_map: 1000
+  heu_map_file: 
+  heu_connection_radius: 1
+  use_nigh_nn: 1
+  check_cols: 1
+  weight_jerk: 0.05
+  weight_heuristic: 1
+  anytime_search: 0
+  bin_file: 
+  bin_neighbors: 0
+  weight_reverse: 0
+  weight_gear: 0
+  weight_turn: 0
+  sdf_k_narrow: 0
+  sdf_k_open: 0
+  sdf_d_narrow: 0.3
+  sdf_d_open: 0.8
+  sdf_w_progress: 1
+  sdf_clearance_cap: 1
+  sdf_resolution: 0.02
+cost: 8.5
+solved: 1
+cost_with_delta_time: -1
+time_search: 904.095
+data:
+  build_heuristic: 81.010470
+  check_bounds: 1.023383
+  delta: 0.800000
+  expands: 308
+  motions_tree_size: 0
+  num_col_motions: 45997
+  num_nn_motions: 0
+  num_nn_states: 0
+  num_primitives: 3000
+  prepare_time: 0.000000
+  solved: 1
+  states_tree_size: 0
+  terminate_status: SOLVED
+  time_alloc_primitive: 0.000000
+  time_collisions: 712.657818
+  time_hfun: 24.144787
+  time_lazy_expand: 17.886688
+  time_nearestMotion: 18.662449
+  time_nearestNode: 71.252037
+  time_nearestNode_add: 1.362793
+  time_nearestNode_search: 69.889244
+  time_queue: 1.023797
+  time_search: 904.095334
+  time_transform_primitive: 43.038777
+  total_time: 0.000000

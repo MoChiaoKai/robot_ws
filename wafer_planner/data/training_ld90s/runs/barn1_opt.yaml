@@ -1,0 +1,74 @@
+alg: idbastar
+time_stamp: 06-12-2026--16-31-54
+env_file: /home/mo/robot_ws/wafer_planner/data/training_ld90s/envs/barn1.yaml
+init_file: /home/mo/robot_ws/wafer_planner/data/training_ld90s/runs/barn1_traj.yaml
+cfg_file: 
+results_file: /home/mo/robot_ws/wafer_planner/data/training_ld90s/runs/barn1_opt.yaml
+options trajopt:
+  name: 
+  shift_repeat: 0
+  soft_control_bounds: 0
+  welf_format: 0
+  u_bound_scale: 1
+  interp: 0
+  ref_x0: 0
+  th_acceptnegstep: 0.3
+  states_reg: 0
+  solver_name: 
+  CALLBACKS: 1
+  solver_id: 9
+  use_finite_diff: 0
+  use_warmstart: 1
+  repair_init_guess: 1
+  control_bounds: 1
+  th_stop: 0.01
+  init_reg: 100
+  th_acceptnegstep: 0.3
+  noise_level: 1e-05
+  max_iter: 30
+  window_optimize: 20
+  window_shift: 10
+  max_mpc_iterations: 50
+  debug_file_name: /tmp/debug_file.yaml
+  k_linear: 10
+  k_contour: 10
+  weight_goal: 200
+  collision_weight: 100
+  smooth_traj: 1
+  tsearch_max_rate: 1
+  tsearch_min_rate: 0.4
+  tsearch_num_check: 10
+  linear_search: 0
+feasible: 0
+success: 0
+cost: -1
+info:
+  time_ddp_total: 300.377354
+  time_raw: 347.045666
+result:
+  - states:
+    actions:
+options trajopt:
+trajs_opt:
+  -
+    time_stamp: 7.41098e-323
+    cost: 1e+08
+    feasible: 0
+    traj_feas: 0
+    goal_feas: 0
+    start_feas: 0
+    col_feas: 0
+    x_bounds_feas: 0
+    u_bounds_feas: 0
+    start: []
+    goal: []
+    max_jump: -1
+    max_collision: -1
+    goal_distance: -1
+    start_distance: -1
+    x_bound_distance: -1
+    u_bound_distance: -1
+    num_states: 0
+    states:
+    num_actions: 0
+    actions:
