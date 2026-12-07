@@ -1,0 +1,43 @@
+# SMAT2022 HVLM, corridor: ECH0102 (A1) -> LITH0109 (B1); 裁切原點 (廠區座標, m) [-1.817, 54.521]
+name: smat_corridor_04
+environment:
+  min: [0.0, 0.0]
+  max: [15.0667, 32.9376]
+  obstacles:
+  - type: box
+    center: [3.2754, 24.089]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [3.2754, 26.8335]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [3.2754, 32.3431]
+    size: [2.4827, 1.1891]
+  - type: box
+    center: [13.3223, 25.0627]
+    size: [2.4827, 4.1813]
+  - type: box
+    center: [3.2753, 0.5658]
+    size: [2.4827, 1.1316]
+  - type: box
+    center: [3.2754, 5.896]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [3.2754, 10.0627]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [13.3223, 8.8127]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [13.3223, 4.646]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [3.25, 21.5645]
+    size: [2.5, 2.5]
+  - type: box
+    center: [13.3476, 11.0607]
+    size: [2.5, 2.5]
+robots:
+- type: jackal
+  start: [5.0667, 26.9376, 3.141582653589793, 0.0, 0.0]
+  goal: [5.0667, 6.0, 3.141582653589793, 0.0, 0.0]

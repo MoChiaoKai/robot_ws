@@ -1,0 +1,76 @@
+# SMAT2022 HVLM, aisle: TF0155 (B13) -> TF0164 (B13); 裁切原點 (廠區座標, m) [174.743, 35.146]
+name: smat_aisle_21
+environment:
+  min: [0.0, 0.0]
+  max: [26.4642, 21.584]
+  obstacles:
+  - type: box
+    center: [3.1312, 18.396]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [3.1312, 15.0627]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [3.1312, 11.7293]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [3.1312, 6.1043]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [3.1312, 3.1877]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [3.1312, 0.9195]
+    size: [2.4827, 1.839]
+  - type: box
+    center: [8.2086, 0.946]
+    size: [2.4827, 1.892]
+  - type: box
+    center: [8.2086, 3.396]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [8.2086, 6.521]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [8.2086, 12.146]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [8.2086, 15.4793]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [8.2086, 18.8127]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [18.2556, 18.396]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [18.2556, 15.0627]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [18.2556, 11.7293]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [18.2556, 6.1043]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [18.2556, 3.1877]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [18.2556, 0.9195]
+    size: [2.4827, 1.839]
+  - type: box
+    center: [23.3331, 0.8418]
+    size: [2.4827, 1.6837]
+  - type: box
+    center: [23.3331, 5.7918]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [23.3331, 12.146]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [23.3331, 15.896]
+    size: [2.4827, 3.6587]
+robots:
+- type: jackal
+  start: [10.0, 15.584, 3.141582653589793, 0.0, 0.0]
+  goal: [16.4642, 6.0, 0.0, 0.0, 0.0]

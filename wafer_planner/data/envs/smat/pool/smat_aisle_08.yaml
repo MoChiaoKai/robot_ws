@@ -1,0 +1,85 @@
+# SMAT2022 HVLM, aisle: LITH0111 (B1) -> LITH0116 (B1); 裁切原點 (廠區座標, m) [-0.286, 34.313]
+name: smat_aisle_08
+environment:
+  min: [0.0, 0.0]
+  max: [20.0, 34.9166]
+  obstacles:
+  - type: box
+    center: [1.7444, 0.8549]
+    size: [2.4827, 1.7098]
+  - type: box
+    center: [1.7444, 4.9582]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [1.7444, 13.604]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [1.7444, 17.7707]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [1.7444, 20.2943]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [1.7444, 26.104]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [1.7444, 30.2707]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [11.7914, 29.0207]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [11.7914, 24.854]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [11.7914, 18.604]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [11.7914, 14.4373]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [11.7914, 11.763]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [11.7914, 6.104]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [11.7914, 8.6723]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [11.7914, 1.9373]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [11.7914, 0.2432]
+    size: [2.4827, 0.4863]
+  - type: box
+    center: [16.8688, 0.3341]
+    size: [2.4827, 0.6682]
+  - type: box
+    center: [16.8688, 2.2498]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [16.8688, 5.7915]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [16.8688, 8.963]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [16.8688, 14.1248]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [16.8688, 18.2915]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [16.8688, 26.6248]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [16.8688, 30.1665]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [11.8167, 31.2687]
+    size: [2.5, 2.5]
+robots:
+- type: jackal
+  start: [10.0, 28.9166, 0.0, 0.0, 0.0]
+  goal: [10.0, 6.0, 0.0, 0.0, 0.0]

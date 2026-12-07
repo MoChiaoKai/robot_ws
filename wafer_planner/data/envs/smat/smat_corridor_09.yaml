@@ -1,0 +1,64 @@
+# SMAT2022 HVLM, corridor: STOCKER_A20 (A20) -> IMP0126 (B20); 裁切原點 (廠區座標, m) [280.597, 57.23]
+name: smat_corridor_09
+environment:
+  min: [0.0, 0.0]
+  max: [20.0168, 25.1746]
+  obstacles:
+  - type: box
+    center: [3.148, 24.6998]
+    size: [2.4827, 0.9496]
+  - type: box
+    center: [3.148, 23.187]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [3.148, 21.1037]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [8.2255, 21.4481]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [8.2255, 23.5314]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [8.2255, 24.872]
+    size: [2.4827, 0.6052]
+  - type: box
+    center: [18.2724, 24.6998]
+    size: [2.4827, 0.9496]
+  - type: box
+    center: [18.2724, 23.187]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [18.2724, 21.1037]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [3.148, 5.9315]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [3.148, 3.3953]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [8.2255, 2.562]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [8.2255, 5.8953]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [18.2724, 5.9315]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [18.2724, 3.3953]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [8.2, 18.8555]
+    size: [2.5, 2.5]
+  - type: box
+    center: [3.1732, 8.3517]
+    size: [2.5, 2.5]
+  - type: box
+    center: [18.2976, 8.3517]
+    size: [2.5, 2.5]
+robots:
+- type: jackal
+  start: [10.0, 19.1746, 3.141582653589793, 0.0, 0.0]
+  goal: [10.0168, 6.0, 3.141582653589793, 0.0, 0.0]

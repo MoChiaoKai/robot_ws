@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>State Pair Sampling</title>
+<style>html,body{margin:0;background:#fff;overflow:hidden} body{width:2000px;height:800px} text{font-family:"Liberation Sans","DejaVu Sans",Arial,Helvetica,sans-serif}</style>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="800" viewBox="0 0 2000 800">
+<defs>
+<marker id="a_3f9a60" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3f9a60"/></marker><marker id="a_d97706" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker><marker id="a_9ca3af" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9ca3af"/></marker>
+</defs>
+<rect width="2000" height="800" fill="#fff"/>
+<rect x="20" y="20" width="470" height="690" rx="10" fill="#fff" stroke="#d1d5db" stroke-width="3"/>
+<text x="255.0" y="72.0" font-size="36" font-weight="bold" text-anchor="middle" fill="#2f6db5">Segment Sampling</text>
+<text x="255.0" y="640.0" font-size="27" text-anchor="middle" fill="#333">Random window of T steps</text>
+<text x="255.0" y="678.0" font-size="27" text-anchor="middle" fill="#333">on a training trajectory</text>
+<rect x="60" y="130" width="150" height="110" rx="6" fill="#d1d5db"/>
+<rect x="350" y="400" width="110" height="130" rx="6" fill="#d1d5db"/>
+<rect x="70" y="300" width="120" height="90" rx="6" fill="#d1d5db"/>
+<path d="M80.0 590.0 L93.1 590.3 L105.4 590.1 L117.0 589.5 L127.9 588.5 L138.1 587.1 L147.6 585.2 L156.5 583.0 L164.7 580.4 L172.4 577.4 L179.6 574.0 L186.2 570.3 L192.3 566.2 L198.0 561.8 L203.2 557.1 L208.0 552.0 L212.4 546.7 L216.4 541.0 L220.1 535.0 L223.5 528.8 L226.7 522.2 L229.5 515.4 L232.2 508.4 L234.7 501.1 L237.0 493.5 L239.1 485.7 L241.2 477.8 L243.1 469.5 L245.0 461.1 L246.9 452.5 L248.8 443.8 L250.6 434.8 L252.6 425.7 L254.6 416.4 L256.7 406.9 L259.0 397.4 L261.4 387.7 L264.1 377.9 L266.9 367.9 L270.0 357.9 L273.3 347.8 L277.0 337.6 L281.0 327.3 L285.3 316.9 L290.0 306.5 L295.2 296.1 L300.7 285.6 L306.8 275.1 L313.3 264.6 L320.3 254.0 L327.9 243.5 L336.1 232.9 L344.9 222.4 L354.3 211.9 L364.3 201.5 L375.1 191.1 L386.5 180.7 L398.7 170.4 L411.7 160.2 L425.4 150.0 L440.0 140.0" fill="none" stroke="#9ca3af" stroke-width="6" stroke-linecap="round"/>
+<path d="M234.2 502.5 L234.9 500.3 L235.6 498.1 L236.3 495.8 L237.0 493.5 L237.6 491.2 L238.3 488.9 L238.9 486.5 L239.5 484.2 L240.1 481.8 L240.8 479.4 L241.4 476.9 L241.9 474.5 L242.5 472.0 L243.1 469.5 L243.7 467.0 L244.3 464.5 L244.8 462.0 L245.4 459.4 L246.0 456.9 L246.5 454.3 L247.1 451.7 L247.6 449.0 L248.2 446.4 L248.8 443.8 L249.3 441.1 L249.9 438.4 L250.5 435.7 L251.0 433.0 L251.6 430.2 L252.2 427.5 L252.8 424.7 L253.4 422.0 L254.0 419.2 L254.6 416.4 L255.2 413.6 L255.9 410.7 L256.5 407.9 L257.2 405.0 L257.9 402.2 L258.5 399.3 L259.2 396.4 L260.0 393.5 L260.7 390.6 L261.4 387.7 L262.2 384.7 L263.0 381.8 L263.8 378.8 L264.6 375.9 L265.4 372.9 L266.3 369.9 L267.2 366.9 L268.1 363.9 L269.0 360.9 L270.0 357.9 L271.0 354.9 L272.0 351.8 L273.0 348.8 L274.0 345.7 L275.1 342.7 L276.2 339.6" fill="none" stroke="#2f6db5" stroke-width="10" stroke-linecap="round"/>
+<circle cx="234.2" cy="502.5" r="11" fill="#e05555" stroke="#fff" stroke-width="3"/>
+<text x="188.2" y="512.5" font-size="34" font-weight="bold" text-anchor="middle" fill="#e05555"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">0</tspan></text>
+<circle cx="276.2" cy="339.6" r="11" fill="#e05555" stroke="#fff" stroke-width="3"/>
+<text x="324.2" y="351.6" font-size="34" font-weight="bold" text-anchor="middle" fill="#e05555"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">T</tspan></text>
+<text x="440.0" y="125.0" font-size="26" text-anchor="middle" fill="#9ca3af">goal</text>
+<text x="80.0" y="580.0" font-size="26" text-anchor="middle" fill="#9ca3af">start</text>
+<text x="235.0" y="455.0" font-size="28" font-weight="bold" text-anchor="end" fill="#2f6db5">T steps</text>
+<rect x="515" y="20" width="470" height="690" rx="10" fill="#fff" stroke="#d1d5db" stroke-width="3"/>
+<text x="750.0" y="72.0" font-size="36" font-weight="bold" text-anchor="middle" fill="#2f6db5">Direct</text>
+<text x="750.0" y="640.0" font-size="27" text-anchor="middle" fill="#333">Both moving, same direction:</text>
+<text x="750.0" y="678.0" font-size="27" text-anchor="middle" fill="#333">use the two endpoints</text>
+<path d="M585.0 520.0 L591.9 519.8 L598.6 519.1 L605.2 517.9 L611.6 516.3 L617.8 514.3 L623.9 511.9 L629.8 509.0 L635.6 505.9 L641.2 502.3 L646.8 498.4 L652.1 494.2 L657.4 489.7 L662.5 484.9 L667.6 479.7 L672.5 474.4 L677.3 468.8 L682.1 462.9 L686.7 456.8 L691.3 450.5 L695.7 444.1 L700.2 437.4 L704.5 430.6 L708.8 423.7 L713.0 416.6 L717.2 409.5 L721.3 402.2 L725.4 394.9 L729.5 387.4 L733.5 380.0 L737.5 372.5 L741.5 365.0 L745.5 357.5 L749.5 350.0 L753.4 342.5 L757.4 335.1 L761.4 327.8 L765.4 320.5 L769.4 313.3 L773.5 306.2 L777.6 299.3 L781.7 292.4 L785.9 285.8 L790.1 279.3 L794.4 273.0 L798.8 266.9 L803.2 261.0 L807.6 255.3 L812.2 249.9 L816.8 244.8 L821.6 239.9 L826.4 235.3 L831.3 231.1 L836.4 227.1 L841.5 223.5 L846.8 220.3 L852.1 217.4 L857.6 215.0 L863.3 212.9 L869.1 211.2 L875.0 210.0" fill="none" stroke="#2f6db5" stroke-width="8" stroke-linecap="round"/>
+<line x1="585.0" y1="520.0" x2="643.0" y2="520.0" stroke="#3f9a60" stroke-width="5" marker-end="url(#a_3f9a60)"/>
+<circle cx="585.0" cy="520.0" r="11" fill="#e05555" stroke="#fff" stroke-width="3"/>
+<text x="575.0" y="575.0" font-size="34" font-weight="bold" text-anchor="middle" fill="#e05555"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">0</tspan></text>
+<line x1="875.0" y1="210.0" x2="932.2" y2="200.5" stroke="#3f9a60" stroke-width="5" marker-end="url(#a_3f9a60)"/>
+<circle cx="875.0" cy="210.0" r="11" fill="#e05555" stroke="#fff" stroke-width="3"/>
+<text x="855.0" y="265.0" font-size="34" font-weight="bold" text-anchor="middle" fill="#e05555"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">T</tspan></text>
+<text x="750.0" y="580.0" font-size="34" font-weight="bold" text-anchor="middle" fill="#e05555">(<tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">0</tspan>, <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">T</tspan>, <tspan font-style="italic">T</tspan>)</text>
+<rect x="1010" y="20" width="470" height="690" rx="10" fill="#fff" stroke="#d1d5db" stroke-width="3"/>
+<text x="1245.0" y="72.0" font-size="36" font-weight="bold" text-anchor="middle" fill="#2f6db5">Cut</text>
+<text x="1245.0" y="640.0" font-size="27" text-anchor="middle" fill="#333">Opposite velocities: cut at</text>
+<text x="1245.0" y="678.0" font-size="27" text-anchor="middle" fill="#333">the gear change, keep one piece</text>
+<path d="M1260.0 260.0 L1260.5 266.0 L1261.2 271.9 L1261.9 277.8 L1262.8 283.6 L1263.7 289.3 L1264.8 295.0 L1265.9 300.7 L1267.1 306.3 L1268.4 311.8 L1269.8 317.2 L1271.3 322.6 L1272.9 327.9 L1274.5 333.2 L1276.3 338.3 L1278.1 343.4 L1280.0 348.5 L1282.0 353.4 L1284.1 358.3 L1286.3 363.1 L1288.5 367.8 L1290.8 372.4 L1293.2 376.9 L1295.7 381.4 L1298.2 385.8 L1300.9 390.0 L1303.5 394.2 L1306.3 398.3 L1309.1 402.3 L1312.0 406.2 L1315.0 410.0 L1318.0 413.7 L1321.1 417.3 L1324.3 420.8 L1327.5 424.2 L1330.8 427.5 L1334.2 430.6 L1337.6 433.7 L1341.0 436.7 L1344.6 439.5 L1348.1 442.2 L1351.8 444.8 L1355.5 447.3 L1359.2 449.7 L1363.0 451.9 L1366.9 454.1 L1370.8 456.1 L1374.7 457.9 L1378.7 459.7 L1382.8 461.3 L1386.9 462.8 L1391.0 464.1 L1395.2 465.3 L1399.4 466.4 L1403.6 467.4 L1407.9 468.2 L1412.3 468.8 L1416.7 469.3 L1421.1 469.7 L1425.5 469.9 L1430.0 470.0" fill="none" stroke="#9ca3af" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 10"/>
+<path d="M1070.0 520.0 L1075.5 519.9 L1080.9 519.5 L1086.2 519.0 L1091.5 518.2 L1096.7 517.2 L1101.8 516.0 L1106.8 514.5 L1111.8 512.9 L1116.7 511.1 L1121.6 509.1 L1126.3 506.9 L1131.0 504.5 L1135.7 501.9 L1140.2 499.2 L1144.7 496.2 L1149.1 493.2 L1153.4 489.9 L1157.7 486.5 L1161.8 483.0 L1165.9 479.3 L1169.9 475.4 L1173.9 471.4 L1177.7 467.3 L1181.5 463.0 L1185.2 458.7 L1188.8 454.2 L1192.4 449.5 L1195.8 444.8 L1199.2 439.9 L1202.5 435.0 L1205.7 430.0 L1208.8 424.8 L1211.9 419.6 L1214.8 414.2 L1217.7 408.8 L1220.5 403.4 L1223.2 397.8 L1225.8 392.2 L1228.3 386.5 L1230.7 380.7 L1233.1 374.9 L1235.3 369.1 L1237.5 363.2 L1239.6 357.2 L1241.6 351.2 L1243.5 345.2 L1245.3 339.2 L1247.0 333.1 L1248.6 327.0 L1250.1 320.9 L1251.5 314.8 L1252.8 308.7 L1254.1 302.6 L1255.2 296.4 L1256.3 290.3 L1257.2 284.2 L1258.1 278.1 L1258.8 272.1 L1259.5 266.0 L1260.0 260.0" fill="none" stroke="#2f6db5" stroke-width="8" stroke-linecap="round"/>
+<line x1="1070.0" y1="520.0" x2="1128.0" y2="520.0" stroke="#3f9a60" stroke-width="5" marker-end="url(#a_3f9a60)"/>
+<circle cx="1070.0" cy="520.0" r="11" fill="#e05555" stroke="#fff" stroke-width="3"/>
+<text x="1060.0" y="575.0" font-size="34" font-weight="bold" text-anchor="middle" fill="#e05555"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">0</tspan></text>
+<text x="1260.0" y="230.0" font-size="26" font-weight="bold" text-anchor="middle" fill="#e05555">gear change</text>
+<circle cx="1260.0" cy="260.0" r="11" fill="#e05555" stroke="#fff" stroke-width="3"/>
+<text x="1312.0" y="264.0" font-size="34" font-weight="bold" text-anchor="start" fill="#e05555"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">T</tspan></text>
+<line x1="1430.0" y1="470.0" x2="1372.0" y2="470.0" stroke="#d97706" stroke-width="5" marker-end="url(#a_d97706)"/>
+<circle cx="1430.0" cy="470.0" r="9" fill="#9ca3af"/>
+<text x="1380.0" y="515.0" font-size="24" text-anchor="middle" fill="#9ca3af">window end</text>
+<text x="1245.0" y="580.0" font-size="34" font-weight="bold" text-anchor="middle" fill="#e05555">(<tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">0</tspan>, <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">T</tspan>, <tspan font-style="italic">T</tspan>)</text>
+<rect x="1505" y="20" width="470" height="690" rx="10" fill="#fff" stroke="#d1d5db" stroke-width="3"/>
+<text x="1740.0" y="72.0" font-size="36" font-weight="bold" text-anchor="middle" fill="#2f6db5">Rest</text>
+<text x="1740.0" y="640.0" font-size="27" text-anchor="middle" fill="#333">Endpoint at rest: keep it at rest,</text>
+<text x="1740.0" y="678.0" font-size="27" text-anchor="middle" fill="#333">perturb the other end</text>
+<path d="M1595.0 520.0 L1600.4 519.8 L1605.7 519.2 L1610.9 518.2 L1616.0 516.8 L1620.9 515.1 L1625.8 513.0 L1630.5 510.5 L1635.1 507.8 L1639.6 504.7 L1644.1 501.3 L1648.4 497.6 L1652.7 493.7 L1656.9 489.5 L1661.0 485.0 L1665.0 480.3 L1669.0 475.4 L1672.9 470.3 L1676.7 464.9 L1680.5 459.4 L1684.3 453.7 L1688.0 447.8 L1691.6 441.8 L1695.2 435.7 L1698.8 429.4 L1702.4 423.1 L1706.0 416.6 L1709.5 410.0 L1713.0 403.4 L1716.5 396.7 L1720.0 390.0 L1723.5 383.2 L1727.0 376.5 L1730.5 369.7 L1734.0 362.9 L1737.6 356.1 L1741.2 349.4 L1744.8 342.7 L1748.4 336.0 L1752.0 329.5 L1755.7 323.0 L1759.5 316.6 L1763.3 310.3 L1767.1 304.1 L1771.0 298.1 L1775.0 292.2 L1779.0 286.5 L1783.1 280.9 L1787.3 275.5 L1791.6 270.3 L1795.9 265.4 L1800.4 260.6 L1804.9 256.1 L1809.5 251.8 L1814.2 247.8 L1819.1 244.1 L1824.0 240.7 L1829.1 237.5 L1834.3 234.7 L1839.6 232.2 L1845.0 230.0" fill="none" stroke="#9ca3af" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 10"/>
+<path d="M1595.0 520.0 L1601.0 519.9 L1606.8 519.4 L1612.6 518.8 L1618.4 517.8 L1624.0 516.6 L1629.6 515.2 L1635.1 513.6 L1640.5 511.7 L1645.9 509.6 L1651.2 507.4 L1656.4 504.9 L1661.6 502.2 L1666.7 499.4 L1671.7 496.4 L1676.7 493.3 L1681.7 490.0 L1686.6 486.6 L1691.4 483.0 L1696.2 479.3 L1700.9 475.6 L1705.6 471.7 L1710.3 467.7 L1714.9 463.6 L1719.5 459.5 L1724.0 455.3 L1728.5 451.1 L1733.0 446.8 L1737.4 442.5 L1741.9 438.1 L1746.2 433.8 L1750.6 429.4 L1755.0 425.0 L1759.3 420.6 L1763.6 416.3 L1767.9 412.0 L1772.1 407.7 L1776.4 403.4 L1780.6 399.3 L1784.8 395.2 L1789.1 391.1 L1793.3 387.2 L1797.5 383.3 L1801.7 379.5 L1805.9 375.9 L1810.2 372.3 L1814.4 368.9 L1818.6 365.7 L1822.8 362.6 L1827.1 359.6 L1831.3 356.8 L1835.6 354.2 L1839.9 351.8 L1844.2 349.5 L1848.5 347.5 L1852.9 345.6 L1857.2 344.0 L1861.6 342.7 L1866.1 341.5 L1870.5 340.6 L1875.0 340.0" fill="none" stroke="#2f6db5" stroke-width="8" stroke-linecap="round"/>
+<circle cx="1845.0" cy="230.0" r="9" fill="#9ca3af"/>
+<line x1="1845.0" y1="230.0" x2="1888.2" y2="214.3" stroke="#9ca3af" stroke-width="5" marker-end="url(#a_9ca3af)"/>
+<text x="1825.0" y="205.0" font-size="24" text-anchor="middle" fill="#9ca3af">window end</text>
+<circle cx="1595.0" cy="520.0" r="11" fill="#e05555" stroke="#fff" stroke-width="3"/>
+<text x="1595.0" y="575.0" font-size="34" font-weight="bold" text-anchor="middle" fill="#e05555"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">0</tspan></text>
+<text x="1595.0" y="490.0" font-size="26" font-style="italic" text-anchor="middle" fill="#333">v = 0</text>
+<line x1="1875.0" y1="340.0" x2="1932.6" y2="333.6" stroke="#3f9a60" stroke-width="5" marker-end="url(#a_3f9a60)"/>
+<circle cx="1875.0" cy="340.0" r="11" fill="#e05555" stroke="#fff" stroke-width="3"/>
+<text x="1845.0" y="395.0" font-size="34" font-weight="bold" text-anchor="middle" fill="#e05555"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">T</tspan></text>
+<text x="1740.0" y="580.0" font-size="34" font-weight="bold" text-anchor="middle" fill="#e05555">(<tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">0</tspan>, <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="70%">T</tspan>, <tspan font-style="italic">T</tspan>)</text>
+<line x1="330.0" y1="751.0" x2="390.0" y2="751.0" stroke="#3f9a60" stroke-width="5" marker-end="url(#a_3f9a60)"/>
+<text x="410.0" y="760.0" font-size="27" text-anchor="start" fill="#333">forward velocity</text>
+<line x1="720.0" y1="751.0" x2="780.0" y2="751.0" stroke="#d97706" stroke-width="5" marker-end="url(#a_d97706)"/>
+<text x="800.0" y="760.0" font-size="27" text-anchor="start" fill="#333">reverse velocity</text>
+<line x1="1110" y1="751" x2="1170" y2="751" stroke="#9ca3af" stroke-width="6" stroke-dasharray="14 10"/>
+<text x="1190.0" y="760.0" font-size="27" text-anchor="start" fill="#333">part of the window not used</text>
+</svg></body></html>

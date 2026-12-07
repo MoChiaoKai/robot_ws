@@ -1,0 +1,55 @@
+# SMAT2022 HVLM, corridor: MET0116 (A16) -> ECH0495 (B16); 裁切原點 (廠區座標, m) [226.58, 57.057]
+name: smat_corridor_06
+environment:
+  min: [0.0, 0.0]
+  max: [20.0, 31.1297]
+  obstacles:
+  - type: box
+    center: [11.7913, 20.2344]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [16.8688, 21.8288]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [16.8688, 24.9538]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [16.8688, 30.2371]
+    size: [2.4827, 1.7853]
+  - type: box
+    center: [1.7444, 2.7344]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [1.7444, 6.0677]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [11.7913, 6.1039]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [11.7913, 3.5677]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [16.8688, 2.7344]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [16.8688, 6.0677]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [11.7913, 30.0287]
+    size: [2.4827, 2.2019]
+  - type: box
+    center: [11.7913, 25.2344]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [1.7189, 19.0279]
+    size: [2.5, 2.5]
+  - type: box
+    center: [16.8433, 19.0279]
+    size: [2.5, 2.5]
+  - type: box
+    center: [11.8166, 8.5241]
+    size: [2.5, 2.5]
+robots:
+- type: jackal
+  start: [10.0, 25.1297, 0.0, 0.0, 0.0]
+  goal: [10.0, 6.0, 0.0, 0.0, 0.0]

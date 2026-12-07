@@ -1,0 +1,55 @@
+# SMAT2022 HVLM, corridor: DIF0133 (A19) -> IMP0101 (B19); 裁切原點 (廠區座標, m) [271.954, 57.057]
+name: smat_corridor_17
+environment:
+  min: [0.0, 0.0]
+  max: [20.0, 29.2547]
+  obstacles:
+  - type: box
+    center: [11.7913, 25.4428]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [11.7913, 23.3594]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [11.7913, 21.2761]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [16.8688, 21.6205]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [16.8688, 23.7038]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [16.8688, 25.7871]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [1.7444, 6.0677]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [1.7444, 2.7344]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [11.7913, 6.1039]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [11.7913, 3.5677]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [16.8688, 2.7344]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [16.8688, 6.0677]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [1.7188, 19.0279]
+    size: [2.5, 2.5]
+  - type: box
+    center: [16.8433, 19.0279]
+    size: [2.5, 2.5]
+  - type: box
+    center: [11.8165, 8.5241]
+    size: [2.5, 2.5]
+robots:
+- type: jackal
+  start: [10.0, 23.2547, 0.0, 0.0, 0.0]
+  goal: [10.0, 6.0, 0.0, 0.0, 0.0]

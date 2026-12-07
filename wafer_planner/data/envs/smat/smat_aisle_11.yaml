@@ -1,0 +1,55 @@
+# SMAT2022 HVLM, aisle: LITH0118 (B1) -> LITH0102 (B1); 裁切原點 (廠區座標, m) [-1.817, 14.625]
+name: smat_aisle_11
+environment:
+  min: [0.0, 0.0]
+  max: [21.5309, 27.5207]
+  obstacles:
+  - type: box
+    center: [3.2754, 5.8958]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [3.2754, 11.1042]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [3.2754, 19.4375]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [3.2754, 24.6459]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [13.3223, 25.7917]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [13.3223, 27.4177]
+    size: [2.4827, 0.206]
+  - type: box
+    center: [13.3223, 21.625]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [13.3223, 18.0834]
+    size: [2.4827, 4.1813]
+  - type: box
+    center: [13.3223, 10.5833]
+    size: [2.4827, 4.704]
+  - type: box
+    center: [13.3223, 6.4167]
+    size: [2.4827, 4.704]
+  - type: box
+    center: [18.3998, 5.8958]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [18.3998, 10.0625]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [18.3998, 18.3959]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [18.3998, 21.9375]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [18.3998, 25.4792]
+    size: [2.4827, 3.92]
+robots:
+- type: jackal
+  start: [11.5309, 21.5207, 0.0, 0.0, 0.0]
+  goal: [5.0667, 6.0, 3.141582653589793, 0.0, 0.0]

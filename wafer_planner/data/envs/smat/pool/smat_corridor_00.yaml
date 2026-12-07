@@ -1,0 +1,43 @@
+# SMAT2022 HVLM, corridor: PLAN0121 (B10) -> STOCKER_A10 (A10); 裁切原點 (廠區座標, m) [129.353, 55.771]
+name: smat_corridor_00
+environment:
+  min: [0.0, 0.0]
+  max: [20.0167, 26.6336]
+  obstacles:
+  - type: box
+    center: [3.1479, 24.229]
+    size: [2.4827, 4.8093]
+  - type: box
+    center: [8.2254, 24.1571]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [8.2254, 26.0281]
+    size: [2.4827, 1.2109]
+  - type: box
+    center: [18.2723, 25.4031]
+    size: [2.4827, 2.4609]
+  - type: box
+    center: [18.2723, 21.3127]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [3.1479, 5.5835]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [8.2254, 5.896]
+    size: [2.4827, 5.7493]
+  - type: box
+    center: [18.2723, 6.3127]
+    size: [2.4827, 5.7493]
+  - type: box
+    center: [8.2, 20.3145]
+    size: [2.5, 2.5]
+  - type: box
+    center: [18.2976, 9.8107]
+    size: [2.5, 2.5]
+  - type: box
+    center: [3.1732, 9.8107]
+    size: [2.5, 2.5]
+robots:
+- type: jackal
+  start: [10.0167, 6.0, 3.141582653589793, 0.0, 0.0]
+  goal: [10.0, 20.6336, 3.141582653589793, 0.0, 0.0]

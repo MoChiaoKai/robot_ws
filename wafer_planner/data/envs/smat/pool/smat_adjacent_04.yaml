@@ -1,0 +1,73 @@
+# SMAT2022 HVLM, adjacent: DIE0143 (A18) -> DIF0111 (A19); 裁切原點 (廠區座標, m) [250.365, 112.855]
+name: smat_adjacent_04
+environment:
+  min: [0.0, 0.0]
+  max: [35.1244, 14.916]
+  obstacles:
+  - type: box
+    center: [3.1312, 9.8537]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [3.1312, 7.3537]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [3.1312, 4.8537]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [3.1312, 2.3537]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [8.2086, 2.7704]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [8.2086, 5.8954]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [8.2086, 9.0204]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [8.2086, 14.4399]
+    size: [2.4827, 0.9523]
+  - type: box
+    center: [18.2556, 9.8537]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [18.2556, 7.3537]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [18.2556, 4.8537]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [18.2556, 2.3537]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [23.3331, 2.562]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [23.3331, 4.6454]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [23.3331, 6.7287]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [23.3331, 8.812]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [23.3331, 14.4664]
+    size: [2.4827, 0.8993]
+  - type: box
+    center: [33.38, 10.062]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [33.38, 7.9787]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [33.38, 5.8954]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [33.38, 3.812]
+    size: [2.4827, 2.0907]
+robots:
+- type: jackal
+  start: [10.0, 6.0, 3.141582653589793, 0.0, 0.0]
+  goal: [25.1244, 8.916, 3.141582653589793, 0.0, 0.0]

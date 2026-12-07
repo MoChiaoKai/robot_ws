@@ -1,0 +1,82 @@
+# SMAT2022 HVLM, corridor: LITH0237 (B5) -> ECH0218 (A5); 裁切原點 (廠區座標, m) [53.747, 57.438]
+name: smat_corridor_10
+environment:
+  min: [0.0, 0.0]
+  max: [26.4643, 25.3333]
+  obstacles:
+  - type: box
+    center: [3.1312, 23.604]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [3.1312, 19.854]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [8.2087, 22.4582]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [18.2556, 24.2055]
+    size: [2.4827, 2.2556]
+  - type: box
+    center: [18.2556, 21.9374]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [18.2556, 19.4373]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [23.3331, 21.3804]
+    size: [2.4827, 4.4427]
+  - type: box
+    center: [23.3331, 23.8267]
+    size: [2.4827, 3.0131]
+  - type: box
+    center: [3.1312, 5.5513]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [3.1312, 3.468]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [3.1312, 1.3846]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [8.2087, 1.729]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [8.2087, 3.8123]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [8.2087, 5.8957]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [18.2556, 5.5513]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [18.2556, 3.468]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [18.2556, 1.3846]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [23.3331, 1.729]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [23.3331, 3.8123]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [23.3331, 5.8957]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [8.1833, 18.6475]
+    size: [2.5, 2.5]
+  - type: box
+    center: [23.3077, 18.6475]
+    size: [2.5, 2.5]
+  - type: box
+    center: [3.1565, 8.1437]
+    size: [2.5, 2.5]
+  - type: box
+    center: [18.2809, 8.1437]
+    size: [2.5, 2.5]
+robots:
+- type: jackal
+  start: [10.0, 6.0, 3.141582653589793, 0.0, 0.0]
+  goal: [16.4643, 19.3333, 0.0, 0.0, 0.0]

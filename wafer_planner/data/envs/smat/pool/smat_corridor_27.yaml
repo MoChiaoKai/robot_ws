@@ -1,0 +1,52 @@
+# SMAT2022 HVLM, corridor: DIE0131 (A17) -> ECH0520 (B17); 裁切原點 (廠區座標, m) [241.705, 57.057]
+name: smat_corridor_27
+environment:
+  min: [0.0, 0.0]
+  max: [20.0, 27.5887]
+  obstacles:
+  - type: box
+    center: [1.7444, 21.8288]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [1.7444, 24.9538]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [11.7914, 21.6928]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [16.8688, 21.8288]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [16.8688, 24.9538]
+    size: [2.4827, 2.6133]
+  - type: box
+    center: [1.7444, 2.7344]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [1.7444, 6.0677]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [11.7914, 6.1039]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [11.7914, 2.3177]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [16.8688, 2.7344]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [16.8688, 6.0677]
+    size: [2.4827, 3.6587]
+  - type: box
+    center: [1.7189, 19.0279]
+    size: [2.5, 2.5]
+  - type: box
+    center: [16.8433, 19.0279]
+    size: [2.5, 2.5]
+  - type: box
+    center: [11.8166, 8.5241]
+    size: [2.5, 2.5]
+robots:
+- type: jackal
+  start: [10.0, 21.5887, 0.0, 0.0, 0.0]
+  goal: [10.0, 6.0, 0.0, 0.0, 0.0]

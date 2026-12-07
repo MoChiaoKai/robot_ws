@@ -1,0 +1,76 @@
+# SMAT2022 HVLM, corridor: ECH0243 (A7) -> LITH0307 (B7); 裁切原點 (廠區座標, m) [83.996, 51.112]
+name: smat_corridor_03
+environment:
+  min: [0.0, 0.0]
+  max: [20.0001, 34.8881]
+  obstacles:
+  - type: box
+    center: [3.1313, 29.9295]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [3.1313, 26.1795]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [8.2087, 28.7837]
+    size: [2.4827, 3.92]
+  - type: box
+    center: [18.2557, 29.9295]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [18.2557, 26.1795]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [3.1313, 11.8768]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [3.1313, 9.7935]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [3.1313, 7.7101]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [3.1313, 3.0545]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [3.1313, 1.0083]
+    size: [2.4827, 2.0165]
+  - type: box
+    center: [8.2087, 0.9571]
+    size: [2.4827, 1.9142]
+  - type: box
+    center: [8.2087, 3.2628]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [8.2087, 6.2135]
+    size: [2.4827, 2.0907]
+  - type: box
+    center: [8.2087, 9.5128]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [8.2087, 13.2628]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [18.2557, 12.0128]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [18.2557, 8.2628]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [18.2557, 1.5962]
+    size: [2.4827, 3.136]
+  - type: box
+    center: [18.2557, 0.0196]
+    size: [2.4827, 0.0392]
+  - type: box
+    center: [8.1833, 24.973]
+    size: [2.5, 2.5]
+  - type: box
+    center: [3.1566, 14.4692]
+    size: [2.5, 2.5]
+  - type: box
+    center: [18.281, 14.4692]
+    size: [2.5, 2.5]
+robots:
+- type: jackal
+  start: [10.0001, 28.8881, 3.141582653589793, 0.0, 0.0]
+  goal: [10.0, 6.0, 3.141582653589793, 0.0, 0.0]
