@@ -1,0 +1,42 @@
+# Clearpath Jackal UGV 2nd order unicycle model
+# 12-05: 運動限制與尺寸都改成 Omron LD-90 (側滑、bound_weight 同 Jackal)
+# Based on official Jackal Data Sheet (May 2025)
+# =============================================
+dynamics: "jackal_jerk"
+
+# External dimensions: 508 x 430 x 250 mm (L x W x H)
+size: [0.698, 0.50]   # 12-05 Omron LD-90 外形 698 x 500 mm (手冊 I611 §2-2-1; 實際角落是圓弧, 方形較保守)
+
+# Weight: 17 kg (without payload)
+mass: 17.0
+max_payload: 20.0
+
+# Speed and performance
+max_vel: 0.9           # 12-05 敏感度測試: 速度上限 0.9 m/s (Fabmatics HERO FAB 300 型錄值), 其餘同 LD-90
+min_vel: -0.21         # LD-90 AbsoluteMaxTransNegVel -210 mm/s
+max_angular_vel: 3.1416  # LD-90 AbsoluteMaxRotVel 180 deg/s
+max_acc_abs: 1.0       # LD-90 AbsoluteMaxTransAccel 1000 mm/s^2 (減速 2000, 模型對稱取 1.0)
+max_angular_acc_abs: 6.2832  # LD-90 AbsoluteMaxRotAccel/Decel 360 deg/s^2
+
+# Lateral slip safety constraint
+# a_c = |v * w| must not exceed friction_coeff * gravity
+# = 0.6 * 9.81 = 5.886 m/s^2  (binding: v_max * w_max = 8.0 > 5.886)
+# Rollover (g * W / (2 h_cg) = 16.87 m/s^2) is never reached within the velocity bounds.
+friction_coeff: 0.6       # Lateral tire-ground friction coefficient (rubber on concrete, conservative)
+gravity: 9.81             # [m/s^2]
+
+# SE(2) invariance of primitives: true -> offset = (x, y, yaw), primitives are
+# rotated + translated when applied (canonical start (0,0,0,v,w)).
+# false -> offset = (x, y) only (original behaviour).
+rotation_invariance: false
+
+# 12-04 paper reproduction: DDP penalty on v, w bounds (upstream unicycle2 value)
+bound_weight: 200.0
+bound_weight: 200.0
+
+# 12-08 三階模型 (dynobench Model_jackal_jerk): 狀態加 a, alpha (上下限 = max_acc_abs / max_angular_acc_abs, bound_weight 懲罰),
+# 控制 = jerk; DDP 控制代價 = (jerk_weight * jerk)^2. jerk 上限不綁 (LD-90 手冊沒有 jerk 規格).
+max_jerk: 20.0
+max_angular_jerk: 100.0
+jerk_weight_lin: 0.3
+jerk_weight_ang: 0.3
