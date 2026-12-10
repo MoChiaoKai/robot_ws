@@ -1,0 +1,71 @@
+# ==========================================
+# C / C++ Build & Executable Artifacts
+# ==========================================
+build/
+*_build/
+bin/
+lib/
+out/
+dist/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+
+# ==========================================
+# Installed External Dependencies & Submodules
+# ==========================================
+*_install/
+# deps/ (needed to build: nigh, json, pybind11)
+
+# ==========================================
+# Large Generated Primitives Data & Logs
+# ==========================================
+*.bin
+*.bin.log
+*.bin.yaml
+*.log
+
+# ==========================================
+# Large Documents & Archives
+# ==========================================
+*.pdf
+*.zip
+*.tar.gz
+*.tar
+*.gz
+*.7z
+
+# ==========================================
+# Python Artifacts & Virtual Environments
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# IDEs, Editors & OS System Files
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.tmp
+.DS_Store
+Thumbs.db

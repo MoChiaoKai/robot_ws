@@ -1,0 +1,30 @@
+# robot_ws: wafer_planner (my code) + third_party (patched dynoplan source).
+# wafer_planner/ has its own .gitignore for large data and results.
+
+# --- local environments and compiled installs (rebuild, see README) ---
+.venv_*/
+third_party/pinocchio_3.9.0/
+third_party/crocoddyl_install/
+
+# --- root shortcuts (absolute symlinks) and scratch files ---
+/crocoddyl_install
+/dynoplan
+/gpu_planner
+/tmp_heu_map.yaml
+/auto.log
+.vscode/
+
+# --- dynoplan: builds, backups, links to large local data ---
+third_party/dynoplan/build*/
+third_party/dynoplan/**/*.bak*
+third_party/dynoplan/dynobench/result
+third_party/dynoplan/dynobench/primitives
+
+# --- generic ---
+__pycache__/
+*.py[cod]
+*.log
+*.swp
+.DS_Store
+third_party/dynoplan/run_*.sh
+third_party/dynoplan/WORKFLOW_GUIDE.md

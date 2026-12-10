@@ -1,0 +1,29 @@
+# --- large data (rebuild or download, see README "Data") ---
+data/primitives/
+data/BARN_dataset/
+# SMAT2022 raw: no license file upstream; cite the source instead
+data/maps_raw/smat2022/
+gpu_planner/data/primitives
+results/benchmarks/
+results/analysis/cache/
+results/analysis/**/traj/
+results/analysis/distmatch/compare/**/*.npy
+
+# --- build outputs ---
+build/
+build_*/
+*.o
+*.a
+*.so
+__pycache__/
+*.pyc
+
+# --- logs / local ---
+*.log
+auto.log
+.claude/
+
+# --- large analysis intermediates ---
+results/analysis/**/*.npy
+results/analysis/**/*.bin
+results/analysis/**/*.p0.yaml
